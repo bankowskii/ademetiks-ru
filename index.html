@@ -1338,6 +1338,44 @@ h2 .pointer{color:var(--cobalt);width:.62em;height:.73em;vertical-align:-.005em;
   window.addEventListener('hashchange',show);
   window.addEventListener('pageshow',show);
   show();
+
+  // Only the published deck checks its own revision. Local files work offline.
+  if (location.origin === 'https://bankowskii.github.io' &&
+      ['/ademetiks-ru/', '/ademetiks-ru/index.html'].includes(location.pathname)) {
+    const loadedAt = Date.parse(document.lastModified);
+    const pageURL = location.origin + location.pathname;
+    let inFlight = false;
+    let leftWindow = false;
+    async function checkForRelease() {
+      if (inFlight || document.hidden || !Number.isFinite(loadedAt) || navigator.onLine === false) return;
+      inFlight = true;
+      try {
+        const response = await fetch(pageURL, {
+          method: 'HEAD', cache: 'no-store', credentials: 'omit',
+          mode: 'same-origin', redirect: 'error', referrerPolicy: 'no-referrer'
+        });
+        const updatedAt = Date.parse(response.headers.get('Last-Modified') || '');
+        if (response.ok && updatedAt > loadedAt && !document.hidden) {
+          location.reload();
+          return;
+        }
+      } catch {
+        // Keep the current slide if the connection is unavailable.
+      }
+      inFlight = false;
+    }
+    window.addEventListener('pageshow', event => {
+      const entry = performance.getEntriesByType('navigation')[0];
+      if (event.persisted || (entry?.transferSize === 0 && entry.type !== 'reload')) checkForRelease();
+    });
+    document.addEventListener('visibilitychange', checkForRelease);
+    window.addEventListener('blur', () => { leftWindow = true; });
+    window.addEventListener('focus', () => {
+      if (leftWindow) checkForRelease();
+      leftWindow = false;
+    });
+    window.addEventListener('online', checkForRelease);
+  }
 })();
 
 </script>
