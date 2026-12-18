@@ -892,28 +892,26 @@ h2 .pointer{color:var(--cobalt);width:.62em;height:.73em;vertical-align:-.005em;
 .reach-row{display:grid;grid-template-columns:.79fr 1.1fr 1.25fr;align-items:center;gap:3.2cqw;padding:1.49cqw 0;border-top:1px solid #fff6}
 .reach-row p{font-size:1.35cqw}
 .reach-row h3{font-size:2.05cqw}
-.reach-track strong,.publish-rates strong,.shop-top strong{font-size:3.85cqw;letter-spacing:-.07em;font-weight:505;line-height:1}
+.reach-track strong,.publish-rates strong{font-size:3.85cqw;letter-spacing:-.07em;font-weight:505;line-height:1}
 .reach-track strong span{font-size:2.22cqw}
-.reach-track>div,.shop-meter{background:#ffffff33;margin-top:.95cqw}
-.reach-track i,.shop-meter i{display:block;height:.5cqw;background:#fff}
+.reach-track>div{background:#ffffff33;margin-top:.95cqw}
+.reach-track i{display:block;height:.5cqw;background:#fff}
 .week,.webshops{display:grid;grid-template-columns:1fr 1fr;gap:4.7cqw;align-items:center}
 .week{grid-template-columns:1fr 1.86fr;gap:2.5cqw;align-items:start}
 .week .eyebrow,.week-long figure{margin-bottom:1.02cqw}
 .week-posts,.publish-rates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1cqw}
 .week-short p{margin-top:1.15cqw;line-height:1.45}
 .publish-rates{gap:3.2cqw}
-.publish-rates strong,.shop-top strong{color:var(--blue);font-size:5.1cqw}
+.publish-rates strong{color:var(--blue);font-size:5.1cqw}
 .publish-rates h3{margin:.45cqw 0 .45cqw}
 .publish-rates p{font-size:1.16cqw}
 .timing,.team-choices{font-size:1.29cqw}
 .timing th:first-child{width:18%}.timing th:nth-child(2){width:44%}
 .team-choices th:first-child{width:23%}.team-choices th:nth-child(2){width:36%}
-.shop-row{padding-top:1.6cqw}
-.shop-row+.shop-row{margin-top:.7cqw}
-.shop-top{display:flex;align-items:baseline;justify-content:space-between;gap:1cqw}
-.shop-top strong{font-size:2.67cqw}
-.shop-meter{background:#d9dce6;margin:.7cqw 0 1cqw}
-.shop-meter i{background:var(--cobalt)}
+.shop-row{margin-top:1.55cqw}
+.shop-row+.shop-row{border-top:1px solid var(--line);padding-top:1.55cqw}
+.shop-row h3{color:var(--blue);font-size:2.28cqw}
+.shop-row p{margin-top:.7cqw;line-height:1.46}
 #scope .plan-table{font-size:1.24cqw}
 #scope .plan-table tbody :is(th,td){padding-top:.75cqw;padding-bottom:.75cqw}
 #scope .plan-table th:first-child{width:17%}
@@ -932,14 +930,14 @@ h2 .pointer{color:var(--cobalt);width:.62em;height:.73em;vertical-align:-.005em;
 .search-text *+.eyebrow,.week-short p,.shop-row{margin-top:19px}
 .reach-row{padding-top:18px;margin-top:18px}
 .reach-row{gap:13px}
-.reach-track strong,.publish-rates strong,.shop-top strong{font-size:clamp(34px,9vw,54px)}
+.reach-track strong,.publish-rates strong{font-size:clamp(34px,9vw,54px)}
 .reach-track strong span{font-size:23px}
-.reach-track>div,.shop-meter{margin:12px 0}
-.reach-track i,.shop-meter i{height:6px}
+.reach-track>div{margin:12px 0}
+.reach-track i{height:6px}
 .review .example img{max-width:100%}
 .review .answer .action{font-size:var(--step)}
-.shop-top{flex-wrap:wrap;gap:12px}
-.shop-top strong{font-size:clamp(23px,6.65vw,37px)}
+.shop-row+.shop-row{padding-top:18px}
+.shop-row p{margin-top:8px;font-size:var(--step)}
 .week-posts{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .week figcaption{font-size:clamp(11px,2.4vw,16px)}
 .publish-rates h3{margin:8px 0}
@@ -1316,12 +1314,14 @@ html:has(#oz-full[open]){overflow:hidden}
 
 <section id="channels" class="slide pale" aria-label="24 из 28 · Маркетплейсы и интернет-магазины">
 <header><span>Продажи</span><span class="folio"><span class="ticker">Адеметикс &nbsp; / &nbsp; Россия </span><b>24 / 28</b></span></header>
-<div class="head"><h2><svg aria-hidden="true" class="pointer" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 58 68"><path fill="currentColor" fill-rule="evenodd" d="M12 1 57 47H38L48 67H33L23 47 1 63ZM20 24 18 37H33Z"/></svg>Новые каналы онлайн-продаж</h2><p class="lead">В апреле сравним условия и выберем две площадки для подачи заявок. В первую очередь рассмотрим «Золотое Яблоко» и ЛЭТУАЛЬ.</p></div>
-<div class="core"><div class="webshops"><div><div class="eyebrow">Визиты на сайты из России за ноябрь 2026 года</div><div class="shop-row"><div class="shop-top"><h3><a href="https://seller.goldapple.ru/" target="_blank" rel="noopener noreferrer">Золотое Яблоко</a></h3><strong>4,96 млн</strong></div><div class="shop-meter"><i style="width:100%"></i></div><p>Трафик за месяц снизился на 16,4%. Доля мобильных визитов — 58,5%. В каталоге есть БАДы для печени.</p></div><div class="shop-row"><div class="shop-top"><h3><a href="https://marketplace.letu.ru/" target="_blank" rel="noopener noreferrer">ЛЭТУАЛЬ</a></h3><strong>2,95 млн</strong></div><div class="shop-meter"><i style="width:59.48%"></i></div><p>Трафик за месяц вырос на 8,1%. Доля мобильных визитов — 61,6%. В каталоге есть витамины и БАДы.</p></div></div>
-<div class="online-steps"><div class="steps"><div class="step"><b>01</b><div><h3>Проверить спрос</h3><p>У обоих магазинов основной источник визитов — поиск. Сравним выдачу по адеметионину, цены и маржу после комиссии и доставки.</p></div></div>
-<div class="step"><b>02</b><div><h3>Подать заявки онлайн</h3><p>Подготовим товарные данные, описания и галерею. Сопроводим регистрацию и публикацию карточек.</p></div></div>
-<div class="step"><b>03</b><div><h3>Оценить канал</h3><p>После запуска сравним показы, корзины, оплаченные заказы и прибыль на заказ.</p></div></div></div></div></div>
-<p class="take">В резерве — <a href="https://partner.detmir.market/" target="_blank" rel="noopener noreferrer">маркетплейс «Детский мир»</a>. Там есть <a href="https://www.detmir.ru/catalog/index/name/bady/naznachenie_bady-dlya_pecheni/" target="_blank" rel="noopener noreferrer">раздел БАДов для печени</a> и онлайн-регистрация продавца.</p></div>
+<div class="head"><h2><svg aria-hidden="true" class="pointer" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 58 68"><path fill="currentColor" fill-rule="evenodd" d="M12 1 57 47H38L48 67H33L23 47 1 63ZM20 24 18 37H33Z"/></svg>Новые каналы онлайн-продаж</h2><p class="lead">В апреле выберем две небольшие площадки с аудиторией в России. В мае подадим заявки онлайн.</p></div>
+<div class="core"><div class="webshops"><div><div class="eyebrow">Где разместить «Адеметикс»</div>
+<div class="shop-row"><h3>Интернет-магазины витаминов</h3><p>Ищем магазины, где уже продают добавки с адеметионином и принимают предложения поставщиков через сайт.</p></div>
+<div class="shop-row"><h3>Нишевые маркетплейсы</h3><p>Рассмотрим площадки с разделом БАДов, где бренд может сам оформить карточку и отслеживать заказы.</p></div></div>
+<div class="steps"><div class="step"><b>01</b><div><h3>Сравнить посещаемость</h3><p>Оценим число визитов из России за последние три месяца. Проверим, по каким запросам покупатели находят раздел БАДов.</p></div></div>
+<div class="step"><b>02</b><div><h3>Проверить спрос и маржу</h3><p>Сравним цены и частоту новых отзывов о похожих добавках. Рассчитаем маржу с учётом комиссии и доставки.</p></div></div>
+<div class="step"><b>03</b><div><h3>Подготовить карточки</h3><p>Адаптируем заголовки, описания и галерею под требования каждой площадки. Сопроводим регистрацию и публикацию.</p></div></div></div></div>
+<p class="take">После запуска сравним площадки по конверсии в покупку, числу оплаченных заказов и прибыли на заказ.</p></div>
 
 </section>
 
