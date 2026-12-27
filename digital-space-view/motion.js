@@ -98,7 +98,24 @@ function spinClouds(t){
   flare(c,0,0,M.max(9,r*.33),i==3?gold:pearl,.92);c.restore();
  })
 }
-function loop(t){if(!document.hidden&&!reduced.matches&&!$('#modal').open&&t-stamp>25){paint(t);stamp=t}requestAnimationFrame(loop)}
-window.addEventListener('pointermove',ev=>{mx=ev.clientX/innerWidth-.5;my=ev.clientY/innerHeight-.5});
-addEventListener('resize',fit);reduced.addEventListener('change',fit);
-requestAnimationFrame(loop);
+function startMotion(){
+ let scheduled=false;
+ function wake(){
+   if(scheduled||document.hidden||reduced.matches||page>4||$('#modal').open)return;
+   scheduled=true;requestAnimationFrame(step);
+ }
+ function step(time){
+   scheduled=false;
+   if(document.hidden||reduced.matches||page>4||$('#modal').open)return;
+   if(time-stamp>25){paint(time);stamp=time}
+   wake();
+ }
+ window.addEventListener('pointermove',ev=>{mx=ev.clientX/innerWidth-.5;my=ev.clientY/innerHeight-.5});
+ addEventListener('resize',fit);
+ addEventListener('pageshow',wake);
+ document.addEventListener('visibilitychange',wake);
+ reduced.addEventListener('change',()=>{fit();wake()});
+ $('#modal').addEventListener('close',wake);
+ document.addEventListener('page-shown',wake);
+ wake()
+}

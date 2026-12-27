@@ -105,14 +105,14 @@ function gallery(g,k){
 }
 const proofSets=[
  [['yamform','Яндекс Маркет. В заголовке капсулы, на фото и в характеристиках таблетки.','ya'],['wb1','Wildberries. На обложке указано 30 таблеток.','wb'],['wb-fragment','Wildberries. Фрагмент описания','wb'],['wb-form','Wildberries. Форма выпуска','wb']],
- [['zubwb1','На обложке легко найти название, крупное число и количество капсул.','dwb'],['zubwb2','Второй кадр знакомит с компонентами. Портрет показывает масштаб банки.','dwb'],['zubwb3','Состав вынесен в таблицу. Уточняем, на какую порцию приведены значения.','dwb'],['zubwb7','Документы вынесены в отдельный кадр.','dwb'],['zubwb8','Покупатель может рассмотреть этикетку со всех сторон.','dwb']],
+ [['zubwb1','На Wildberries у карточки больше 116 тысяч оценок. Крупно показаны название, дозировка и число капсул.','dwb'],['zubwb2','Второй кадр знакомит с компонентами. Портрет показывает масштаб банки.','dwb'],['zubwb3','Состав вынесен в таблицу. Уточняем, на какую порцию приведены значения.','dwb'],['zubwb7','Документы вынесены в отдельный кадр.','dwb'],['zubwb8','Покупатель может рассмотреть этикетку со всех сторон.','dwb']],
  [['mishwb1','На первом фото раздельно показаны количество капсул, масса соединения и самого компонента.','mishido'],['mishwb2','Сопоставление по строкам удобно для чтения с телефона.','mishido']],
  [['firstb','Сразу видны 400 мг на таблетку и 30 таблеток в упаковке.'],['cardtwo','Второй кадр объясняет состав.'],['cardthree','Данные о форме выпуска и количестве собраны вместе.'],['firsta','Обложка с акцентом на марку.'],['firstc','Вариант с акцентом на упаковку.']]
 ];
 const designs=[
  ['Адеметикс сейчас','На фото 30 таблеток. В описании Wildberries остались капсулы.','wb1'],
- ['Dr. Zubareva','Крупная банка помогает узнать товар. Рядом видны название и количество капсул.','zubwb1'],
- ['MISHIDO','В двух строках разделены масса цитрата и количество калия в порции.','mishwb1'],
+ ['Dr. Zubareva','Крупную банку легко узнать в выдаче. Рядом видны название и число капсул.','zubwb1'],
+ ['MISHIDO','Отдельно указаны масса цитрата и количество калия в порции.','mishwb1'],
  ['Наш вариант','В выдаче видны компонент, 400 мг на таблетку и 30 таблеток в упаковке.','firstb']
 ];
 $('#design-grid').innerHTML=designs.map(([name,cap,img],i)=>'<article><h3>'+name+'</h3><button data-proof="'+i+'" class="design-picture"><img src="assets/'+img+'.webp" alt="'+name+'">'+(!i?'<div class="snippet"><small>Описание Wildberries</small><img alt="Удобная форма в виде капсул" src="assets/wb-fragment.webp"></div>':'')+'<i>'+icon('lens')+'</i></button><p>'+cap+'</p><div class="source-row">'+[brandLink('wb:WB')+brandLink('ya:Маркет'),brandLink('dwb:Wildberries'),brandLink('mishido:Wildberries'),'<button data-proof="3">Галерея '+icon('plus')+'</button>'][i]+'</div></article>').join('');
@@ -137,7 +137,7 @@ function show(i){
  $$('nav button').forEach((b,j)=>b.setAttribute('aria-current',j===i?'step':'false'));
  $('#notice').textContent=(i+1)+' из 10. '+titles[i];
  if(location.hash!=='#'+(i+1))history.replaceState(null,'','#'+(i+1));
- reflectMap();fit();
+ reflectMap();fit();document.dispatchEvent(new Event('page-shown'));
  if(!reduced.matches&&i!==prevPage){
   if(prevPage<4&&i<4&&oldMap.width>0&&!mobile()){
    let next=$('#map').getBoundingClientRect();let dx=(oldMap.left+oldMap.width/2-next.left-next.width/2)/scale,dy=(oldMap.top+oldMap.height/2-next.top-next.height/2)/scale;
@@ -204,10 +204,19 @@ function loadPage(){
  const [,group,key]=location.hash.split('/');
  show(getIndex());
  if(page===0&&sectorsById[group])jumpIn(sectorsById[group],key);
+ if(page===0&&group==='all')searchSky();
+ if(page>0&&page<4&&group==='links')directory(page-1);
+ if(page>0&&page<4&&group==='compare')compareAll();
+ if(page>0&&page<4&&group==='photos')gallery(page-1,0);
  if(page===4&&group==='core')core();
  if(page===4&&group==='share')$('#share').click();
  if(page===5&&group==='cards')inspectProof(0);
+ if(page===5&&group==='structure')$('#checklist').click();
+ if(page===5&&group==='reference')inspectProof(1);
+ if(page===5&&group==='design')inspectProof(3);
+ if(page===6&&group==='track')$('#track').click();
  if(page===8&&group==='bill')$('#bill').click();
 }
 addEventListener('hashchange',loadPage);loadPage();
+startMotion();
 document.fonts.ready.then(fit);
