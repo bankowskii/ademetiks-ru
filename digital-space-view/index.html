@@ -8,11 +8,12 @@
 <title>Адеметикс в России · Digital Space View 2027</title>
 <link rel="icon" href="assets/ab.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/montserrat.css">
-<link rel="stylesheet" href="style.css?v=8">
-<link rel="stylesheet" href="space.css?v=8">
-<link rel="stylesheet" href="constellation.css?v=8">
-<link rel="stylesheet" href="platforms.css?v=8">
-<link rel="stylesheet" href="connections.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="space.css?v=9">
+<link rel="stylesheet" href="constellation.css?v=9">
+<link rel="stylesheet" href="platforms.css?v=9">
+<link rel="stylesheet" href="connections.css?v=9">
+<link rel="stylesheet" href="stories.css?v=9">
 </head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
@@ -23,93 +24,135 @@
 <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></symbol>
 <symbol id="grid" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol>
 <symbol id="lens" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M10 7v6m-3-3h6"/></symbol>
+<symbol id="orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><ellipse cx="12" cy="12" rx="12" ry="3.9" transform="rotate(-35 12 12)"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-6-6 6 6 6-6"/></symbol>
+<symbol id="open" viewBox="0 0 24 24"><path d="M14 4h6v6m-10 10H4v-6m0 6 6-6m4-4 6-6"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="return" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
 </defs></svg>
 <main id="deck" aria-label="Адеметикс в России">
+<div id="reader" tabindex="-1">
+<div id="stage">
 <header>
-<button id="home" aria-label="К началу"><img src="assets/ab.svg" alt="Анатолий Баньковский"></button>
+<button id="home" aria-label="К началу"><img src="assets/ab-ink.svg" alt="Анатолий Баньковский"></button>
 <div class="brand">Адеметикс <i></i> Россия</div>
+<button id="open-sky" title="Открыть галактику"><svg><use href="#orbit"/></svg><span>Галактика</span></button>
 <button id="contents" title="Все слайды" aria-label="Все слайды"><svg><use href="#grid"/></svg></button>
 <button id="full" title="Во весь экран (F)" aria-label="Во весь экран"><svg><use href="#expand"/></svg></button>
 </header>
-<div id="map"><div id="nodes"></div></div>
-<div id="connection" role="region" aria-label="Связи инструмента" aria-live="polite" hidden></div>
-<section class="cover">
+<section class="cover split">
 <div class="intro">
-<h1>Диджитал-<br>маркетинг <em>2027</em></h1>
-<div class="opening"><button id="focus" aria-pressed="false"><svg class="mark" aria-hidden="true"><use href="#spark"/></svg>С чего начнём <svg><use href="#arr"/></svg></button>
-<button data-space="index" id="catalog"><svg><use href="#lens"/></svg>Поиск по схеме</button>
-<button data-go="8" id="shortcut">К предложению <svg><use href="#arr"/></svg></button></div>
+<h1>Диджитал-<br><em>маркетинг</em><br><span>2027</span></h1>
+<p class="intro-line">Как покупатель находит «Адеметикс» <br>и выбирает, где его купить</p>
+<div class="opening"><button id="focus" class="cta" aria-pressed="false"><span>С чего начнём</span><svg><use href="#arr"/></svg></button>
+<button data-space="index" class="link" id="catalog"><svg><use href="#lens"/></svg>Поиск по карте</button>
+<button data-go="8" class="link" id="shortcut">К предложению <svg><use href="#arr"/></svg></button></div>
 </div>
 </section>
-<div id="sector-view" hidden></div>
-<section class="compare" hidden></section>
-<section class="compare" hidden></section>
-<section class="compare" hidden></section>
-<section class="demand" hidden>
-<h2>Что ищут покупатели</h2>
-<p class="lead">Яндекс Вордстат · Россия · 16&nbsp;ноября — 15&nbsp;декабря 2026</p>
-<div id="clouds"><div class="volumes" aria-hidden="true"></div></div>
-<div class="take"><p>«Адеметионин 400 мг» ищут <b>почти в 40 раз чаще</b>, чем «Адеметикс».</p>
-<div class="demand-links"><button class="link" id="core">100 запросов <svg><use href="#plus"/></svg></button><button class="link" id="share">Доля запросов <svg><use href="#plus"/></svg></button></div></div>
+<section class="compare split" hidden></section>
+<section class="compare split" hidden></section>
+<section class="compare split" hidden></section>
+<section class="demand duo" hidden>
+<div class="talk">
+<small>Яндекс Вордстат · Россия</small>
+<h2>Что ищут<br>покупатели</h2>
+<p class="hero-copy">«Адеметионин 400 мг» ищут почти в&nbsp;40&nbsp;раз чаще, чем «Адеметикс».</p>
+<div class="big-data"><b id="dose-share"></b><span>Частота запроса «Адеметикс» относительно запроса «адеметионин 400 мг»</span></div>
+<div class="actions"><button class="link" id="core">100 запросов <svg><use href="#plus"/></svg></button><button class="link" id="share">Доли запросов <svg><use href="#plus"/></svg></button></div>
+</div>
+<div class="chartside visual"><div id="clouds"></div><p>16 ноября — 15 декабря 2026</p></div>
 </section>
-<section class="audit" hidden>
-<h2>Что покупатель видит в карточке</h2>
-<div id="design-grid"></div>
-<div class="take"><p>Для поиска указываем компонент в заголовке. Дозировку, форму выпуска и количество сверяем с упаковкой.</p>
-<button class="link" id="checklist">Структура карточки <svg><use href="#plus"/></svg></button></div>
+<section class="audit duo" hidden>
+<div class="talk">
+<small>Карточка товара</small>
+<h2>Что видит<br>покупатель</h2>
+<p class="hero-copy">На обложке Wildberries указаны 30&nbsp;таблеток. В описании остались капсулы.</p>
+<button class="extract" data-proof="0"><img loading="lazy" src="assets/wb-fragment.webp" alt="Удобная форма в виде капсул"><svg><use href="#lens"/></svg></button>
+<p class="hero-copy">Покажем на обложке компонент, дозировку и количество. Сверим их с&nbsp;упаковкой во всех полях карточки.</p>
+<div class="actions"><button class="link" data-proof="0">Скриншоты <svg><use href="#plus"/></svg></button>
+<button class="link" id="checklist">Структура карточки <svg><use href="#plus"/></svg></button></div></div>
+<div class="visual compare-art">
+<div class="both-photos">
+ <button data-proof="0"><img loading="lazy" src="assets/wb1.webp" alt="Нынешняя обложка"><span>Сейчас <svg><use href="#open"/></svg></span></button>
+ <button data-proof="3"><img loading="lazy" src="assets/firstb.webp" alt="Макет с дозировкой"><span>Наш вариант <svg><use href="#open"/></svg></span></button>
+</div>
+<div class="slide-photos" hidden>
+<div id="wipe">
+<div class="wipe-under"><img loading="lazy" src="assets/firstb.webp" alt="Макет с дозировкой 400 мг и количеством таблеток"></div>
+<div class="wipe-over"><img loading="lazy" src="assets/wb1.webp" alt="Карточка на Wildberries"></div>
+<i><b>↔</b></i>
+<input type="range" min="0" max="100" value="44" aria-label="Сравнить текущую обложку и макет">
+</div>
+<div class="wipe-buttons"><button data-wipe="100">Сейчас</button><button data-wipe="50" aria-label="Сравнить обложки">↔</button><button data-wipe="0">Наш вариант</button></div></div>
+<button class="link peek" id="pairing" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2v20M3 12h6m-3-3-3 3 3 3m9-3h6m-3-3 3 3-3 3"/></svg><span>Наложить обложки</span></button>
+</div>
 </section>
-<section class="journey" hidden>
-<div id="future">
-<div id="future-sky">
-<div class="sky-center">
-<div class="sky-period"><button data-go="1">Сейчас</button><i></i><span class="chosen" id="plan-month">Через полгода</span></div>
+<section class="journey split" hidden>
+<div class="sky-period"><button data-go="1">Сейчас</button><i></i><span id="plan-month">Через полгода</span></div>
 <h2>Адеметикс</h2>
-<div id="progress-count" class="sky-total"></div>
-<p class="sky-line" id="future-note"></p>
-<div class="sky-actions"><button id="open-table" class="link">План работ <svg><use href="#plus"/></svg></button><button id="open-route" class="link">Путь к заказу <svg><use href="#arr"/></svg></button></div>
-</div>
-</div>
-<div id="plan-table" hidden>
-<div class="future-head"><h2>«Адеметикс» через полгода</h2><button id="show-stars" class="link"><svg><use href="#arr"/></svg> К созвездиям</button></div>
-<div class="future-summary"></div>
-<div id="changes"></div>
-</div>
-<div class="stepping"><button id="replay" aria-pressed="false"></button><div id="stages"></div><button class="link" data-go="8">К предложению <svg><use href="#arr"/></svg></button></div>
-</div>
-<div id="order-route" hidden>
-<button id="back-plan" class="link"><svg><use href="#arr"/></svg> За полгода</button>
-<h2>Как довести покупателя до заказа</h2>
-<div class="route"></div>
-<div class="take"><p>Сравним переходы по ссылкам и оплаченные заказы по промокодам авторов.</p>
-<button class="link" id="track">Как считаем продажи <svg><use href="#plus"/></svg></button></div>
-</div>
+<p class="hero-copy" id="future-note"></p>
+<div id="month-art"></div>
+<div class="stepping"><button id="replay" aria-pressed="false"></button><div id="stages"></div></div>
+<div class="actions"><button id="open-table" class="link">План работ <svg><use href="#down"/></svg></button><button id="open-route" class="link">Путь к заказу <svg><use href="#down"/></svg></button></div>
 </section>
-<section class="priority" hidden>
-<h2>Приоритеты продвижения</h2>
-<div id="matrix"><div class="yAxis">Влияние на продажи</div><div class="xAxis">Время на запуск</div><div id="zones"></div></div>
-<aside id="task" aria-live="polite"></aside>
+<section class="priority duo" hidden>
+<div class="talk"><h2>Приоритеты<br>продвижения</h2><aside id="task" aria-live="polite"></aside></div>
+<div class="visual prio"><div id="matrix"><div class="yAxis">Влияние на продажи</div><div class="xAxis">Время на запуск</div><div id="zones"></div></div></div>
 </section>
 <section class="budget" hidden>
-<div class="budget-head"><div><h2>Коммерческое предложение</h2><p>Январь — июнь 2027 <button class="link" id="budget-plan" data-go="6">Что изменится за полгода <svg><use href="#arr"/></svg></button></p></div><strong>1 960 000 ₽</strong></div>
+<div class="budget-head"><div><h2>Коммерческое предложение</h2><p>Январь — июнь 2027 <button class="link" id="budget-plan" data-go="6">План на полгода <svg><use href="#arr"/></svg></button></p></div><strong>1 960 000 ₽</strong></div>
 <div id="timeline"></div>
 <div class="take"><p>Отдельно согласуем гонорары авторов, рекламу, внешнюю экспертизу, съёмку и хостинг.</p>
 <button class="link" id="bill">Смета <svg><use href="#plus"/></svg></button></div>
 </section>
-<section class="start" hidden>
-<h2>Что нужно для старта в&nbsp;январе</h2>
+<section class="start duo" hidden>
+<div class="talk"><h2>Что нужно <br>для старта</h2>
 <div class="list">
 <article><h3>Утвердить цели и бюджет</h3><p>План по заказам и выручке, смета на полгода и лимит на размещения.</p></article>
 <article><h3>Открыть доступ к статистике</h3><p>Продажи, цены, остатки и позиции в поиске на Ozon, Wildberries и Яндекс Маркете.</p></article>
-<article><h3>Передать материалы о продукте</h3><p>Фотографии упаковки, регистрационные документы и контакт службы качества. К февралю понадобятся домен и права на сообщества.</p></article>
+<article><h3>Передать материалы о продукте</h3><p>Фото упаковки, документы и контакт службы качества. К февралю понадобятся домен и права на сообщества.</p></article>
 </div>
-<div class="endshot"><img loading="lazy" src="assets/closebuy.webp" alt="Адеметикс в руках покупателя"></div>
-<a class="contact" href="https://t.me/bankowsky" target="_blank" rel="noopener">Анатолий Баньковский <span>Telegram</span><svg><use href="#arr"/></svg></a>
+<a class="contact" href="https://t.me/bankowsky" target="_blank" rel="noopener">Анатолий Баньковский <span>Telegram ↗</span></a></div>
+<div class="visual endshot"><img loading="lazy" src="assets/closebuy.webp" alt="Адеметикс в руках покупателя"></div>
 </section>
-<footer><span id="counter"></span><nav aria-label="Слайды"></nav>
+<button id="peek" aria-label="Развернуть карту" title="Потяните влево" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M16 5 9 12l7 7"/></svg></button>
+<aside id="atlas" aria-label="Интерактивная галактика каналов">
+<canvas id="dust" aria-hidden="true"></canvas>
+<div id="map"><div id="nodes"></div></div>
+<div id="sky-tally"></div>
+<button id="pull" aria-label="Развернуть карту" title="Потяните влево"><svg viewBox="0 0 24 24"><path d="M16 5 9 12l7 7"/></svg></button>
+<div class="sky-toolbar">
+<button id="expand-sky"><svg><use href="#open"/></svg><span>Развернуть карту</span></button>
+<div class="camera"><button id="smaller" aria-label="Отдалить">−</button><button id="reset-camera" aria-label="Вернуть исходный вид" title="Исходный вид"><svg><use href="#return"/></svg></button><button id="larger" aria-label="Приблизить">+</button></div>
+</div>
+</aside>
+<div id="connection" role="region" aria-label="Связи инструмента" aria-live="polite" hidden></div>
+</div>
+<div id="stories"></div>
+</div>
+<footer><span id="counter"></span><span id="fold-title"></span><nav aria-label="Слайды"></nav>
+<button id="more"><svg><use href="#down"/></svg><span></span></button>
 <button id="prev" title="Назад" aria-label="Назад"><svg><use href="#arr"/></svg></button>
 <button id="next" title="Далее" aria-label="Далее"><svg><use href="#arr"/></svg></button></footer>
 </main>
 <dialog id="modal"><button id="close" aria-label="Закрыть"><svg><use href="#x"/></svg></button><div id="inside"></div></dialog>
 <div id="notice" role="status" class="sr"></div>
-<script src="demand.js?v=8"></script><script src="cosmos.js?v=8"></script><script src="sources.js?v=8"></script><script src="motion.js?v=8"></script><script src="atlas.js?v=8"></script><script src="future.js?v=8"></script><script src="constellation.js?v=8"></script><script src="platforms.js?v=8"></script><script src="connections.js?v=8"></script><script src="deck.js?v=8"></script>
+<div id="turn" hidden role="dialog" aria-modal="true" aria-labelledby="turn-heading">
+<img src="assets/ab.svg" alt="Анатолий Баньковский">
+<div class="rotate-demo"><svg viewBox="0 0 124 124"><g><rect x="36" y="12" width="52" height="100" rx="8"/><path d="M55 103h14"/></g><path d="M12 57a50 50 0 0 1 42-45M43 6l12 6-6 12"/></svg></div>
+<h2 id="turn-heading">Поверните<br>телефон</h2>
+<p>В горизонтальном положении карту и&nbsp;примеры видно рядом.</p>
+<button id="stay">Смотреть вертикально</button>
+</div>
+<script src="demand.js?v=9"></script>
+<script src="cosmos.js?v=9"></script>
+<script src="sources.js?v=9"></script>
+<script src="motion.js?v=9"></script>
+<script src="atlas.js?v=9"></script>
+<script src="future.js?v=9"></script>
+<script src="constellation.js?v=9"></script>
+<script src="platforms.js?v=9"></script>
+<script src="connections.js?v=9"></script>
+<script src="stories.js?v=9"></script>
+<script src="deck.js?v=9"></script>
 </body></html>

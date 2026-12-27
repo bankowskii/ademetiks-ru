@@ -74,7 +74,7 @@ function relatives(item){
  const profile=page>=1&&page<=3?localRoutes[page-1]:null;
  const ids=[profile?.[item.key]||'',ties[item.key]||'',relatedHubs[item.hub]].join(' ').trim().split(/\s+/);
  const all=new Map(atlasData.map(p=>[p.key,p])),out=[],seen=new Set([item.hub]);
- const max=mobile()?2:3;
+ const max=innerWidth<900?2:3;
  for(const key of ids){
   const pt=all.get(key);if(!pt||!pt.lit||seen.has(pt.hub))continue;
   if(out.length>=max)break;
@@ -84,18 +84,20 @@ function relatives(item){
 }
 function nodeHash(){
  const base='#'+(page+1);
+ if(immersive)return base+'/sky'+(focusBase?'/plan':page===6&&futureMonth!==6?'/'+futureMonth:'');
  if(pinned)return base+(focusBase?'/start/':'/connect/')+pinned+(page===6&&futureMonth!==6?'/'+futureMonth:'');
- return page===6?futureHash():page===0&&focusBase?'#1/plan':base
+ if(page===6)return futureHash();
+ if(liveArea==='more')return base+'/more'+(focusBase?'/plan':'');
+ return page===0&&focusBase?'#1/plan':base
 }
 function bindBeam(pt){
  const b=pt.btn;
- // A newly enabled button can fire pointerenter under a stationary mouse
- // when the user turns a page. Show connections only on deliberate movement.
  b.onpointermove=e=>{
-  if(e.pointerType==='touch'||beamKey===pt.key||pinned||dialog.open||viewState||!pt.lit)return;
+  if(e.pointerType==='touch'||drawing||e.buttons||beamKey===pt.key||pinned||dialog.open||viewState||!pt.lit)return;
+  if(pt.box)pt.frozen=[mapW,mapH,pt.x,pt.y,pt.box];
   previewBeam(pt)
  };
- b.onpointerleave=()=>{if(!pinned&&beamKey===pt.key)clearBeam()};
+ b.onpointerleave=()=>{if(!pinned&&!drawing&&beamKey===pt.key)clearBeam()};
  b.onfocus=()=>{if(!pinned&&b.matches(':focus-visible')&&pt.lit&&!viewState&&!dialog.open)previewBeam(pt)};
  b.onblur=()=>{if(!pinned&&beamKey===pt.key)clearBeam()}
 }
@@ -105,65 +107,88 @@ function clearBeam(){
  hubMap.classList.remove('tracing');
  $('.bridges')?.replaceChildren();
  for(const pt of atlasData){
+  pt.frozen=null;
   pt.btn.classList.remove('chosen-star','related-star','local-star');
   pt.path?.classList.remove('traced-ray')
  }
+ placeLabels()
 }
 function releaseNode(updateHash=true,restore=false){
  if(!pinned&&!beamKey)return;
- const key=pinned,b=atlasData.find(item=>item.key===key)?.btn;
- if(key){
+ const b=skyIndex.get(pinned)?.btn;
+ if(pinned){
   b?.setAttribute('aria-pressed','false');
   if(restore)b?.focus({preventScroll:true});
   pinned='';panel.hidden=true;panel.replaceChildren();document.body.classList.remove('examining');
+  scenes.forEach(s=>s.inert=immersive);
   if(updateHash)history.replaceState(null,'',nodeHash())
  }
  clearBeam()
 }
-function nameFor(pt){
- if(pt.tap)return pt.btn.querySelector('span').textContent;
- return groupNames[pt.hub]
+const nameFor=x=>x.tap?toolsByKey[x.key].name:groupNames[x.hub];
+// The selected tool and its reference stay on the same spread as the map.
+const proofMap=[
+ {'hub-0':0,'hub-6':0,'hub-10':2,mseo:0,yaMarket:0,wild:1,reviews:2},
+ {'hub-2':1,'hub-4':2,'hub-6':0,'hub-11':1,tg:1,loyalty:1,landing:2,ozon:0,wild:0,yaMarket:0,mega:0,apteka:0},
+ {'hub-1':2,'hub-2':1,'hub-4':5,'hub-6':2,'hub-7':0,'hub-9':3,'hub-11':4,tg:2,promo:2,partner:0,sales:3,loyalty:4,webstore:5,commerce:5,wild:6,ozon:1}
+];
+const proofLines=[
+ ['В заголовке написано «30 капсул». На упаковке и в характеристиках указаны таблетки.','Покупатель видит на обложке 30 таблеток и витамины B9 и B12.','В отзыве на Wildberries покупатель обращает внимание на название товара.'],
+ ['На сайте можно выбрать маркетплейс или интернет-аптеку и перейти к продавцу.','С сайта по QR-коду переходят в Telegram за купоном на следующую покупку.','С первого экрана покупатель переходит к списку продавцов.'],
+ ['У партнёра есть свой промокод. Покупатель получает скидку, автор — процент от заказа.','Из публикации о новинке можно перейти к покупке на Ozon.','Один пост ведёт на две площадки. Читатель выбирает Ozon или Wildberries.','Промокод связывает оплаченный заказ с публикацией автора.','В Telegram покупателю предлагают скидку на следующий заказ.','В интернет-магазине можно выбрать продукт и оформить заказ.','На обложке крупно видны название, дозировка и количество капсул.']
+];
+const activityNotes={
+ oz:'«Адеметикс» представлен на Ozon, Wildberries и Яндекс Маркете.',
+ ut:'На «Ютеке» покупатель может найти «Гепарамакс Форте», сравнить предложения аптек и прочитать отзывы.',
+ vk:'ВКонтакте у Dr. Zubareva есть сообщество бренда.',
+ video:'У бренда свой видеоканал на YouTube. Материалы можно смотреть отдельно от ленты в соцсетях.',
+ dinsta:'Профиль Натальи Зубаревой в Instagram дополняет каналы бренда.',
+ dmax:'Наталья Зубарева ведёт авторский канал в MAX.',
+ blog:'На сайте Dr. Zubareva блог и каталог продуктов доступны в одном месте.',
+ podcast:'Подкаст позволяет подробно обсудить тему, которую затронули в короткой публикации.',
+ dya:'Продукцию Dr. Zubareva можно найти на Яндекс Маркете.',
+ dmega:'У Dr. Zubareva есть товары и на Мегамаркете.',
+ dut:'Продукцию можно найти на «Ютеке» и «Аптеке.ру».',
+ ratings:'Отзывы о магазине можно прочитать в Яндексе ещё до заказа на сайте.',
+ dmail:'На сайте магазина можно подписаться на рассылку.'
+};
+function brandEvidence(item){
+ const g=page-1,n=proofMap[g][item.key],data=comparisons[g][2][n];
+ const text=proofLines[g][n]||activityNotes[item.target]||comparisons[g][1];
+ const target=item.target;
+ const link=target&&refs[target]?href(refs[target],(directories[g].flatMap(a=>a.slice(1)).find(t=>t.split(':')[0]===target)||':Открыть на площадке').split(':')[1]):'';
+ const image=data?mediaPhoto(data[0],data[1],'data-roll="'+g+'" data-frame="'+n+'"','point-photo'):'';
+ return {text,image,link}
 }
 function selectedPanel(item,links){
  const profile=page>0&&page<4;
  const context=profile?comparisons[page-1][0]:page===6?'Адеметикс · '+monthNames[futureMonth-1]+' 2027':focusBase?'План работ':(item.tap?sectors[item.hub].title:'Диджитал-маркетинг');
  const name=item.tap?toolsByKey[item.key].name:sectors[item.hub].title;
  const topic=profileTopic(item.hub);
- const action=page===0?(item.tap?'Об инструменте':'Все инструменты'):page===6?'План работ':(!item.tap&&topic||item.key==='apteka'||item.key==='tg'&&page===3?'Сравнить бренды':'Открыть пример');
- const jump=links.map(x=>'<button data-related="'+x.key+'">'+esc(nameFor(x))+'</button>').join('<i>·</i>');
- const tool='<button id="connection-action">'+action+icon('arr')+'</button>';
- panel.innerHTML='<div class="connection-title"><small>'+esc(context)+'</small><h2>'+esc(name)+'</h2></div><div class="connection-neighbors">'+jump+'</div><div class="connection-ops">'+tool+'<button id="reset-map">'+icon('x')+' К карте</button></div>';
+ const action=!page||!skyPage()?(item.tap?'Об инструменте':'Все инструменты'):page===6?'План работ':(!item.tap&&topic||item.key==='apteka'||item.key==='tg'&&page===3?'Сравнить бренды':'Открыть пример');
+ const evidence=profile?brandEvidence(item):null;
+ const text=profile?evidence.text:page===6?deliverables[item.hub][2]:item.tap?toolsByKey[item.key].detail:sectors[item.hub].goal;
+ const jump=links.map(x=>'<button data-related="'+x.key+'">'+x.name+icon('arr')+'</button>').join('');
+ const tool='<button id="connection-action" class="cta">'+action+icon('arr')+'</button>';
+ panel.innerHTML='<div class="connection-title"><small>'+esc(context)+'</small><h2>'+esc(name)+'</h2></div><p>'+esc(text)+'</p>'+(evidence?.image||'')+'<div class="connection-neighbors">'+(evidence?.link||'')+jump+'</div><div class="connection-ops">'+tool+'<button id="reset-map">'+icon('x')+' К карте</button></div>';
  panel.classList.toggle('long-title',name.length>20);
- panel.hidden=false;
+ panel.classList.toggle('has-shot',!!evidence?.image);
+ panel.hidden=false;scenes[page].inert=true;
  $('#reset-map').onclick=()=>releaseNode(true,true);
- $('#connection-action').onclick=()=>{
-  const {key,hub,tap}=item;
-  releaseNode();
-  visitStar(key,hub,tap)
- };
+ $('#connection-action').onclick=()=>{const {key,hub,tap}=item;releaseNode();visitStar(key,hub,tap)};
  for(const b of panel.querySelectorAll('[data-related]'))b.onclick=()=>pinNode(b.dataset.related,true);
  document.body.classList.add('examining')
 }
 function pinNode(key,moveFocus=false){
  if(key===pinned){releaseNode(true,true);return}
- const item=atlasData.find(t=>t.key===key);
+ const item=skyIndex.get(key);
  if(!item||!item.lit||viewState||!mapPage())return;
- if(page===6)stopReplay();
- if(beamKey!==key)releaseNode(false);
+ stopReplay();if(beamKey!==key)releaseNode(false);
  pinned=key;item.btn.setAttribute('aria-pressed','true');
  const links=relatives(item);
- selectedPanel(item,links);
- previewBeam(item,links);
+ selectedPanel(item,links);previewBeam(item,links);
  history.replaceState(null,'',nodeHash());
  if(moveFocus)$('#connection-action').focus({preventScroll:true})
-}
-function refreshNode(){
- if(!pinned){clearBeam();return}
- const pt=atlasData.find(p=>p.key===pinned&&p.lit);
- if(!pt){releaseNode();return}
- clearBeam();pt.btn.setAttribute('aria-pressed','true');
- const dest=relatives(pt);
- selectedPanel(pt,dest);previewBeam(pt,dest)
 }
 function previewBeam(pt,targets=relatives(pt)){
  if(beamKey===pt.key)return;
@@ -178,115 +203,18 @@ function previewBeam(pt,targets=relatives(pt)){
   else if(item.hub===pt.hub&&item.lit)item.btn.classList.add('local-star');
   if(item.path&&(prominent.has(item.key)||item.hub===pt.hub&&item.lit))item.path.classList.add('traced-ray')
  }
- drawBridges(pt,targets)
+ $('.bridges').innerHTML=targets.map((x,j)=>'<path class="bridge" pathLength="1" data-dest="'+x.key+'" style="--j:'+j+'"/>').join('');
+ placeLabels();redrawBridges()
 }
-document.addEventListener('pointerdown',e=>{
- if(pinned&&!dialog.open&&!e.target.closest('button,a,#connection,dialog'))releaseNode()
+function redrawBridges(){
+ if(!beamSource)return;
+ const x=beamSource.x,y=beamSource.y;
+ for(const p of $$('.bridge')){
+  const dest=skyIndex.get(p.dataset.dest);
+  const a=dest.x,b=dest.y,d=Math.hypot(a-x,b-y),k=Math.min(.17,64/d);
+  p.setAttribute('d','M'+x+' '+y+' Q'+((a+x)/2+(b-y)*k)+' '+((b+y)/2-(a-x)*k)+' '+a+' '+b)
+ }
+}
+document.addEventListener('click',e=>{
+ if(pinned&&!dialog.open&&performance.now()>=suppressClick&&!e.target.closest('button,a,#connection,dialog'))releaseNode()
 });
-
-// Route temporary threads through free space. The permanent constellation
-// and its labels never move. A small raster plus a visibility pass keeps
-// the number of bends low, even when the viewport is tall.
-function drawBridges(source,targets){
- const layer=$('.bridges');
- if(!layer||!targets.length)return;
- const small=mobile(),W=small?420:1600,H=starHeight;
- const top=small?92:69,bottom=H-(small?172:122);
- const frame=$('#nodes').getBoundingClientRect(),scale=frame.width/W;
- const point=t=>[t.x,parseFloat(t.btn.style.top)];
- const radius=small?2:4,cell=small?3:6;
- const cols=Math.floor(W/cell),rows=Math.floor(H/cell);
- const mask=new Uint8Array(W*H);
- function box(x0,y0,x1,y1){
-  const l=Math.max(0,Math.floor(x0)),r=Math.min(W,Math.ceil(x1));
-  for(let y=Math.max(0,Math.floor(y0));y<Math.min(H,Math.ceil(y1));y++)mask.fill(1,y*W+l,y*W+r)
- }
- function obstacle(el,pad){
-  const r=el.getBoundingClientRect();if(!r.width||!r.height)return;
-  const more=el.dataset.number?el.dataset.number.length*(small?9:14)+(small?4:8):0;
-  box((r.left-frame.left)/scale-pad,(r.top-frame.top)/scale-pad,(r.right-frame.left)/scale+pad+more,(r.bottom-frame.top)/scale+pad)
- }
- const bright=[source,...targets];
- for(const item of atlasData){
-  obstacle(item.btn.querySelector('span'),small?0:1.5);
-  if(!bright.includes(item)){
-   const [x,y]=point(item),r=item.tap?radius+1:small?8:13;
-   box(x-r,y-r,x+r,y+r)
-  }
- }
- if(!small){
-  // Use the same clear area for the title and the pinned detail.
-  box(508,H/2-180,1092,H/2+135);
-  if(pinned)obstacle(panel,8)
- }
- function blocked(x,y){
-  return x<9||x>W-9||y<top||y>bottom||mask[Math.round(y)*W+Math.round(x)]!==0
- }
- function straight(a,b){
-  const dx=b[0]-a[0],dy=b[1]-a[1],steps=Math.ceil(Math.hypot(dx,dy)/(small?1:2));
-  for(let i=1;i<steps;i++)if(blocked(a[0]+dx*i/steps,a[1]+dy*i/steps))return false;
-  return true
- }
- const xy=i=>[i%cols*cell,Math.floor(i/cols)*cell];
- const available=new Uint8Array(cols*rows);
- for(let i=0;i<available.length;i++)available[i]=!blocked(i%cols*cell,Math.floor(i/cols)*cell);
- function nearest(p){
-  let x=Math.round(p[0]/cell),y=Math.round(p[1]/cell),i=y*cols+x;
-  if(available[i])return i;
-  for(let d=1;d<6;d++)for(let v=-d;v<=d;v++)for(let u=-d;u<=d;u++){
-   const j=i+u+cols*v;
-   if(available[j]&&straight(p,xy(j)))return j
-  }
-  return -1
- }
- function route(a,b){
-  if(straight(a,b))return [a,b];
-  const start=nearest(a),end=nearest(b);
-  if(start<0||end<0)return [];
-  const previous=new Int32Array(available.length);previous.fill(-1);
-  const queue=new Int32Array(available.length);
-  queue[0]=start;previous[start]=start;
-  const steps=[1,-1,cols,-cols,cols+1,cols-1,-cols+1,-cols-1];
-  let head=0,tail=1;
-  while(head<tail&&previous[end]<0){
-   const u=queue[head++];
-   for(const step of steps){
-    const v=u+step;
-    if(previous[v]===-1&&available[v]){
-     previous[v]=u;queue[tail++]=v
-    }
-   }
-  }
-  if(previous[end]<0)return [];
-  let route=[b];
-  for(let v=end;v!==start;v=previous[v])route.push(xy(v));
-  route.push(xy(start),a);
-  let simplified=[a];
-  for(let i=route.length-1;i>0;){
-   let j=0;
-   while(j<i-1&&!straight(route[i],route[j]))j++;
-   simplified.push(route[j]);i=j
-  }
-  return simplified
- }
- function softened(pts){
-  let d='M'+pts[0].join(' ');
-  for(let j=1;j<pts.length-1;j++){
-   const v=pts[j];
-   const offset=(to)=>{
-    const dx=to[0]-v[0],dy=to[1]-v[1],w=Math.min(.38,(small?5:12)/(Math.hypot(dx,dy)||1));
-    return [v[0]+w*dx,v[1]+w*dy].map(n=>n.toFixed(1)).join(' ')
-   };
-   d+=' L'+offset(pts[j-1])+' Q'+v.join(' ')+' '+offset(pts[j+1])
-  }
-  return d+' L'+pts.at(-1).join(' ')
- }
- const paths=[];
- for(const [j,target] of targets.entries()){
-  const vs=route(point(source),point(target));
-  if(vs.length<2)continue;
-  const path='<path class="bridge" pathLength="1" data-dest="'+target.key+'" style="--j:'+j+'" d="'+softened(vs)+'"/>';
-  paths.push(path)
- }
- layer.innerHTML=paths.join('')
-}

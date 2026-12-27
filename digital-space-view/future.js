@@ -22,26 +22,18 @@ const horizon=[
 const monthNames=['Январь','Февраль','Март','Апрель','Май','Июнь'];
 let futureMonth=6, playback=0;
 function futureHash(){
- if(!$('#order-route').hidden)return '#7/route';
- if(!$('#plan-table').hidden)return '#7/table'+(futureMonth===6?'':'/'+futureMonth);
+ if(liveArea==='route')return '#7/route';
+ if(liveArea==='table')return '#7/table'+(futureMonth===6?'':'/'+futureMonth);
  return futureMonth===6?'#7':'#7/month/'+futureMonth
 }
 function resetFuture(){
  stopReplay();
  if(page!==6)return;
- $('#order-route').hidden=true;$('#future').hidden=false;$('#plan-table').hidden=true;$('#future-sky').hidden=false;
  $('#stages').innerHTML=months.map((label,j)=>'<button data-stage="'+(j+1)+'" aria-label="'+monthNames[j]+' 2027">'+label+'</button>').join('');
  frame(6,false)
 }
-function setTable(open){
- stopReplay();$('#plan-table').hidden=!open;$('#future-sky').hidden=open;
- surface();history.replaceState(null,'',futureHash())
-}
-function toggleRoute(open){
- stopReplay();$('#order-route').hidden=!open;$('#future').hidden=open;surface();
- history.replaceState(null,'',futureHash());
- if(!reduced.matches)$(open?'#order-route':'#future').animate([{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'})
-}
+function setTable(open){stopReplay();goDepth(open?'table':'')}
+function toggleRoute(open){stopReplay();goDepth(open?'route':'')}
 const recap=[
  'Проверяем карточки на трёх площадках и начинаем отслеживать упоминания бренда.',
  'Запускаем сайт и четыре канала. В Дзене выходят первые восемь статей.',
@@ -77,13 +69,11 @@ function frame(n,sync=true){
  const stat=(caption,num)=>'<span>'+caption+' <b>'+num+' <small>из '+branches.length+'</small></b></span>';
  $('.future-summary').innerHTML='<span>Направления</span>'+stat('Сейчас',branchCount(1))+stat('<span>'+monthNames[n-1]+' <i>2027</i></span> <em>план</em>',count);
  $$('[data-stage]').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===n-1)));
- $('#progress-count').innerHTML='<b class="starting">'+branchCount(1)+'</b>'+icon('arr')+'<b>'+count+'</b> из '+branches.length+' направлений';
+ $$('[data-term-month]').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===n-1)));
  $('#future-note').innerHTML='<b>'+monthNames[n-1]+' 2027</b> · '+recap[n-1];
- $('#plan-month').textContent=n===6?'Через полгода':monthNames[n-1]+' 2027 · план';
- if(sync){
-  if(mapPage())syncSky();
-  history.replaceState(null,'',futureHash())
- }
+ $('#plan-month').textContent=n===6?'Через полгода':'План на '+monthsLower[n-1];
+ $('#month-art').innerHTML=monthPicture(n);
+ if(sync){updateMap();history.replaceState(null,'',futureHash())}
 }
 function stopReplay(){
  clearInterval(playback);playback=0;
@@ -91,9 +81,9 @@ function stopReplay(){
  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4L20 12 6 20Z"/></svg>По месяцам'
 }
 $('#open-table').onclick=()=>setTable(true);
-$('#show-stars').onclick=()=>setTable(false);
+
 $('#open-route').onclick=()=>toggleRoute(true);
-$('#back-plan').onclick=()=>toggleRoute(false);
+
 $('#stages').onclick=e=>{let b=e.target.closest('button');if(b){stopReplay();frame(+b.dataset.stage)}};
 $('#replay').onclick=()=>{
  if(playback){stopReplay();return}
