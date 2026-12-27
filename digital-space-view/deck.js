@@ -1,5 +1,5 @@
 'use strict';
-const titles=['Диджитал-маркетинг 2027','Адеметикс','Гепарамакс Форте','Наталья Зубарева','Поисковый спрос','Карточка глазами покупателя','Путь к заказу','Приоритеты','Коммерческое предложение','Что нужно для старта'];
+const titles=['Диджитал-маркетинг 2027','Адеметикс','Гепарамакс Форте','Наталья Зубарева','Поисковый спрос','Карточка глазами покупателя','Адеметикс через полгода','Приоритеты','Коммерческое предложение','Что нужно для старта'];
 const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
 const slug=n=>String(n).padStart(2,'0');
 const money=n=>n.toLocaleString('ru-RU');
@@ -16,7 +16,7 @@ function shot([file,title,link],extra=''){
  return '<button class="shot '+extra+'" data-img="'+file+'" data-title="'+title+'" data-url="'+(link||'')+'"><img src="assets/'+file+'.webp" alt="'+title+'"><i>'+icon('lens')+'</i></button>'
 }
 comparisons.forEach(([title,desc,photos],i)=>{
- scenes[i+1].innerHTML='<div class="summary"><small>' +['Наш бренд','Прямой конкурент','Бренд нутрицевтиков Dr. Zubareva'][i]+'</small><h2>'+title+'</h2><p class="lead">'+desc+'</p></div><div class="exhibit"><div class="stack">'+shot(photos[0],'mainshot')+shot(photos[i===0?3:1],'sideshot')+'</div><button class="link gallery" data-gallery="'+i+'">'+photos.length+' '+(photos.length===3?'примера':'примеров')+icon('arr')+'</button></div><div class="mapkey"><span class="star-key"></span>Видно покупателю<button class="link" data-compare>Сравнить бренды '+icon('plus')+'</button></div><div class="brand-links">'+leads[i].map(brandLink).join('')+'<button class="link" data-dir="'+i+'">Все ссылки '+icon('plus')+'</button></div>'
+ scenes[i+1].innerHTML='<div class="summary"><small>' +['Наш бренд','Прямой конкурент','Бренд нутрицевтиков Dr. Zubareva'][i]+'</small><h2>'+title+'</h2><p class="lead">'+desc+'</p></div><div class="exhibit"><div class="stack">'+shot(photos[0],'mainshot')+shot(photos[i===0?3:1],'sideshot')+'</div><button class="link gallery" data-gallery="'+i+'">'+photos.length+' '+(photos.length===3?'примера':'примеров')+icon('arr')+'</button></div><div class="mapkey"><b>'+mark+branchCount(i+1)+' из '+branches.length+'<span> направлений</span></b><button class="link" data-compare>Сравнить бренды '+icon('plus')+'</button>'+(i?'':'<button class="link" data-go="6">Через полгода '+icon('arr')+'</button>')+'</div><div class="brand-links">'+leads[i].map(brandLink).join('')+'<button class="link" data-dir="'+i+'">Все ссылки '+icon('plus')+'</button></div>'
 });
 const examples=[
  ['Публикация','Автор объясняет, как выбрать продукт с адеметионином.','dzena','Статья в Дзене'],
@@ -73,6 +73,7 @@ const frequency=q=>allQueries.find(([term])=>term===q)[1];
 const brandDemand=frequency('Адеметикс');
 const percent=(part,whole)=>(part/whole*100).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})+' %';
 const queryTotal=total(allQueries.map(r=>r[1])),brandTotal=total(allQueries.filter(([q])=>/адеметикс/i.test(q)).map(r=>r[1]));
+sizeVolumes();
 $('#clouds').insertAdjacentHTML('beforeend',examplesQ.map((q,i)=>'<a class="word" href="'+esc(wordURL(q))+'" target="_blank" rel="noopener noreferrer" aria-label="Вордстат, '+esc(q)+'"><strong>'+money(frequency(q))+'</strong><span>«'+q+'» <i>↗</i></span><em>'+(i<3?'«Адеметикс» — <b>'+percent(brandDemand,frequency(q))+'</b>':'Запрос по бренду')+'</em></a>').join(''));
 function core(i=0){
  pop('<h3>100 поисковых запросов</h3><p>Яндекс Вордстат, Россия, 16 ноября — 15 декабря 2026</p><div class="groups">'+coreLabels.map((t,j)=>'<button data-group="'+j+'">'+t+'</button>').join('')+'</div><div id="qtable"></div>','wide');
@@ -92,7 +93,8 @@ $('#share').onclick=proportions;
 $('#track').onclick=()=>pop('<h3>Что привело к покупке</h3><p>По меткам на ссылках увидим, из каких публикаций люди пришли на сайт и к какому продавцу перешли.</p><p>Заказы по промокодам сверим со статистикой площадок через 7 и 14 дней. Сравним стоимость заказа у разных авторов.</p><h4>Что изменилось на витрине</h4><p>Для каждого запроса сравним позицию товара, показы, переходы в карточку, добавления в корзину и заказы до и после обновления.</p>');
 function recordOverlay(){
  if(viewState)return;
- const path=inside.querySelector('.directory')?'links':
+ const path=inside.querySelector('[data-details]')?'area/'+inside.querySelector('[data-details]').dataset.details:
+  inside.querySelector('.directory')?'links':
   inside.querySelector('.triptych')?'compare':inside.querySelector('#find-star')?'all':
   inside.querySelector('.ratios')?'share':inside.querySelector('#qtable')?'core':
   inside.querySelector('.proof-detail')?'cards':inside.querySelector('.copy-plan')?'structure':
@@ -100,7 +102,7 @@ function recordOverlay(){
   inside.querySelector('.pager')&&page>0&&page<4?'photos/'+(pic+1):
   inside.querySelector('.pager')&&page===5&&gal>=5?['reference','mishido','design'][gal-5]+'/'+(pic+1):
   page===6&&inside.querySelector('h3')?.textContent==='Что привело к покупке'?'track':'';
- const h='#'+(page+1)+(path?'/'+path:'');
+ const h=page===6&&!path?futureHash():'#'+(page+1)+(path?'/'+path:'');
  if(h!==location.hash)history.replaceState(null,'',h)
 }
 function pop(html,cls=''){
@@ -140,7 +142,6 @@ $('#checklist').onclick=()=>pop('<h3>От запроса до выбора уп�
 const getIndex=()=>M.max(0,M.min(9,parseInt(location.hash.slice(1),10)-1||0));
 function show(i){
  if(i<0||i>9)return;
- const oldMap=$("#map").getBoundingClientRect();
  if(dialog.open){gal=-1;dialog.close();}
  prevPage=page;page=i;focusBase=false;$('#focus').setAttribute('aria-pressed','false');$('#focus').childNodes[1].nodeValue='С чего начнём ';
  document.body.dataset.page=i;document.body.classList.toggle('paper',i>=5);document.body.classList.toggle('compare-view',i>0&&i<4);
@@ -150,16 +151,12 @@ function show(i){
  $$('nav button').forEach((b,j)=>b.setAttribute('aria-current',j===i?'step':'false'));
  $('#notice').textContent=(i+1)+' из 10. '+titles[i];
  if(location.hash!=='#'+(i+1))history.replaceState(null,'','#'+(i+1));
- reflectMap();fit();document.dispatchEvent(new Event('page-shown'));
+ reflectMap();resetFuture();fit();document.dispatchEvent(new Event('page-shown'));
  if(!reduced.matches&&i!==prevPage){
-  if(prevPage<4&&i<4&&oldMap.width>0&&!mobile()){
-   let next=$('#map').getBoundingClientRect();let dx=(oldMap.left+oldMap.width/2-next.left-next.width/2)/scale,dy=(oldMap.top+oldMap.height/2-next.top-next.height/2)/scale;
-   $('#map').animate([{transform:'translate('+dx+'px,'+dy+'px) scale('+oldMap.width/next.width+','+oldMap.height/next.height+')',opacity:.25},{transform:'none',opacity:1}],{duration:900,easing:'cubic-bezier(.16,.68,.14,1)'})
-  }
   scenes[i].animate([{opacity:0,transform:'perspective(1400px) translateZ(-70px) translateY(14px)'},{opacity:1,transform:'none'}],{duration:590,easing:'cubic-bezier(.15,.7,.18,1)'});
  }
 }
-$('#focus').onclick=()=>{focusBase=!focusBase;toggleSky();paint(performance.now())};
+$('#focus').onclick=()=>{focusBase=!focusBase;toggleSky();seedSky();history.replaceState(null,'',focusBase?'#1/plan':'#1')};
 $('nav').innerHTML=titles.map((t,i)=>'<button title="'+t+'" aria-label="'+t+'" data-go="'+i+'"></button>').join('');
 $('#contents').onclick=()=>pop('<h3>Адеметикс в России</h3><div class="toc">'+titles.map((t,i)=>'<button data-go="'+i+'"><small>'+slug(i+1)+'</small>'+t+'</button>').join('')+'</div>','wide');
 $('#home').onclick=()=>show(0);$('#prev').onclick=()=>show(page-1);$('#next').onclick=()=>show((page+1)%10);
@@ -168,7 +165,7 @@ if(!document.fullscreenEnabled)$('#full').hidden=true;
 $('#close').onclick=()=>dialog.close();dialog.addEventListener('close',()=>{
  if(dialog.open)return;
  gal=-1;inside.replaceChildren();
- if(!viewState&&location.hash.includes('/'))history.replaceState(null,'','#'+(page+1));
+ if(!viewState&&location.hash.includes('/'))history.replaceState(null,'',page===6?futureHash():'#'+(page+1));
 });
 dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
 document.addEventListener('click',e=>{
@@ -183,6 +180,7 @@ document.addEventListener('click',e=>{
  if(d.proof!=null)inspectProof(+d.proof);
  if(d.query)core(+d.query);
  if(d.group)group(+d.group);
+ if(d.area!=null){explainArea(+d.area);return}
  if(d.offer){
   let [title,count,row,txt,metric]=offers[+d.offer];
   pop('<small>'+count+'</small><h3>'+title+'</h3><p>'+txt+'</p><p>'+metric+'</p>')
@@ -201,6 +199,7 @@ document.addEventListener('keydown',e=>{
   if(gal>=0&&['ArrowRight','ArrowLeft'].includes(k))gallery(gal,pic+(k==='ArrowRight'?1:-1));return
  }
  if(k===' '&&e.target.closest('button,a')&&e.target.matches(':focus-visible'))return;
+ if(k==='Escape'&&page===6&&!$('#order-route').hidden){toggleRoute(false);return}
  if(k==='Escape'&&viewState){closeSky();return}
  if(['ArrowRight','ArrowDown','PageDown',' '].includes(k)){e.preventDefault();show(page+1)}
  if(['ArrowLeft','ArrowUp','PageUp'].includes(k)){e.preventDefault();show(page-1)}
@@ -223,6 +222,7 @@ function loadPage(){
  show(getIndex());
  if(page===0&&sectorsById[group])jumpIn(sectorsById[group],key);
  if(page===0&&group==='all')searchSky();
+ if(page===0&&group==='plan')$('#focus').click();
  if(page>0&&page<4&&group==='links')directory(page-1);
  if(page>0&&page<4&&group==='compare')compareAll();
  if(page>0&&page<4&&group==='photos')gallery(page-1,offset);
@@ -233,7 +233,10 @@ function loadPage(){
  if(page===5&&group==='reference')gallery(5,offset);
  if(page===5&&group==='mishido')gallery(6,offset);
  if(page===5&&group==='design')gallery(7,offset);
+ if(page===6&&(group==='track'||group==='route'))toggleRoute(true);
+ if(page===6&&group==='month'&&+key>=1&&+key<=6)frame(+key);
  if(page===6&&group==='track')$('#track').click();
+ if(page===6&&group==='area'&&horizon.some(row=>row[0]===Number(key)))explainArea(Number(key));
  if(page===8&&group==='bill')$('#bill').click();
 }
 addEventListener('hashchange',loadPage);loadPage();

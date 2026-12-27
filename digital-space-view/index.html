@@ -3,16 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#060b19">
+<meta name="theme-color" content="#16181e">
 <meta name="robots" content="noindex,nofollow">
 <title>Адеметикс в России · Digital Space View 2027</title>
 <link rel="icon" href="assets/ab.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/montserrat.css">
-<link rel="stylesheet" href="style.css?v=4">
-<link rel="stylesheet" href="space.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="space.css?v=5">
 </head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="spark" viewBox="0 0 24 24"><path d="M12 0C13.6 8.6 15.4 10.4 24 12C15.4 13.6 13.6 15.4 12 24C10.4 15.4 8.6 13.6 0 12C8.6 10.4 10.4 8.6 12 0Z"/></symbol>
 <symbol id="arr" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
 <symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
 <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
@@ -20,7 +21,6 @@
 <symbol id="grid" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol>
 <symbol id="lens" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M10 7v6m-3-3h6"/></symbol>
 </defs></svg>
-<div id="sky" aria-hidden="true"></div><canvas id="stars" aria-hidden="true"></canvas>
 <main id="deck" aria-label="Адеметикс в России">
 <header>
 <button id="home" aria-label="К началу"><img src="assets/ab.svg" alt="Анатолий Баньковский"></button>
@@ -28,11 +28,11 @@
 <button id="contents" title="Все слайды" aria-label="Все слайды"><svg><use href="#grid"/></svg></button>
 <button id="full" title="Во весь экран (F)" aria-label="Во весь экран"><svg><use href="#expand"/></svg></button>
 </header>
-<div id="map"><canvas id="lines" aria-hidden="true"></canvas><div id="nodes"></div></div>
+<div id="map"><div id="nodes"></div></div>
 <section class="cover">
 <div class="intro">
-<h1>Диджитал-<br>маркетинг <em>2027</em></h1>
-<div class="opening"><button id="focus" aria-pressed="false"><span class="star-key"></span>С чего начнём <svg><use href="#arr"/></svg></button>
+<h1>Диджитал-маркетинг <em>2027</em></h1>
+<div class="opening"><button id="focus" aria-pressed="false"><svg class="mark" aria-hidden="true"><use href="#spark"/></svg>С чего начнём <svg><use href="#arr"/></svg></button>
 <button data-space="index" id="catalog"><svg><use href="#lens"/></svg>Все 300 инструментов</button>
 <button data-go="8" id="shortcut">К предложению <svg><use href="#arr"/></svg></button></div>
 </div>
@@ -44,7 +44,7 @@
 <section class="demand" hidden>
 <h2>Что ищут покупатели</h2>
 <p class="lead">Яндекс Вордстат · Россия · 16&nbsp;ноября — 15&nbsp;декабря 2026</p>
-<div id="clouds"><canvas id="points"></canvas></div>
+<div id="clouds"><div class="volumes" aria-hidden="true"></div></div>
 <div class="take"><p>«Адеметионин 400 мг» ищут <b>почти в 40 раз чаще</b>, чем «Адеметикс».</p>
 <div class="demand-links"><button class="link" id="core">100 запросов <svg><use href="#plus"/></svg></button><button class="link" id="share">Доля запросов <svg><use href="#plus"/></svg></button></div></div>
 </section>
@@ -55,10 +55,19 @@
 <button class="link" id="checklist">Структура карточки <svg><use href="#plus"/></svg></button></div>
 </section>
 <section class="journey" hidden>
+<div id="future">
+<div class="future-head"><h2>«Адеметикс» через полгода</h2><button id="open-route" class="link">Путь к заказу <svg><use href="#arr"/></svg></button></div>
+<div class="future-summary"></div>
+<div id="changes"></div>
+<div class="stepping"><button id="replay" aria-pressed="false"></button><div id="stages"></div><button class="link" data-go="8">К предложению <svg><use href="#arr"/></svg></button></div>
+</div>
+<div id="order-route" hidden>
+<button id="back-plan" class="link"><svg><use href="#arr"/></svg> За полгода</button>
 <h2>Как довести покупателя до заказа</h2>
 <div class="route"></div>
 <div class="take"><p>Сравним переходы по ссылкам и оплаченные заказы по промокодам авторов.</p>
 <button class="link" id="track">Как считаем продажи <svg><use href="#plus"/></svg></button></div>
+</div>
 </section>
 <section class="priority" hidden>
 <h2>Приоритеты продвижения</h2>
@@ -66,7 +75,7 @@
 <aside id="task" aria-live="polite"></aside>
 </section>
 <section class="budget" hidden>
-<div class="budget-head"><div><h2>Коммерческое предложение</h2><p>Январь — июнь 2027</p></div><strong>1 960 000 ₽</strong></div>
+<div class="budget-head"><div><h2>Коммерческое предложение</h2><p>Январь — июнь 2027 <button class="link" id="budget-plan" data-go="6">Что изменится за полгода <svg><use href="#arr"/></svg></button></p></div><strong>1 960 000 ₽</strong></div>
 <div id="timeline"></div>
 <div class="take"><p>Отдельно согласуем гонорары авторов, рекламу, внешнюю экспертизу, съёмку и хостинг.</p>
 <button class="link" id="bill">Смета <svg><use href="#plus"/></svg></button></div>
@@ -87,5 +96,5 @@
 </main>
 <dialog id="modal"><button id="close" aria-label="Закрыть"><svg><use href="#x"/></svg></button><div id="inside"></div></dialog>
 <div id="notice" role="status" class="sr"></div>
-<script src="demand.js?v=4"></script><script src="cosmos.js?v=4"></script><script src="sources.js?v=4"></script><script src="motion.js?v=4"></script><script src="atlas.js?v=4"></script><script src="deck.js?v=4"></script>
+<script src="demand.js?v=5"></script><script src="cosmos.js?v=5"></script><script src="sources.js?v=5"></script><script src="motion.js?v=5"></script><script src="atlas.js?v=5"></script><script src="future.js?v=5"></script><script src="deck.js?v=5"></script>
 </body></html>
