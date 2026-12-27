@@ -29,14 +29,14 @@ function resetFuture(){
  if(page!==6)return;
  $('#order-route').hidden=true;$('#future').hidden=false;
  $('#stages').innerHTML=months.map((label,j)=>'<button data-stage="'+(j+1)+'" aria-label="'+monthNames[j]+' 2027">'+label+'</button>').join('');
- frame(6)
+ frame(6,false)
 }
 function toggleRoute(open){
  stopReplay();$('#order-route').hidden=!open;$('#future').hidden=open;
  history.replaceState(null,'',futureHash());
  if(!reduced.matches)$(open?'#order-route':'#future').animate([{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'})
 }
-function frame(n){
+function frame(n,sync=true){
  futureMonth=n;
  let count=0;
  const rows=horizon.map(([id,,now,phases])=>{
@@ -62,7 +62,7 @@ function frame(n){
  const stat=(caption,num)=>'<span>'+caption+' <b>'+num+' <small>из '+branches.length+'</small></b></span>';
  $('.future-summary').innerHTML='<span>Направления</span>'+stat('Сейчас',branchCount(1))+stat('<span>'+monthNames[n-1]+' <i>2027</i></span> <em>план</em>',count);
  $$('[data-stage]').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===n-1)));
- history.replaceState(null,'',futureHash())
+ if(sync)history.replaceState(null,'',futureHash())
 }
 function stopReplay(){
  clearInterval(playback);playback=0;

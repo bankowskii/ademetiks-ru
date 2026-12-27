@@ -13,7 +13,7 @@ const comparisons=[
  [['zub-brand','Партнёрская программа Dr. Zubareva','partner'],['zub-ozon','Публикация о новинке со ссылкой на Ozon','feed'],['zub-choice','Две ссылки на покупку в одном посте','choice'],['zub-partner','Промокод партнёра и процент от продаж','partner'],['zub-repeat','Предложение для повторной покупки','discount'],['zub-shop','Акция в интернет-магазине','dr'],['zubwb1','Обложка «Магний+» на Wildberries','dwb']]]
 ];
 function shot([file,title,link],extra=''){
- return '<button class="shot '+extra+'" data-img="'+file+'" data-title="'+title+'" data-url="'+(link||'')+'"><img src="assets/'+file+'.webp" alt="'+title+'"><i>'+icon('lens')+'</i></button>'
+ return '<button class="shot '+extra+'" data-img="'+file+'" data-title="'+title+'" data-url="'+(link||'')+'"><img loading="lazy" src="assets/'+file+'.webp" alt="'+title+'"><i>'+icon('lens')+'</i></button>'
 }
 comparisons.forEach(([title,desc,photos],i)=>{
  scenes[i+1].innerHTML='<div class="summary"><small>' +['Наш бренд','Прямой конкурент','Бренд нутрицевтиков Dr. Zubareva'][i]+'</small><h2>'+title+'</h2><p class="lead">'+desc+'</p></div><div class="exhibit"><div class="stack">'+shot(photos[0],'mainshot')+shot(photos[i===0?3:1],'sideshot')+'</div><button class="link gallery" data-gallery="'+i+'">'+photos.length+' '+(photos.length===3?'примера':'примеров')+icon('arr')+'</button></div><div class="mapkey"><b>'+mark+branchCount(i+1)+' из '+branches.length+'<span> направлений</span></b><button class="link" data-compare>Сравнить бренды '+icon('plus')+'</button>'+(i?'':'<button class="link" data-go="6">Через полгода '+icon('arr')+'</button>')+'</div><div class="brand-links">'+leads[i].map(brandLink).join('')+'<button class="link" data-dir="'+i+'">Все ссылки '+icon('plus')+'</button></div>'
@@ -130,7 +130,7 @@ const designs=[
  ['MISHIDO','Отдельно указаны масса цитрата и количество калия в порции.','mishwb1'],
  ['Наш вариант','В выдаче видны компонент, 400 мг на таблетку и 30 таблеток в упаковке.','firstb']
 ];
-$('#design-grid').innerHTML=designs.map(([name,cap,img],i)=>'<article><h3>'+name+'</h3><button data-proof="'+i+'" class="design-picture"><img src="assets/'+img+'.webp" alt="'+name+'">'+(!i?'<div class="snippet"><small>Описание Wildberries</small><img alt="Удобная форма в виде капсул" src="assets/wb-fragment.webp"></div>':'')+'<i>'+icon('lens')+'</i></button><p>'+cap+'</p><div class="source-row">'+[brandLink('wb:WB')+brandLink('ya:Маркет'),brandLink('dwb:Wildberries'),brandLink('mishido:Wildberries'),'<button data-proof="3">Галерея '+icon('plus')+'</button>'][i]+'</div></article>').join('');
+$('#design-grid').innerHTML=designs.map(([name,cap,img],i)=>'<article><h3>'+name+'</h3><button data-proof="'+i+'" class="design-picture"><img loading="lazy" src="assets/'+img+'.webp" alt="'+name+'">'+(!i?'<div class="snippet"><small>Описание Wildberries</small><img loading="lazy" alt="Удобная форма в виде капсул" src="assets/wb-fragment.webp"></div>':'')+'<i>'+icon('lens')+'</i></button><p>'+cap+'</p><div class="source-row">'+[brandLink('wb:WB')+brandLink('ya:Маркет'),brandLink('dwb:Wildberries'),brandLink('mishido:Wildberries'),'<button data-proof="3">Галерея '+icon('plus')+'</button>'][i]+'</div></article>').join('');
 function inspectProof(i){
  if(i===0){
   pop('<h3>На фото таблетки, в тексте капсулы</h3><div class="proof-detail"><div><h4>Wildberries</h4><div class="proof-pair"><button data-img="wb1" data-title="На обложке указано 30 таблеток"><img src="assets/wb1.webp" alt="30 таблеток"></button><div><small>Описание</small><img src="assets/wb-fragment.webp" alt="Удобная форма в виде капсул"><small>Форма выпуска</small><img src="assets/wb-form.webp" alt="капсулы/таблетки"></div></div><p>На фото 30 таблеток, а в описании указаны капсулы.</p>'+brandLink('wb:Карточка товара')+'</div><div><h4>Яндекс Маркет</h4><button data-img="yamform" data-title="Карточка Адеметикса на Яндекс Маркете"><img src="assets/yamform.webp" alt="30 капсул в названии и таблетка в характеристиках"></button><p>В названии указаны «30 капсул», в характеристиках — «таблетка».</p>'+brandLink('ya:Карточка товара')+'</div></div>','wide proofs-dialog');return
@@ -140,17 +140,20 @@ function inspectProof(i){
 $('#checklist').onclick=()=>pop('<h3>От запроса до выбора упаковки</h3><div class="copy-plan"><h4>Заголовок для поиска</h4><p>Адеметионин 400 мг с витаминами B9 и B12, Адеметикс, 30 таблеток</p><h4>Обложка для покупателя</h4><p>Покажем упаковку и три ответа крупно. Что внутри? Сколько в таблетке? Сколько таблеток в упаковке?</p><h4>Характеристики и фильтры</h4><p>В каждой карточке укажем одну форму выпуска, 30 таблеток и состав на одну таблетку. Сверим единицы и значения с документами.</p><h4>Галерея и описание</h4><p>Покажем этикетку, состав и документы. Ответим на вопросы о названии и упаковке. Сравним переходы и заказы по трём вариантам обложки.</p></div><div class="detail-links"><button class="link" data-proof="0">Скриншоты карточек '+icon('plus')+'</button><button class="link" data-proof="3">Макеты '+icon('plus')+'</button></div>','wide');
 
 const getIndex=()=>M.max(0,M.min(9,parseInt(location.hash.slice(1),10)-1||0));
-function show(i){
+function show(i,readLink=false){
  if(i<0||i>9)return;
  if(dialog.open){gal=-1;dialog.close();}
  prevPage=page;page=i;focusBase=false;$('#focus').setAttribute('aria-pressed','false');$('#focus').childNodes[1].nodeValue='С чего начнём ';
  document.body.dataset.page=i;document.body.classList.toggle('paper',i>=5);document.body.classList.toggle('compare-view',i>0&&i<4);
  scenes.forEach((s,j)=>{s.hidden=j!==i;s.setAttribute('aria-label',titles[j])});
+ for(const image of scenes[i].querySelectorAll('img[loading="lazy"]')){
+  if(!image.closest('[hidden]'))image.loading='eager'
+ }
  $('#counter').innerHTML=slug(i+1)+' <i>/</i> 10';$('#prev').disabled=i===0;
  $('#next').title=i===9?'К началу':'Далее';$('#next').setAttribute('aria-label',$('#next').title);
  $$('nav button').forEach((b,j)=>b.setAttribute('aria-current',j===i?'step':'false'));
  $('#notice').textContent=(i+1)+' из 10. '+titles[i];
- if(location.hash!=='#'+(i+1))history.replaceState(null,'','#'+(i+1));
+ if(!readLink&&location.hash!=='#'+(i+1))history.replaceState(null,'','#'+(i+1));
  reflectMap();resetFuture();fit();document.dispatchEvent(new Event('page-shown'));
  if(!reduced.matches&&i!==prevPage){
   scenes[i].animate([{opacity:0,transform:'perspective(1400px) translateZ(-70px) translateY(14px)'},{opacity:1,transform:'none'}],{duration:590,easing:'cubic-bezier(.15,.7,.18,1)'});
@@ -219,7 +222,7 @@ addEventListener('touchend',e=>{if(!start)return;let dx=start.clientX-e.changedT
 function loadPage(){
  const [,group,key]=location.hash.split('/');
  const offset=M.max(0,parseInt(key,10)-1||0);
- show(getIndex());
+ show(getIndex(),!!group);
  if(page===0&&group&&group!=='all')openBranch(group,key);
  if(page===0&&group==='all')searchSky();
  if(page>0&&page<4&&group==='links')directory(page-1);
@@ -241,3 +244,12 @@ function loadPage(){
 addEventListener('hashchange',loadPage);loadPage();
 startMotion();
 document.fonts.ready.then(fit);
+// Preload the gallery in the background once the selected slide is ready.
+addEventListener('load',()=>{
+ requestAnimationFrame(()=>{
+  for(const image of $$('section img[loading="lazy"]')){
+   image.fetchPriority='low';
+   image.loading='eager'
+  }
+ })
+},{once:true});
