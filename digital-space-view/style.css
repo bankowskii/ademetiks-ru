@@ -64,8 +64,6 @@ h3{font-size:37px;letter-spacing:-.026em}
 #map{position:absolute;z-index:1;left:540px;top:135px;width:973px;height:595px;pointer-events:none}
 .compare-view #map{left:87px;top:349px;width:850px;height:387px;z-index:1}
 #lines{position:absolute;left:-75px;top:-75px;width:calc(100% + 150px);height:calc(100% + 150px)}
-.node{position:absolute;left:0;top:0;white-space:nowrap;pointer-events:auto;display:block;will-change:transform;color:#d5dff2;font-size:18px;letter-spacing:-.012em}
-.node span{position:absolute;left:0;top:0;transform:translate(-50%,-13px);padding:33px 6px 6px;text-shadow:0 1px 5px #010513,0 0 10px #02051b,0 0 15px #02051b}
 .node.lit{font-weight:620;color:#fff}
 .node:focus-visible span{outline:1px solid #aec5ff}
 .node:enabled:hover{color:#fff}
@@ -100,12 +98,12 @@ h3{font-size:37px;letter-spacing:-.026em}
 .take button{flex-shrink:0}
 #clouds{height:443px;position:relative;margin-top:7px}
 #points{position:absolute;width:100%;height:100%;inset:0}
-#clouds button{position:absolute;bottom:0;width:22%;transform:translateX(-50%);flex-direction:column;font-size:20px;gap:0;white-space:nowrap}
-#clouds button strong{font:510 55px/1.17 Montserrat,sans-serif;letter-spacing:-.045em}
-#clouds button:nth-of-type(1){left:15%}
-#clouds button:nth-of-type(2){left:44.3%}
-#clouds button:nth-of-type(3){left:68.2%}
-#clouds button:nth-of-type(4){left:89.7%;color:#ffdaa4;width:19%}
+#clouds .word{position:absolute;bottom:0;width:22%;transform:translateX(-50%);flex-direction:column;font-size:20px;gap:0;white-space:nowrap}
+#clouds .word strong{font:510 55px/1.17 Montserrat,sans-serif;letter-spacing:-.045em}
+#clouds .word:nth-of-type(1){left:15%}
+#clouds .word:nth-of-type(2){left:44.3%}
+#clouds .word:nth-of-type(3){left:68.2%}
+#clouds .word:nth-of-type(4){left:89.7%;color:#ffdaa4;width:19%}
 .proofs{display:grid;grid-template-columns:1.28fr 1fr;gap:70px;margin-top:42px}
 .proofs h3{margin-bottom:20px;font-size:34px}
 .proofs p,.route p,.list p,#task p{font-size:21px;color:#cfdaee;line-height:1.46}
@@ -294,12 +292,12 @@ thead{color:var(--shine)}tbody tr:last-child{background:var(--blue)}
 .phone .take p{font-size:15px;line-height:1.47}
 .phone .take button{margin-top:12px}
 .phone #clouds{height:445px;margin-top:10px}
-.phone #clouds button{width:52%;font-size:13px;white-space:normal;text-align:center;bottom:auto}
-.phone #clouds button strong{font-size:30px}
-.phone #clouds button:nth-of-type(odd){left:22%}
-.phone #clouds button:nth-of-type(even){left:72%}
-.phone #clouds button:nth-of-type(-n+2){top:35%}
-.phone #clouds button:nth-of-type(n+3){top:85%}
+.phone #clouds .word{width:52%;font-size:13px;white-space:normal;text-align:center;bottom:auto}
+.phone #clouds .word strong{font-size:30px}
+.phone #clouds .word:nth-of-type(odd){left:22%}
+.phone #clouds .word:nth-of-type(even){left:72%}
+.phone #clouds .word:nth-of-type(-n+2){top:35%}
+.phone #clouds .word:nth-of-type(n+3){top:85%}
 .phone .proofs{display:flex;flex-direction:column;gap:22px;margin-top:20px}
 .phone .proofs h3{font-size:21px;margin-bottom:10px}
 .phone .proofs p,.phone .route p,.phone #task p,.phone .list p{font-size:14px;line-height:1.43}
@@ -389,7 +387,7 @@ output{font-size:26px;color:#accaff}
 .phone .stack{bottom:42px}
 .phone .exhibit{height:272px}
 .phone #clouds{height:421px}
-.phone #clouds button{width:48%}
+.phone #clouds .word{width:48%}
 .phone .demand-links{gap:29px}
 .phone .demand .lead{max-width:310px}
 .phone .demand .take{padding-top:10px}

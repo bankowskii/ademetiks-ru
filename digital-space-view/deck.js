@@ -1,49 +1,23 @@
 'use strict';
-const titles=['Диджитал-маркетинг 2027','Адеметикс','Гепарамакс Форте','Наталья Зубарева','Поисковый спрос','Капсулы или таблетки?','Путь к заказу','Приоритеты','Коммерческое предложение','Что нужно для старта'];
+const titles=['Диджитал-маркетинг 2027','Адеметикс','Гепарамакс Форте','Наталья Зубарева','Поисковый спрос','Карточка глазами покупателя','Путь к заказу','Приоритеты','Коммерческое предложение','Что нужно для старта'];
 const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
 const slug=n=>String(n).padStart(2,'0');
 const money=n=>n.toLocaleString('ru-RU');
 const scenes=$$('section'),dialog=$('#modal'),inside=$('#inside');
-const refs={
- ya:'https://market.yandex.ru/card/vitaminy-dlya-pecheni-ademetiks-30-bad-dlya-pecheni/5223106713',
- wb:'https://www.wildberries.ru/catalog/363095666/detail.aspx',
- wbq:'https://www.wildberries.ru/catalog/363095666/questions?imt=351675859',
- gep:'https://geparamax.com/',geb:'https://geparamax.com/#shoping-link',
- dr:'https://doctorzubareva.store/',blog:'https://doctorzubareva.store/blog/',feed:'https://t.me/doctor_zubareva/6639',
- partner:'https://partner.doctorzubareva.store/promo',video:'https://www.youtube.com/channel/UC573bLncfybTaJefF5sQ8DA',
- choice:'https://t.me/doctor_zubareva/6646',discount:'https://t.me/doctor_zubareva/6640',
- vk:'https://vk.com/doctor_zubareva_lab',ratings:'https://reviews.yandex.ru/shop/doctorzubareva.store',
- wh:'https://www.wildberries.ru/catalog/363095666/feedbacks?imt=351675859',
- yq:'https://market.yandex.ru/card/vitaminy-dlya-pecheni-ademetiks-30-bad-dlya-pecheni/5223106713/question--pochemu-tsena-silno-vyshe-rynochnoi-na-iandekse-1465rub-za-upakovku-na-ozone-i-valdberise-v-raione-1000rub-za-analogichnuiu-upakovku/28986282',
- ut:'https://uteka.ru/product/geparamaks-forte-383258/',doctor:'https://geparamax.com/doctor'
-};
 const comparisons=[
  ['Адеметикс','На Wildberries спрашивают о составе, на Яндекс Маркете сравнивают цену с Ozon.',
  [['yamform','Яндекс Маркет','ya'],['wb1','Первое фото на Wildberries','wb'],['label','Отзыв о названии товара на Wildberries','wh'],['ruprice','Вопрос о цене','yq'],['wb2','Состав на фото','wb']]],
  ['Гепарамакс Форте','В таблетке те же 400 мг адеметионина. На сайте выбирают продавца, в Telegram получают купоны.',
- [['ge-buy','Где купить «Гепарамакс Форте»','geb'],['ge-loyal','Программа лояльности','gep'],['ge-main','Сайт продукта','gep']]],
+ [['ge-buy','Где купить «Гепарамакс Форте»','geb'],['ge-loyal','Программа лояльности','gloy'],['ge-main','Сайт продукта','gep']]],
  ['Наталья Зубарева','Из Telegram можно перейти на Ozon и Wildberries. Партнёры получают процент с продаж по промокоду.',
- [['zub-brand','Партнёрская программа Dr. Zubareva','partner'],['zub-ozon','Публикация о новинке со ссылкой на Ozon','feed'],['zub-choice','Две ссылки на покупку в одном посте','choice'],['zub-partner','Промокод партнёра и процент от продаж','partner'],['zub-repeat','Предложение для повторной покупки','discount'],['zub-shop','Акция в интернет-магазине','dr']]]
-];
-const signals=[
- {5:[0,'В поиске по компоненту встречается карточка «Адеметикса».'],9:[2,'Покупатель увидел другое название при проверке кода на упаковке.'],13:[3,'Покупатель сравнивает цену на разных площадках.'],14:[1,'Товар представлен на Wildberries, Ozon и Яндекс Маркете.']},
- {4:[1,'С сайта можно перейти в Telegram за купонами.'],5:[0,'Продукт можно найти через аптечные агрегаторы.'],7:[2,'На сайте есть отдельный раздел для специалистов.','doctor'],9:[0,'На «Ютеке» покупатели оставляют отзывы о продукте.','ut'],12:[2,'Сайт знакомит с продуктом и ведёт к выбору продавца.'],14:[0,'С сайта есть прямые ссылки на Ozon и Wildberries.'],18:[0,'Раздел «Где купить» объединяет онлайн-витрины.'],19:[0,'На сайте представлены интернет-аптеки и сервисы поиска.'],21:[1,'Участникам программы предлагают скидочные купоны.'],22:[2,'Посетитель может задать вопрос через форму на сайте.']},
- {1:[0,'Авторы получают персональные промокоды на покупки в магазине.'],2:[1,'У бренда есть отдельный канал о нутрицевтиках.','video'],3:[1,'На сайте бренда есть ссылка на сообщество во ВКонтакте.','vk'],4:[1,'Анонс нового продукта содержит прямую ссылку на Ozon.'],5:[5,'На сайте можно искать товары и статьи.'],6:[5,'Бренд ведёт блог о питании и нутрицевтиках.','blog'],7:[0,'Бренд приглашает врачей и нутрициологов в партнёрскую программу.'],9:[5,'Покупатели оставляют отзывы о магазине на Яндексе.','ratings'],11:[2,'Рекламная публикация даёт выбор из двух площадок.'],12:[5,'Сайт объединяет каталог товаров, блог и подбор продуктов.'],14:[2,'Покупатель переходит на Ozon или Wildberries прямо из Telegram.'],15:[5,'На сайте есть подписка на рассылку.'],16:[3,'Партнёр получает процент с продаж по своему промокоду.'],17:[3,'Заказы в магазине учитывают по индивидуальным промокодам партнёров.'],18:[5,'Товары можно заказать в интернет-магазине бренда.'],21:[4,'Участникам акции предлагают скидку на следующую покупку.'],22:[5,'Бренд принимает обращения через раздел контактов.']}
+ [['zub-brand','Партнёрская программа Dr. Zubareva','partner'],['zub-ozon','Публикация о новинке со ссылкой на Ozon','feed'],['zub-choice','Две ссылки на покупку в одном посте','choice'],['zub-partner','Промокод партнёра и процент от продаж','partner'],['zub-repeat','Предложение для повторной покупки','discount'],['zub-shop','Акция в интернет-магазине','dr'],['zubwb1','Обложка «Магний+» на Wildberries','dwb']]]
 ];
 function shot([file,title,link],extra=''){
  return '<button class="shot '+extra+'" data-img="'+file+'" data-title="'+title+'" data-url="'+(link||'')+'"><img src="assets/'+file+'.webp" alt="'+title+'"><i>'+icon('lens')+'</i></button>'
 }
 comparisons.forEach(([title,desc,photos],i)=>{
- scenes[i+1].innerHTML='<div class="summary"><small>' +['Наш бренд','Прямой конкурент','Бренд нутрицевтиков Dr. Zubareva'][i]+'</small><h2>'+title+'</h2><p class="lead">'+desc+'</p></div><div class="exhibit"><div class="stack">'+shot(photos[0],'mainshot')+shot(photos[i===0?3:1],'sideshot')+'</div><button class="link gallery" data-gallery="'+i+'">'+photos.length+' '+(photos.length===3?'примера':'примеров')+icon('arr')+'</button></div><div class="mapkey"><span class="star-key"></span>Видно покупателю<button class="link" data-compare>Сравнить бренды '+icon('plus')+'</button></div>'
+ scenes[i+1].innerHTML='<div class="summary"><small>' +['Наш бренд','Прямой конкурент','Бренд нутрицевтиков Dr. Zubareva'][i]+'</small><h2>'+title+'</h2><p class="lead">'+desc+'</p></div><div class="exhibit"><div class="stack">'+shot(photos[0],'mainshot')+shot(photos[i===0?3:1],'sideshot')+'</div><button class="link gallery" data-gallery="'+i+'">'+photos.length+' '+(photos.length===3?'примера':'примеров')+icon('arr')+'</button></div><div class="mapkey"><span class="star-key"></span>Видно покупателю<button class="link" data-compare>Сравнить бренды '+icon('plus')+'</button></div><div class="brand-links">'+leads[i].map(brandLink).join('')+'<button class="link" data-dir="'+i+'">Все ссылки '+icon('plus')+'</button></div>'
 });
-function channelDetail(i){
- if(page===0){pop('<h3>'+channels[i][0]+'</h3><p>'+channels[i][3]+'</p>'+(first.includes(i)?'<button class="link" data-go="8">В коммерческом предложении '+icon('arr')+'</button>':''));return}
- const rec=signals[page-1]?.[i];if(!rec)return;
- let [pic,txt,url]=rec;
- let [src,cap,link]=comparisons[page-1][2][pic];
- if(url&&url!==link)pop('<h3>'+channels[i][0]+'</h3><p>'+txt+'</p>'+external(url));
- else preview(src,txt,link);
-}
 const examples=[
  ['Публикация','Автор объясняет, как выбрать продукт с адеметионином.','dzena','Статья в Дзене'],
  ['Сайт бренда','Покупатель проверяет состав и выбирает продавца.','layout','Макет сайта'],
@@ -75,7 +49,7 @@ selectTask('0,0');
 const offers=[
  ['Репутация и конкуренты','6 месяцев',[80,80,80,80,80,80],'Отслеживаем упоминания бренда и конкурентов в открытом интернете. Разделяем их на позитивные, нейтральные и негативные. Готовим ответы.','Ежемесячный отчёт покажет динамику индексов, источники проблем, причины и план действий.'],
  ['Аудит, SEO и дизайн карточек','3 площадки',[60,50,0,0,0,0],'Для Ozon, Wildberries и Яндекс Маркета соберём запросы, сгруппируем их и подготовим семантическое ядро. Обновим заголовки, характеристики и описания под поиск каждой площадки.','Две галереи для Ozon и тест трёх обложек. Сравним позиции, показы, переходы, добавления в корзину и заказы.'],
- ['Сайт на русском языке','1 страница',[60,60,0,0,0,0],'В январе подготовим структуру и дизайн. В феврале сверстаем, проверим и запустим сайт. Оплата по 60 000 ₽ за каждый этап.','Соберём фотографии, состав, документы и ответы. Покажем, где купить товар. Измерим переходы к каждому продавцу.'],
+ ['Сайт','1 страница',[60,60,0,0,0,0],'В январе подготовим структуру и дизайн. В феврале сверстаем, проверим и запустим сайт.','Соберём фотографии, состав, документы и ответы. Покажем, где купить товар. Измерим переходы к каждому продавцу.'],
  ['Соцсети и Дзен','40 статей',[0,145,160,160,160,160],'С февраля выпускаем 8 статей в месяц и 3 поста в неделю для ВКонтакте, ОК и Telegram. Это 9 размещений в неделю. С марта добавляем видео.','Сравним охваты, подписки и переходы на сайт из каждого канала.'],
  ['Работа с авторами','3 волны',[0,0,95,95,95,0],'С марта по май подбираем врачей и блогеров, договариваемся о публикациях и координируем выпуск.','Через 7 и 14 дней сравним переходы и заказы по промокодам. Гонорары согласуем отдельно.'],
  ['Новые онлайн-магазины','2 заявки',[0,0,0,60,60,60],'Оценим спрос, посещаемость, комиссии и маржу. Подадим заявки на две площадки, сопроводим регистрацию и подготовим карточки.','Проверим статус размещения и наличие. После запуска сравним оплаченные заказы и прибыль на заказ.']
@@ -83,43 +57,38 @@ const offers=[
 const total=row=>row.reduce((x,y)=>x+y,0);
 const months=['Янв','Фев','Мар','Апр','Май','Июн'],monthly=months.map((_,j)=>total(offers.map(o=>o[2][j])));
 if(total(monthly)!==1960||total(monthly)-total(offers[2][2])!==1840)throw Error('Смета расходится');
-$('#offers').innerHTML=offers.map(([a,b,c],i)=>'<button data-offer="'+i+'"><span>'+a+'</span><small>'+b+'</small><b>'+money(total(c)*1000)+' ₽</b>'+icon('plus')+'</button>').join('');
+const ganttNames=['Репутация и конкуренты','Аудит и SEO карточек','Сайт','Соцсети и Дзен','Авторы','Новые онлайн-магазины'];
+const ganttMarks=['Мониторинг и ответы','Заголовки и обложки','Дизайн и запуск','Статьи, посты и видео','Три волны публикаций','Две заявки'];
+const ganttRow=(o,i)=>{
+ let [title,count,vals]=o,start=vals.findIndex(Boolean),len=vals.filter(Boolean).length;
+ return '<button class="g-row" aria-label="'+title+'" data-offer="'+i+'"><span>'+ganttNames[i]+icon('plus')+'</span><div class="g-weeks"><i style="grid-column:'+(start+1)+' / span '+len+'"><em>'+ganttMarks[i]+'</em></i></div></button>'
+};
+$('#timeline').innerHTML='<div class="g-row g-top"><span>Направление</span><div class="g-weeks">'+months.map(t=>'<b>'+t+'</b>').join('')+'</div></div>'+offers.map(ganttRow).join('')+'<div class="g-row g-total"><span>Всего, тыс. ₽</span><div class="g-weeks">'+monthly.map(n=>'<b>'+n+'</b>').join('')+'</div></div>';
 const rows=(a,b)=>'<tr><th>'+a+'</th>'+[...b,total(b)].map(v=>'<td>'+(v?money(v):'–')+'</td>').join('')+'</tr>';
 $('#bill').onclick=()=>pop('<h3>Смета на полгода</h3><p>Стоимость работ, тыс. ₽</p><div class="months">'+months.map((m,i)=>'<button data-month="'+i+'" aria-pressed="'+(i===0)+'">'+m+'</button>').join('')+'</div><div class="table"><table data-month-view="0"><thead><tr><th>Направление</th>'+months.concat('Итого').map(m=>'<th>'+m+'</th>').join('')+'</tr></thead><tbody>'+offers.map(([a,b,c])=>rows(a,c)).join('')+rows('Всего',monthly)+'</tbody></table></div>','wide');
 const coreLabels=['Название','Состав','Категория','Покупка'];
 const examplesQ=['адеметионин','БАД для печени','адеметионин 400 мг','Адеметикс'];
 const allQueries=queries.flat(1).flatMap(g=>g[1]);
-$('#clouds').insertAdjacentHTML('beforeend',examplesQ.map((q,i)=>'<button data-query="'+[0,2,0,0][i]+'"><strong>'+money(allQueries.find(a=>a[0]==q)[1])+'</strong>«'+q+'»</button>').join(''));
+const frequency=q=>allQueries.find(([term])=>term===q)[1];
+const brandDemand=frequency('Адеметикс');
+const percent=(part,whole)=>(part/whole*100).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})+' %';
+const queryTotal=total(allQueries.map(r=>r[1])),brandTotal=total(allQueries.filter(([q])=>/адеметикс/i.test(q)).map(r=>r[1]));
+$('#clouds').insertAdjacentHTML('beforeend',examplesQ.map((q,i)=>'<a class="word" href="'+esc(wordURL(q))+'" target="_blank" rel="noopener noreferrer" aria-label="Вордстат, '+esc(q)+'"><strong>'+money(frequency(q))+'</strong><span>«'+q+'» <i>↗</i></span><em>'+(i<3?'«Адеметикс» — <b>'+percent(brandDemand,frequency(q))+'</b>':'Запрос по бренду')+'</em></a>').join(''));
 function core(i=0){
  pop('<h3>100 поисковых запросов</h3><p>Яндекс Вордстат, Россия, 16 ноября — 15 декабря 2026</p><div class="groups">'+coreLabels.map((t,j)=>'<button data-group="'+j+'">'+t+'</button>').join('')+'</div><div id="qtable"></div>','wide');
  group(i);
 }
 function group(i){
  $$('[data-group]').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
- $('#qtable').innerHTML=queries[i].map(([label,rows])=>'<div><h4>'+label+'</h4>'+rows.map(([t,n])=>'<div class="qrow"><span>'+t+'</span><b>'+money(n)+'</b></div>').join('')+'</div>').join('')
+ $('#qtable').innerHTML=queries[i].map(([label,rows])=>'<div><h4>'+label+'</h4>'+rows.map(([t,n])=>'<a class="qrow" target="_blank" rel="noopener noreferrer" href="'+esc(wordURL(t))+'"><span>'+esc(t)+' <i>↗</i></span><b>'+money(n)+'</b></a>').join('')+'</div>').join('')
 }
 $('#core').onclick=()=>core();
-$('#share').onclick=()=>{
- pop('<h3>Доля продаж на Ozon</h3><p>Сравним продажи «Адеметикса» и всей категории за один месяц в упаковках.</p><div class="calc"><label>Адеметикс<input id="sold" type="number" min="0" step="1" inputmode="numeric" placeholder="Упаковок"></label><label>Все БАДы с адеметионином<input id="market" type="number" min="1" step="1" inputmode="numeric" placeholder="Упаковок"></label></div><output id="result" aria-live="polite">— %</output><p>После обновления карточки сравним долю с предыдущим месяцем.</p>');
- function calculate(){
-  let a=$('#sold').valueAsNumber,b=$('#market').valueAsNumber;
-  $('#result').textContent=Number.isNaN(a)||Number.isNaN(b)?'— %':!Number.isSafeInteger(a)||!Number.isSafeInteger(b)||a<0||b<=0?'Проверьте количество упаковок':a>b?'Продажи бренда превышают продажи категории':(a>0&&a/b<.000001?'< 0,0001':(a/b*100).toLocaleString('ru-RU',{maximumFractionDigits:4}))+' %'
- }
- $('#sold').oninput=$('#market').oninput=calculate;
-};
-
-function compareAll(){
- let html='<h3>Где покупатель встречает бренд</h3><div class="triptych">';
- comparisons.forEach(([title],i)=>{
-  let stars=lit[i+1],xy=n=>[channels[n][1]*3.52+9,channels[n][2]*1.86+9];
-  html+='<button data-go="'+(i+1)+'"><svg viewBox="0 0 370 209" aria-hidden="true">';
-  for(let [a,b] of edges)html+='<path d="M'+xy(a)+'L'+xy(b)+'" stroke="#718bcc42" stroke-width="1"/>';
-  for(let path of routes[i+1])html+='<path d="M'+path.map(xy).join('L')+'" stroke="#8fbbff" stroke-width="1.45"/>';
-  channels.forEach((c,j)=>{let [x,y]=xy(j);html+='<circle cx="'+x+'" cy="'+y+'" r="'+(stars.includes(j)?3.6:1.55)+'" class="'+(stars.includes(j)?'on':'off')+'"/>'});
-  html+='</svg><h4>'+title+'</h4><p>'+['Карточки и отзывы','Сайт и программа лояльности','Блог, магазин и партнёры'][i]+'</p></button>'
- });
- pop(html+'</div>','wide')
+function proportions(){
+ let rows=examplesQ.slice(0,3).map(q=>[q,frequency(q)]);
+ pop('<h3>Спрос на «Адеметикс»</h3><p>'+href(wordURL('Адеметикс'),'99 запросов по бренду')+' за месяц в Яндексе</p><div class="ratios">'+rows.map(([q,n])=>'<div>'+href(wordURL(q),q)+'<span>'+brandDemand+' ÷ '+money(n)+'</span><b>'+percent(brandDemand,n)+'</b></div>').join('')+'</div><h4>Доля брендовых фраз в сумме частот по 100 запросам</h4><div class="r-total"><span>'+money(brandTotal)+' из '+money(queryTotal)+'</span><strong>'+percent(brandTotal,queryTotal)+'</strong></div><button class="link" data-query="0">Открыть все запросы '+icon('arr')+'</button>','wide')
 }
+$('#share').onclick=proportions;
+
 $('#track').onclick=()=>pop('<h3>Что привело к покупке</h3><p>По меткам на ссылках увидим, из каких публикаций люди пришли на сайт и к какому продавцу перешли.</p><p>Заказы по промокодам сверим со статистикой площадок через 7 и 14 дней. Сравним стоимость заказа у разных авторов.</p><h4>Что изменилось на витрине</h4><p>Для каждого запроса сравним позицию товара, показы, переходы в карточку, добавления в корзину и заказы до и после обновления.</p>');
 function pop(html,cls=''){
  dialog.className=cls;inside.innerHTML=html;dialog.setAttribute('aria-label',inside.querySelector('h3,p,figcaption')?.textContent||'Подробности');
@@ -131,16 +100,37 @@ function preview(src,title,url,controls=''){
 }
 let gal=-1,pic=0;
 function gallery(g,k){
- const photos=g===3?[['firstb','Дозировка на обложке'],['firsta','Обложка с акцентом на бренд'],['firstc','Вариант с акцентом на упаковку'],['cardtwo','Состав на одну таблетку'],['cardthree','Форма выпуска']]:comparisons[g][2];gal=g;pic=(k+photos.length)%photos.length;
+ const photos=g>=4?proofSets[g-4]:g===3?[['firstb','Дозировка на обложке'],['firsta','Обложка с акцентом на бренд'],['firstc','Вариант с акцентом на упаковку'],['cardtwo','Состав на одну таблетку'],['cardthree','Форма выпуска']]:comparisons[g][2];gal=g;pic=(k+photos.length)%photos.length;
  let [src,title,url]=photos[pic];preview(src,title,url,'<div class="pager"><button data-delta="-1" aria-label="Предыдущий скриншот">'+icon('arr')+'</button><span>'+slug(pic+1)+' / '+slug(photos.length)+'</span><button data-delta="1" aria-label="Следующий скриншот">'+icon('arr')+'</button></div>')
 }
+const proofSets=[
+ [['yamform','Яндекс Маркет. В заголовке капсулы, на фото и в характеристиках таблетки.','ya'],['wb1','Wildberries. На обложке указано 30 таблеток.','wb'],['wb-fragment','Wildberries. Фрагмент описания','wb'],['wb-form','Wildberries. Форма выпуска','wb']],
+ [['zubwb1','На обложке легко найти название, крупное число и количество капсул.','dwb'],['zubwb2','Второй кадр знакомит с компонентами. Портрет показывает масштаб банки.','dwb'],['zubwb3','Состав вынесен в таблицу. Уточняем, на какую порцию приведены значения.','dwb'],['zubwb7','Документы вынесены в отдельный кадр.','dwb'],['zubwb8','Покупатель может рассмотреть этикетку со всех сторон.','dwb']],
+ [['mishwb1','На первом фото раздельно показаны количество капсул, масса соединения и самого компонента.','mishido'],['mishwb2','Сопоставление по строкам удобно для чтения с телефона.','mishido']],
+ [['firstb','Сразу видны 400 мг на таблетку и 30 таблеток в упаковке.'],['cardtwo','Второй кадр объясняет состав.'],['cardthree','Данные о форме выпуска и количестве собраны вместе.'],['firsta','Обложка с акцентом на марку.'],['firstc','Вариант с акцентом на упаковку.']]
+];
+const designs=[
+ ['Адеметикс сейчас','На фото 30 таблеток. В описании Wildberries остались капсулы.','wb1'],
+ ['Dr. Zubareva','Крупная банка помогает узнать товар. Рядом видны название и количество капсул.','zubwb1'],
+ ['MISHIDO','В двух строках разделены масса цитрата и количество калия в порции.','mishwb1'],
+ ['Наш вариант','В выдаче видны компонент, 400 мг на таблетку и 30 таблеток в упаковке.','firstb']
+];
+$('#design-grid').innerHTML=designs.map(([name,cap,img],i)=>'<article><h3>'+name+'</h3><button data-proof="'+i+'" class="design-picture"><img src="assets/'+img+'.webp" alt="'+name+'">'+(!i?'<div class="snippet"><small>Описание Wildberries</small><img alt="Удобная форма в виде капсул" src="assets/wb-fragment.webp"></div>':'')+'<i>'+icon('lens')+'</i></button><p>'+cap+'</p><div class="source-row">'+[brandLink('wb:WB')+brandLink('ya:Маркет'),brandLink('dwb:Wildberries'),brandLink('mishido:Wildberries'),'<button data-proof="3">Галерея '+icon('plus')+'</button>'][i]+'</div></article>').join('');
+function inspectProof(i){
+ if(i===0){
+  pop('<h3>Один товар, две формы выпуска</h3><div class="proof-detail"><div><h4>Wildberries</h4><div class="proof-pair"><button data-img="wb1" data-title="На обложке указано 30 таблеток"><img src="assets/wb1.webp" alt="30 таблеток"></button><div><small>Описание</small><img src="assets/wb-fragment.webp" alt="Удобная форма в виде капсул"><small>Форма выпуска</small><img src="assets/wb-form.webp" alt="капсулы/таблетки"></div></div><p>На фото 30 таблеток, а в описании указаны капсулы.</p>'+brandLink('wb:Карточка товара')+'</div><div><h4>Яндекс Маркет</h4><button data-img="yamform" data-title="Карточка Адеметикса на Яндекс Маркете"><img src="assets/yamform.webp" alt="30 капсул в названии и таблетка в характеристиках"></button><p>В названии указаны «30 капсул», в характеристиках — «таблетка».</p>'+brandLink('ya:Карточка товара')+'</div></div>','wide proofs-dialog');return
+ }
+ gallery(i+4,0)
+}
+$('#checklist').onclick=()=>pop('<h3>От запроса до выбора упаковки</h3><div class="copy-plan"><h4>Заголовок для поиска</h4><p>Адеметионин 400 мг с витаминами B9 и B12, Адеметикс, 30 таблеток</p><h4>Обложка для покупателя</h4><p>Покажем упаковку и три ответа крупно. Что внутри? Сколько в таблетке? Сколько таблеток в упаковке?</p><h4>Характеристики и фильтры</h4><p>В каждой карточке укажем одну форму выпуска, 30 таблеток и состав на одну таблетку. Сверим единицы и значения с документами.</p><h4>Галерея и описание</h4><p>Покажем этикетку, состав и документы. Ответим на вопросы о названии и упаковке. Сравним переходы и заказы по трём вариантам обложки.</p></div><div class="detail-links"><button class="link" data-proof="0">Скриншоты карточек '+icon('plus')+'</button><button class="link" data-proof="3">Макеты '+icon('plus')+'</button></div>','wide');
+
 const getIndex=()=>M.max(0,M.min(9,parseInt(location.hash.slice(1),10)-1||0));
 function show(i){
  if(i<0||i>9)return;
  const oldMap=$("#map").getBoundingClientRect();
  if(dialog.open)dialog.close();
  prevPage=page;page=i;focusBase=false;$('#focus').setAttribute('aria-pressed','false');$('#focus').childNodes[1].nodeValue='С чего начнём ';
- document.body.dataset.page=i;document.body.classList.toggle('compare-view',i>0&&i<4);
+ document.body.dataset.page=i;document.body.classList.toggle('paper',i>=5);document.body.classList.toggle('compare-view',i>0&&i<4);
  scenes.forEach((s,j)=>{s.hidden=j!==i;s.setAttribute('aria-label',titles[j])});
  $('#counter').innerHTML=slug(i+1)+' <i>/</i> 10';$('#prev').disabled=i===0;
  $('#next').title=i===9?'К началу':'Далее';$('#next').setAttribute('aria-label',$('#next').title);
@@ -156,7 +146,7 @@ function show(i){
   scenes[i].animate([{opacity:0,transform:'perspective(1400px) translateZ(-70px) translateY(14px)'},{opacity:1,transform:'none'}],{duration:590,easing:'cubic-bezier(.15,.7,.18,1)'});
  }
 }
-$('#focus').onclick=()=>{focusBase=!focusBase;$('#focus').setAttribute('aria-pressed',focusBase);$('#focus').childNodes[1].nodeValue=focusBase?'Все инструменты ':'С чего начнём ';$('#map').classList.toggle('dim',focusBase);paint(performance.now())};
+$('#focus').onclick=()=>{focusBase=!focusBase;toggleSky();paint(performance.now())};
 $('nav').innerHTML=titles.map((t,i)=>'<button title="'+t+'" aria-label="'+t+'" data-go="'+i+'"></button>').join('');
 $('#contents').onclick=()=>pop('<h3>Адеметикс в России</h3><div class="toc">'+titles.map((t,i)=>'<button data-go="'+i+'"><small>'+slug(i+1)+'</small>'+t+'</button>').join('')+'</div>','wide');
 $('#home').onclick=()=>show(0);$('#prev').onclick=()=>show(page-1);$('#next').onclick=()=>show((page+1)%10);
@@ -173,19 +163,18 @@ document.addEventListener('click',e=>{
   $$('[data-month]').forEach(n=>n.setAttribute('aria-pressed',String(n===button)))
  }
  if(d.compare!=null)compareAll();
+ if(d.proof!=null)inspectProof(+d.proof);
  if(d.query)core(+d.query);
  if(d.group)group(+d.group);
  if(d.offer){
   let [title,count,row,txt,metric]=offers[+d.offer];
-  pop('<small>'+count+' &nbsp; / &nbsp; '+money(total(row)*1000)+' ₽</small><h3>'+title+'</h3><p>'+txt+'</p><p>'+metric+'</p>')
+  pop('<small>'+count+'</small><h3>'+title+'</h3><p>'+txt+'</p><p>'+metric+'</p>')
  }
  if(d.gallery)gallery(+d.gallery,0);
  if(d.delta)gallery(gal,pic+Number(d.delta));
  if(d.img){
   let host=button.closest('.exhibit');
-  if(d.img==='wb-detail'){
-   pop('<h3>Wildberries</h3><div class="detail"><img src="assets/wb1.webp" alt="Тридцать таблеток"><div><small>Описание</small><img src="assets/wb-fragment.webp" alt="Удобная форма в виде капсул"><small>Форма выпуска</small><img src="assets/wb-form.webp" alt="Капсулы или таблетки"></div></div>'+external('wb'),'wide')
-  }else if(d.img==='firstb')gallery(3,0);else if(host){let idx=+host.querySelector('[data-gallery]').dataset.gallery;gallery(idx,comparisons[idx][2].findIndex(x=>x[0]===d.img))}
+  if(d.img==='firstb')gallery(3,0);else if(host){let idx=+host.querySelector('[data-gallery]').dataset.gallery;gallery(idx,comparisons[idx][2].findIndex(x=>x[0]===d.img))}
   else preview(d.img,d.title,d.url||(d.img.startsWith('wb')?'wb':d.img==='yamform'?'ya':''))
  }
 });
@@ -195,6 +184,7 @@ document.addEventListener('keydown',e=>{
   if(gal>=0&&['ArrowRight','ArrowLeft'].includes(k))gallery(gal,pic+(k==='ArrowRight'?1:-1));return
  }
  if(k===' '&&e.target.closest('button,a')&&e.target.matches(':focus-visible'))return;
+ if(k==='Escape'&&viewState){closeSky();return}
  if(['ArrowRight','ArrowDown','PageDown',' '].includes(k)){e.preventDefault();show(page+1)}
  if(['ArrowLeft','ArrowUp','PageUp'].includes(k)){e.preventDefault();show(page-1)}
  if(k==='Home')show(0);if(k==='End')show(9);if(e.code==='KeyF')$('#full').click();
@@ -210,5 +200,14 @@ let start;
 addEventListener('touchstart',e=>start=e.touches.length===1?e.touches[0]:null,{passive:true});
 addEventListener('touchend',e=>{if(!start)return;let dx=start.clientX-e.changedTouches[0].clientX,dy=start.clientY-e.changedTouches[0].clientY;
  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3){if(!dialog.open)show(page+M.sign(dx));else if(gal>=0)gallery(gal,pic+M.sign(dx))}start=null},{passive:true});
-addEventListener('hashchange',()=>show(getIndex()));show(getIndex());
+function loadPage(){
+ const [,group,key]=location.hash.split('/');
+ show(getIndex());
+ if(page===0&&sectorsById[group])jumpIn(sectorsById[group],key);
+ if(page===4&&group==='core')core();
+ if(page===4&&group==='share')$('#share').click();
+ if(page===5&&group==='cards')inspectProof(0);
+ if(page===8&&group==='bill')$('#bill').click();
+}
+addEventListener('hashchange',loadPage);loadPage();
 document.fonts.ready.then(fit);

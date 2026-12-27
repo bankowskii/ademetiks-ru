@@ -9,6 +9,7 @@
 <link rel="icon" href="assets/ab.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/montserrat.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="space.css">
 </head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
@@ -30,35 +31,28 @@
 <div id="map"><canvas id="lines" aria-hidden="true"></canvas><div id="nodes"></div></div>
 <section class="cover">
 <div class="intro">
-<h1>Диджитал-<br>маркетинг<br><em>2027</em></h1>
-<button id="focus" aria-pressed="false"><span class="star-key"></span>С чего начнём <svg><use href="#arr"/></svg></button>
+<h1>Диджитал-<br>маркетинг <em>2027</em></h1>
+<div class="opening"><button id="focus" aria-pressed="false"><span class="star-key"></span>С чего начнём <svg><use href="#arr"/></svg></button>
+<button data-space="index" id="catalog"><svg><use href="#lens"/></svg>Все 300 инструментов</button>
+<button data-go="8" id="shortcut">К предложению <svg><use href="#arr"/></svg></button></div>
 </div>
 </section>
+<div id="sector-view" hidden></div>
 <section class="compare" hidden></section>
 <section class="compare" hidden></section>
 <section class="compare" hidden></section>
 <section class="demand" hidden>
 <h2>Что ищут покупатели</h2>
-<p class="lead">Запросы в Яндексе по России с 16&nbsp;ноября по 15&nbsp;декабря 2026</p>
+<p class="lead">Яндекс Вордстат · Россия · 16&nbsp;ноября — 15&nbsp;декабря 2026</p>
 <div id="clouds"><canvas id="points"></canvas></div>
 <div class="take"><p>«Адеметионин 400 мг» ищут <b>почти в 40 раз чаще</b>, чем «Адеметикс».</p>
-<div class="demand-links"><button class="link" id="core">100 запросов <svg><use href="#plus"/></svg></button><button class="link" id="share">Доля на Ozon <svg><use href="#plus"/></svg></button></div></div>
+<div class="demand-links"><button class="link" id="core">100 запросов <svg><use href="#plus"/></svg></button><button class="link" id="share">Доля запросов <svg><use href="#plus"/></svg></button></div></div>
 </section>
 <section class="audit" hidden>
-<h2>Капсулы или таблетки?</h2>
-<div class="proofs">
-<article><h3>Wildberries</h3>
-<div class="wbpair"><button data-img="wb1" data-title="Wildberries. Первое фото товара"><img alt="На обложке написано «30 таблеток»" src="assets/wb1.webp"></button>
-<div><small>Описание</small><button class="snippet" data-img="wb-detail" data-title="Wildberries. Описание и характеристики товара"><img src="assets/wb-fragment.webp" alt="Удобная форма в виде капсул"></button>
-<small>Форма выпуска</small><button class="snippet" data-img="wb-detail" data-title="Wildberries. Описание и характеристики товара"><img src="assets/wb-form.webp" alt="капсулы/таблетки"></button></div></div>
-<p>На первом фото написано «30 таблеток». В описании остались капсулы.</p>
-</article>
-<article><h3>Яндекс Маркет</h3>
-<button class="yaimg" data-img="yamform" data-title="Яндекс Маркет. Карточка «Адеметикса»"><img alt="Заголовок на Яндекс Маркете расходится с характеристиками" src="assets/audit.webp"></button>
-<p>В названии указаны «30 капсул», в характеристиках стоит «таблетка».</p>
-</article>
-</div>
-<div class="take"><p>Сверим карточки Ozon, Wildberries и Яндекс Маркета с упаковкой и укажем одну форму выпуска.</p></div>
+<h2>Что покупатель видит в карточке</h2>
+<div id="design-grid"></div>
+<div class="take"><p>Для поиска указываем компонент в заголовке. Дозировку, форму выпуска и количество сверяем с упаковкой.</p>
+<button class="link" id="checklist">Структура карточки <svg><use href="#plus"/></svg></button></div>
 </section>
 <section class="journey" hidden>
 <h2>Как довести покупателя до заказа</h2>
@@ -72,12 +66,10 @@
 <aside id="task" aria-live="polite"></aside>
 </section>
 <section class="budget" hidden>
-<h2>Коммерческое предложение</h2>
-<div class="quote"><div class="sum"><span>Январь — июнь 2027</span><strong>1 960 000 ₽</strong>
-<div class="split"><span>Ведение проекта</span><b>1 840 000 ₽</b><span>Разработка сайта</span><b>120 000 ₽</b></div>
-<button class="link" id="bill">Смета по месяцам <svg><use href="#plus"/></svg></button></div>
-<div id="offers"></div></div>
-<div class="take"><p>Отдельно согласуем гонорары авторов, рекламу, внешнюю экспертизу, съёмку и хостинг.</p></div>
+<div class="budget-head"><div><h2>Коммерческое предложение</h2><p>Январь — июнь 2027</p></div><strong>1 960 000 ₽</strong></div>
+<div id="timeline"></div>
+<div class="take"><p>Отдельно согласуем гонорары авторов, рекламу, внешнюю экспертизу, съёмку и хостинг.</p>
+<button class="link" id="bill">Смета <svg><use href="#plus"/></svg></button></div>
 </section>
 <section class="start" hidden>
 <h2>Что нужно для старта в&nbsp;январе</h2>
@@ -95,5 +87,5 @@
 </main>
 <dialog id="modal"><button id="close" aria-label="Закрыть"><svg><use href="#x"/></svg></button><div id="inside"></div></dialog>
 <div id="notice" role="status" class="sr"></div>
-<script src="demand.js"></script><script src="motion.js"></script><script src="deck.js"></script>
+<script src="demand.js"></script><script src="cosmos.js"></script><script src="sources.js"></script><script src="motion.js"></script><script src="atlas.js"></script><script src="deck.js"></script>
 </body></html>
