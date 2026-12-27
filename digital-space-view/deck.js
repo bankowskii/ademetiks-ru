@@ -5,18 +5,24 @@ const slug=n=>String(n).padStart(2,'0');
 const money=n=>n.toLocaleString('ru-RU');
 const scenes=$$('section'),dialog=$('#modal'),inside=$('#inside');
 const comparisons=[
- ['Адеметикс','На Wildberries спрашивают о составе, на Яндекс Маркете сравнивают цену с Ozon.',
+ ['Адеметикс','На маркетплейсах покупатели уточняют состав и сравнивают цены.',
  [['yamform','Яндекс Маркет','ya'],['wb1','Первое фото на Wildberries','wb'],['label','Отзыв о названии товара на Wildberries','wh'],['ruprice','Вопрос о цене','yq'],['wb2','Состав на фото','wb']]],
- ['Гепарамакс Форте','В таблетке те же 400 мг адеметионина. На сайте выбирают продавца, в Telegram получают купоны.',
+ ['Гепарамакс Форте','На сайте выбирают продавца, а в Telegram получают купоны.',
  [['ge-buy','Где купить «Гепарамакс Форте»','geb'],['ge-loyal','Программа лояльности','gloy'],['ge-main','Сайт продукта','gep']]],
- ['Наталья Зубарева','Из Telegram можно перейти на Ozon и Wildberries. Партнёры получают процент с продаж по промокоду.',
+ ['Наталья Зубарева','Из Telegram ведут ссылки на Ozon и WB. Авторы получают процент с заказов.',
  [['zub-brand','Партнёрская программа Dr. Zubareva','partner'],['zub-ozon','Публикация о новинке со ссылкой на Ozon','feed'],['zub-choice','Две ссылки на покупку в одном посте','choice'],['zub-partner','Промокод партнёра и процент от продаж','partner'],['zub-repeat','Предложение для повторной покупки','discount'],['zub-shop','Акция в интернет-магазине','dr'],['zubwb1','Обложка «Магний+» на Wildberries','dwb']]]
 ];
 function shot([file,title,link],extra=''){
  return '<button class="shot '+extra+'" data-img="'+file+'" data-title="'+title+'" data-url="'+(link||'')+'"><img loading="lazy" src="assets/'+file+'.webp" alt="'+title+'"><i>'+icon('lens')+'</i></button>'
 }
 comparisons.forEach(([title,desc,photos],i)=>{
- scenes[i+1].innerHTML='<div class="summary"><small>' +['Наш бренд','Прямой конкурент','Бренд нутрицевтиков Dr. Zubareva'][i]+'</small><h2>'+title+'</h2><p class="lead">'+desc+'</p></div><div class="exhibit"><div class="stack">'+shot(photos[0],'mainshot')+shot(photos[i===0?3:1],'sideshot')+'</div><button class="link gallery" data-gallery="'+i+'">'+photos.length+' '+(photos.length===3?'примера':'примеров')+icon('arr')+'</button></div><div class="mapkey"><b>'+mark+branchCount(i+1)+' из '+branches.length+'<span> направлений</span></b><button class="link" data-compare>Сравнить бренды '+icon('plus')+'</button>'+(i?'':'<button class="link" data-go="6">Через полгода '+icon('arr')+'</button>')+'</div><div class="brand-links">'+leads[i].map(brandLink).join('')+'<button class="link" data-dir="'+i+'">Все ссылки '+icon('plus')+'</button></div>'
+ const period=i?'<div class="sky-period"><span>'+['','Прямой конкурент','Нутрицевтики Dr. Zubareva'][i]+'</span></div>':'<div class="sky-period"><span class="chosen">Сейчас</span><i></i><button data-go="6">Через полгода '+icon('arr')+'</button></div>';
+ const thumbnails=[photos[0],photos[i===0?3:1]].map(([file])=>'<img alt="" loading="lazy" src="assets/'+file+'.webp">').join('');
+ const galleryButton='<button class="link gallery" data-gallery="'+i+'"><span class="proof-strip">'+thumbnails+'</span>'+photos.length+' '+(photos.length===3?'примера':'примеров')+icon('arr')+'</button>';
+ const stats='<div class="sky-total"><b>'+branchCount(i+1)+'</b> из '+branches.length+' направлений</div>';
+ const actions='<div class="sky-actions">'+galleryButton+'<button class="link" data-compare>Сравнить бренды '+icon('plus')+'</button></div>';
+ const links='<div class="brand-links">'+leads[i].map(brandLink).join('')+'<button class="link" data-dir="'+i+'">Все ссылки '+icon('plus')+'</button></div>';
+ scenes[i+1].innerHTML='<div class="sky-center">'+period+'<h2>'+title+'</h2>'+stats+'<p class="sky-line">'+desc+'</p>'+actions+'</div>'+links
 });
 const examples=[
  ['Публикация','Автор объясняет, как выбрать продукт с адеметионином.','dzena','Статья в Дзене'],
@@ -142,9 +148,11 @@ $('#checklist').onclick=()=>pop('<h3>От запроса до выбора уп�
 const getIndex=()=>M.max(0,M.min(9,parseInt(location.hash.slice(1),10)-1||0));
 function show(i,readLink=false){
  if(i<0||i>9)return;
+ releaseNode(false);
+ if(document.activeElement?.matches('#nodes .node'))document.activeElement.blur();
  if(dialog.open){gal=-1;dialog.close();}
  prevPage=page;page=i;focusBase=false;$('#focus').setAttribute('aria-pressed','false');$('#focus').childNodes[1].nodeValue='С чего начнём ';
- document.body.dataset.page=i;document.body.classList.toggle('paper',i>=5);document.body.classList.toggle('compare-view',i>0&&i<4);
+ document.body.dataset.page=i;
  scenes.forEach((s,j)=>{s.hidden=j!==i;s.setAttribute('aria-label',titles[j])});
  for(const image of scenes[i].querySelectorAll('img[loading="lazy"]')){
   if(!image.closest('[hidden]'))image.loading='eager'
@@ -154,12 +162,12 @@ function show(i,readLink=false){
  $$('nav button').forEach((b,j)=>b.setAttribute('aria-current',j===i?'step':'false'));
  $('#notice').textContent=(i+1)+' из 10. '+titles[i];
  if(!readLink&&location.hash!=='#'+(i+1))history.replaceState(null,'','#'+(i+1));
- reflectMap();resetFuture();fit();document.dispatchEvent(new Event('page-shown'));
- if(!reduced.matches&&i!==prevPage){
+ resetFuture();reflectMap();fit();document.dispatchEvent(new Event('page-shown'));
+ if(!reduced.matches&&i!==prevPage&&!mapPage()){
   scenes[i].animate([{opacity:0,transform:'perspective(1400px) translateZ(-70px) translateY(14px)'},{opacity:1,transform:'none'}],{duration:590,easing:'cubic-bezier(.15,.7,.18,1)'});
  }
 }
-$('#focus').onclick=()=>{focusBase=!focusBase;toggleSky();seedSky();history.replaceState(null,'',focusBase?'#1/plan':'#1')};
+$('#focus').onclick=()=>{releaseNode(false);focusBase=!focusBase;toggleSky();seedSky();history.replaceState(null,'',focusBase?'#1/plan':'#1')};
 $('nav').innerHTML=titles.map((t,i)=>'<button title="'+t+'" aria-label="'+t+'" data-go="'+i+'"></button>').join('');
 $('#contents').onclick=()=>pop('<h3>Адеметикс в России</h3><div class="toc">'+titles.map((t,i)=>'<button data-go="'+i+'"><small>'+slug(i+1)+'</small>'+t+'</button>').join('')+'</div>','wide');
 $('#home').onclick=()=>show(0);$('#prev').onclick=()=>show(page-1);$('#next').onclick=()=>show((page+1)%10);
@@ -168,7 +176,7 @@ if(!document.fullscreenEnabled)$('#full').hidden=true;
 $('#close').onclick=()=>dialog.close();dialog.addEventListener('close',()=>{
  if(dialog.open)return;
  gal=-1;inside.replaceChildren();
- if(!viewState&&location.hash.includes('/'))history.replaceState(null,'',page===6?futureHash():page===0&&focusBase?'#1/plan':'#'+(page+1));
+ if(!viewState&&location.hash.includes('/'))history.replaceState(null,'',nodeHash());
 });
 dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
 document.addEventListener('click',e=>{
@@ -191,8 +199,7 @@ document.addEventListener('click',e=>{
  if(d.gallery)gallery(+d.gallery,0);
  if(d.delta)gallery(gal,pic+Number(d.delta));
  if(d.img){
-  let host=button.closest('.exhibit');
-  if(d.img==='firstb')gallery(3,0);else if(host){let idx=+host.querySelector('[data-gallery]').dataset.gallery;gallery(idx,comparisons[idx][2].findIndex(x=>x[0]===d.img))}
+  if(d.img==='firstb')gallery(3,0);
   else preview(d.img,d.title,d.url||(d.img.startsWith('wb')?'wb':d.img==='yamform'?'ya':''))
  }
 });
@@ -202,7 +209,9 @@ document.addEventListener('keydown',e=>{
   if(gal>=0&&['ArrowRight','ArrowLeft'].includes(k))gallery(gal,pic+(k==='ArrowRight'?1:-1));return
  }
  if(k===' '&&e.target.closest('button,a')&&e.target.matches(':focus-visible'))return;
+ if(k==='Escape'&&pinned){releaseNode(true,true);return}
  if(k==='Escape'&&page===6&&!$('#order-route').hidden){toggleRoute(false);return}
+ if(k==='Escape'&&page===6&&!$('#plan-table').hidden){setTable(false);return}
  if(k==='Escape'&&viewState){closeSky();return}
  if(['ArrowRight','ArrowDown','PageDown',' '].includes(k)){e.preventDefault();show(page+1)}
  if(['ArrowLeft','ArrowUp','PageUp'].includes(k)){e.preventDefault();show(page-1)}
@@ -220,11 +229,17 @@ addEventListener('touchstart',e=>start=e.touches.length===1?e.touches[0]:null,{p
 addEventListener('touchend',e=>{if(!start)return;let dx=start.clientX-e.changedTouches[0].clientX,dy=start.clientY-e.changedTouches[0].clientY;
  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3){if(!dialog.open)show(page+M.sign(dx));else if(gal>=0)gallery(gal,pic+M.sign(dx))}start=null},{passive:true});
 function loadPage(){
- const [,group,key]=location.hash.split('/');
+ const [,group,key,step]=location.hash.split('/');
  const offset=M.max(0,parseInt(key,10)-1||0);
  show(getIndex(),!!group);
+ if((group==='connect'||group==='start')&&mapPage()){
+  if(page===0&&group==='start'){focusBase=true;toggleSky();seedSky()}
+  if(page===6&&+step>=1&&+step<6){frame(+step,false);syncSky()}
+  pinNode(key);return
+ }
  if(page===0&&group&&group!=='all')openBranch(group,key);
  if(page===0&&group==='all')searchSky();
+ if(page>0&&page<4&&group==='point'&&toolsByKey[key])visitStar(key,toolsByKey[key].k,key);
  if(page>0&&page<4&&group==='links')directory(page-1);
  if(page>0&&page<4&&group==='compare')compareAll(key);
  if(page>0&&page<4&&group==='photos')gallery(page-1,offset);
@@ -236,14 +251,15 @@ function loadPage(){
  if(page===5&&group==='mishido')gallery(6,offset);
  if(page===5&&group==='design')gallery(7,offset);
  if(page===6&&(group==='track'||group==='route'))toggleRoute(true);
- if(page===6&&group==='month'&&+key>=1&&+key<=6)frame(+key);
+ if(page===6&&(group==='month'||group==='table')&&+key>=1&&+key<=6)frame(+key,group==='month');
+ if(page===6&&group==='table')setTable(true);
  if(page===6&&group==='track')$('#track').click();
  if(page===6&&group==='area'&&horizon.some(row=>row[0]===Number(key)))explainArea(Number(key));
  if(page===8&&group==='bill')$('#bill').click();
 }
 addEventListener('hashchange',loadPage);loadPage();
 startMotion();
-document.fonts.ready.then(fit);
+document.fonts.ready.then(()=>{fit();if(pinned)refreshNode()});
 // Preload the gallery in the background once the selected slide is ready.
 addEventListener('load',()=>{
  requestAnimationFrame(()=>{

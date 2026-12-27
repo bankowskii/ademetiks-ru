@@ -80,7 +80,7 @@ const platforms={
 };
 const channels={
  yandex:'yaSearch:Яндекс|word:Вордстат',google:'google:Google',mseo:'component:Адеметионин 400 мг|wy:Выдача Маркета|wb:Wildberries',ai:'alice:Алиса',
- context:'direct:Яндекс Директ|component:Спрос в Вордстате',target:'vkads:VK Реклама',display:'media:Яндекс Директ',retail:'marketAds:Яндекс Маркет|ozads:Ozon',
+ context:'direct:Яндекс Директ|component:Спрос в Вордстате',target:'vkads:VK Реклама',display:'media:Яндекс Директ',promo:'choice:Пример в Telegram|feed:Запуск продукта',retail:'marketAds:Яндекс Маркет|ozads:Ozon',
  vk:'vk:Dr. Zubareva|vkHome:ВКонтакте',tg:'dtglab:Dr. Zubareva|gtg:Гепарамакс Форте|choice:Пример поста',
  insta:'dinsta:Наталья Зубарева|instagram:Instagram',tt:'tiktok:TikTok',yt:'video:Наталья Зубарева|yt:YouTube',zen:'zen:Дзен',ok:'ok:Одноклассники',max:'dmax:Наталья Зубарева|omax:MAX',
  pressmedia:'pharm:Фармвестник|health:Здоровье Mail',expert:'pressfeed:Запросы журналистов',special:'mediaexample:Спецпроект Здоровья Mail',
@@ -88,7 +88,7 @@ const channels={
  articles:'zen:Дзен|blog:Статьи Dr. Zubareva',video:'video:YouTube Зубаревой|vkvideo:VK Видео|rutube:RUTUBE',
  blog:'blog:Блог Dr. Zubareva',podcasts:'podcast:Подкаст Зубаревой',
  ozon:'oz:Адеметикс|gozon:Гепарамакс Форте|doz:Dr. Zubareva',wild:'wb:Адеметикс|gwb:Гепарамакс Форте|dwb:Dr. Zubareva',
- yaMarket:'ya:Адеметикс|dya:Dr. Zubareva',commerce:'geb:Где купить Гепарамакс|dc:Каталог Dr. Zubareva',
+ yaMarket:'ya:Адеметикс|gya:Гепарамакс Форте|dya:Dr. Zubareva',mega:'gmega:Гепарамакс Форте|dmega:Dr. Zubareva',commerce:'geb:Где купить Гепарамакс|dc:Каталог Dr. Zubareva',
  apteka:'ut:Ютека|gap:Аптека.ру|gz:Здравсити',
  infl:'authors:Perfluence|choice:Пост со ссылками',doctors:'dtg:Наталья Зубарева|video:Видеоканал',partner:'partner:Программа Dr. Zubareva',
  nativeapp:'app:Приложение Аптека.ру',miniapp:'mini:VK Mini Apps',

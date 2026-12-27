@@ -1,100 +1,218 @@
 'use strict';
-// A single star represents one direction. Each labelled satellite is an actual link.
-// Coordinates use the same fixed artboards as the rest of the deck, in CSS pixels.
+// A single measured layout stays on screen as the brand changes.
+// The extra height of a taller window separates rows without stretching the type.
 const skyChart=[
- [0,194,183,[
-  ['mseo','Маркетплейсы',110,133,'n'],['google','Google',255,116,'n'],['ai','Поиск с ИИ',332,163,'n'],['yandex','Яндекс',86,243]]],
- [1,550,167,[
-  ['context','Контекстная',418,130,'n'],['target','Таргетированная',665,115,'n'],['display','Медийная',426,224],['retail','На маркетплейсах',690,227]]],
- [2,997,180,[
-  ['vk','ВКонтакте',835,131,'n'],['tg','Telegram',966,116,'n'],['insta','Instagram',1108,125,'n'],['tt','TikTok',1202,210,'e'],
-  ['yt','YouTube',1093,241],['zen','Дзен',914,240],['ok','ОК',805,194,'w'],['max','MAX',1215,145,'n']]],
- [3,1401,192,[
-  ['pressmedia','Публикации',1340,132,'n'],['expert','Эксперты',1494,153,'n'],['special','Спецпроекты',1481,244]]],
- [4,325,363,[
-  ['landing','Сайт бренда',152,345,'n'],['webstore','Интернет-магазин',477,322,'n']]],
- [5,1262,363,[
-  ['articles','Статьи',1075,333,'n'],['blog','Блог',1434,327,'n'],['video','Видео',1088,426],['podcasts','Подкасты',1470,402]]],
- [6,299,528,[
-  ['ozon','Ozon',94,462,'n'],['wild','Wildberries',259,454,'n'],['yaMarket','Яндекс Маркет',460,483,'n'],
-  ['apteka','Интернет-аптеки',109,583],['commerce','Онлайн-магазины',490,582]]],
- [7,1291,533,[
-  ['infl','Блогеры',1107,513,'n'],['doctors','Врачи',1462,500,'n'],['partner','Партнёрские программы',1113,589]]],
- [8,183,721,[
-  ['nativeapp','Мобильные',113,663,'n'],['miniapp','Мини-приложения',335,705,'n']]],
- [9,534,715,[
-  ['demand','Спрос',420,660,'n'],['web','Трафик',681,645,'n'],['sales','Продажи',682,734]]],
- [10,997,707,[
-  ['orm','ORM',871,679,'n'],['serm','SERM',1143,680,'n'],['reviews','Отзывы',786,763]]],
- [11,1386,731,[
-  ['mail','Рассылки',1283,674,'n'],['loyalty','Бонусы',1489,683,'n']]]
+ [0,182,155,[
+  ['mseo','Поиск товаров',101,111,'n'],['google','Google',248,101,'n'],['ai','Поиск с ИИ',305,164,'n'],['yandex','Яндекс',76,207]]],
+ [1,522,160,[
+  ['context','Контекстная',404,116,'n'],['target','Таргетированная',576,104,'n'],['display','Медийная',398,213],['retail','На витринах',679,149,'n'],['promo','Промопосты',670,179]]],
+ [2,976,162,[
+  ['vk','ВКонтакте',810,113,'n'],['tg','Telegram',937,98,'n'],['insta','Instagram',1072,104,'n'],['max','MAX',1189,119,'n'],
+  ['ok','ОК',807,183,'w'],['zen','Дзен',878,222],['yt','YouTube',1112,184],['tt','TikTok',1198,153,'e']]],
+ [3,1403,165,[
+  ['pressmedia','Публикации',1323,101,'n'],['expert','Эксперты',1494,124,'n'],['special','Спецпроекты',1492,216]]],
+ [4,246,331,[
+  ['landing','Сайт бренда',85,309,'n'],['webstore','Интернет-магазин',438,304,'n']]],
+ [5,1323,339,[
+  ['articles','Статьи',1127,299,'n'],['blog','Блог',1454,308,'n'],['video','Видео',1136,352],['podcasts','Подкасты',1503,385]]],
+ [6,255,531,[
+  ['ozon','Ozon',83,453,'n'],['wild','Wildberries',225,449,'n'],['yaMarket','Яндекс Маркет',409,440,'n'],
+  ['mega','Мегамаркет',96,563],['apteka','Аптеки',421,536],['commerce','Магазины',489,485]]],
+ [7,1323,529,[
+  ['infl','Блогеры',1169,472,'n'],['doctors','Врачи',1496,486,'n'],['partner','Партнёрства',1112,538]]],
+ [8,178,708,[
+  ['nativeapp','Мобильные',100,669,'n'],['miniapp','Мини-приложения',295,697,'n']]],
+ [9,536,712,[
+  ['demand','Спрос',456,661,'n'],['web','Трафик',674,659,'n'],['sales','Продажи',687,722]]],
+ [10,992,708,[
+  ['orm','ORM',864,654,'n'],['serm','SERM',1137,653,'n'],['reviews','Отзывы',815,714]]],
+ [11,1382,713,[
+  ['mail','Рассылки',1274,659,'n'],['loyalty','Бонусы',1493,677,'n']]]
 ];
-// On a phone the title moves above the map. Selecting a hub opens its complete list.
+// The remaining mobile labels are available in the branch detail.
+// A dot always occupies the same place, even when its label is hidden.
 const pocketChart=[
- [0,103,170,[['yandex','Яндекс',55,142,'n'],['google','Google',154,145,'n'],['mseo','Карточки',195,169]]],
- [1,280,169,[['context','Контекстная',237,138,'n'],['target','Таргетированная',351,147,'n'],['display','Медийная',365,187]]],
- [2,130,270,[['vk','ВКонтакте',53,238,'n'],['tg','Telegram',142,232,'n'],['insta','Instagram',227,239,'n'],
-  ['tt','TikTok',62,278,'w'],['yt','YouTube',95,304],['zen','Дзен',204,291],['ok','ОК',256,270,'e']]],
- [3,328,266,[['pressmedia','СМИ',361,243,'n'],['special','Спецпроекты',365,299]]],
- [4,98,367,[['landing','Сайт бренда',51,357,'n'],['webstore','Магазин',169,344,'n']]],
- [5,294,361,[['articles','Статьи',242,347,'n'],['video','Видео',367,357,'n']]],
- [6,126,462,[['ozon','Ozon',40,442,'n'],['wild','WB',121,434,'n'],['yaMarket','Маркет',186,434,'n'],['commerce','Магазины',182,456,'e']]],
- [7,304,465,[['infl','Блогеры',254,434,'n'],['doctors','Врачи',366,439,'n']]],
- [8,105,562,[['nativeapp','Мобильные',57,543,'n'],['miniapp','Мини-приложения',164,534,'n']]],
- [9,289,562,[['demand','Спрос',253,539,'n'],['sales','Продажи',371,534,'n'],['web','Трафик',378,560]]],
- [10,103,668,[['orm','ORM',47,630,'n'],['serm','SERM',174,633,'n'],['reviews','Отзывы',196,672]]],
- [11,307,673,[['mail','Рассылки',257,633,'n'],['loyalty','Бонусы',365,626,'n']]]
+ [0,94,147,[
+  ['mseo','Товары',152,122,'n'],['yandex','Яндекс',43,120,'n'],['google','Google',35,141,'s',1],['ai','Поиск с ИИ',162,147,'s',1]]],
+ [1,301,146,[
+  ['context','Контекстная',228,119,'n'],['target','Таргетированная',349,123,'n'],['display','Медийная',375,156],
+  ['retail','Витрины',205,145,'w',1],['promo','Промопосты',215,162,'s',1]]],
+ [2,133,235,[
+  ['vk','ВКонтакте',48,219,'n'],['tg','Telegram',138,216,'n'],['insta','Instagram',222,214,'n'],['max','MAX',281,221,'n'],
+  ['tt','TikTok',57,235,'w'],['ok','ОК',204,244],['yt','YouTube',73,251],['zen','Дзен',256,244]]],
+ [3,337,244,[
+  ['pressmedia','СМИ',377,222,'n',1],['expert','Эксперты',311,228,'n',1],['special','Проекты',383,248,'s',1]]],
+ [4,91,322,[
+  ['landing','Сайт',41,315,'n'],['webstore','Магазин',154,315,'n']]],
+ [5,303,327,[
+  ['articles','Статьи',237,314,'n'],['video','Видео',369,306,'n'],['blog','Блог',230,332,'s',1],['podcasts','Подкаст',373,330,'s',1]]],
+ [6,101,413,[
+  ['ozon','Ozon',50,395,'n'],['wild','WB',119,388,'n'],['yaMarket','Маркет',177,389,'n'],['mega','Мегамаркет',52,447,'s',1],
+  ['apteka','Аптеки',192,417,'s',1],['commerce','Магазин',237,388,'s',1]]],
+ [7,341,423,[
+  ['infl','Блогеры',282,392,'n'],['doctors','Врачи',372,398,'n'],['partner','Партнёры',270,428,'s',1]]],
+ [8,99,518,[
+  ['nativeapp','Мобильные',62,498,'n'],['miniapp','Мини-приложения',170,506,'n',1]]],
+ [9,299,513,[
+  ['demand','Спрос',236,491,'n'],['sales','Продажи',357,484,'n'],['web','Трафик',375,520]]],
+ [10,99,604,[
+  ['orm','ORM',43,579,'n'],['serm','SERM',168,578,'n'],['reviews','Отзывы',185,613]]],
+ [11,314,606,[
+  ['mail','Рассылки',255,574,'n'],['loyalty','Бонусы',370,576,'n']]]
 ];
-const chainWide={yandex:'mseo',display:'context',retail:'target',zen:'ok',yt:'tt',max:'insta',special:'expert',video:'articles',podcasts:'blog',apteka:'ozon',commerce:'yaMarket',partner:'infl',reviews:'orm'};
-const chainSmall={display:'target',yt:'tt',ok:'zen',special:'pressmedia',commerce:'yaMarket',web:'sales',reviews:'serm'};
-const orbit=[0,1,2,3,5,7,11,10,9,8,6,4];
+const chainWide={yandex:'mseo',display:'context',zen:'ok',max:'insta',special:'expert',podcasts:'blog',mega:'ozon',commerce:'yaMarket'};
+const chainSmall={display:'target',retail:'context',zen:'ok',special:'pressmedia',mega:'ozon',commerce:'yaMarket',max:'insta'};
+const groupNames=['Поиск и SEO','Реклама','SMM','PR и СМИ','Сайты','Контент','Витрины','Авторы','Приложения','Аналитика','Репутация','Лояльность'];
+const chartKeys=skyChart.flatMap(a=>a[3].map(t=>t[0]));
+for(const layout of [skyChart,pocketChart]){
+ const keys=layout.flatMap(a=>a[3].map(t=>t[0]));
+ if(keys.length!==toolList.length||new Set(keys).size!==toolList.length||keys.some(k=>!toolsByKey[k]))throw Error('Проверьте схему')
+}
+
+// The same links drive the comparison table and its points on the map.
+const socialKeys=['tg','vk','zen','ok','yt','insta','max','tt'];
+const shopKeys=['ozon','wild','yaMarket','mega','commerce'];
+const brandDetails=[
+ {mseo:'wy',reviews:'wh'},
+ {mseo:'ut',landing:'gep',reviews:'ut',loyalty:'gloy'},
+ {promo:'choice',webstore:'dr',blog:'blog',podcasts:'podcast',video:'video',partner:'partner',sales:'partner',reviews:'ratings',mail:'dmail',loyalty:'discount'}
+];
+function presence(profile){
+ const result={...brandDetails[profile]},column=[1,3,4][profile];
+ for(const [keys,topic] of [[socialKeys,'social'],[shopKeys,'sales']]){
+  keys.forEach((key,i)=>{
+   const ref=platformRows[topic][i][column];
+   if(ref)result[key]=ref.split(/[:|]/)[0]
+  })
+ }
+ const pharmacies=platformRows.sales.slice(shopKeys.length).filter(r=>r[column]);
+ if(pharmacies.length)result.apteka=pharmacies[0][column];
+ return result
+}
+// Milestones are cumulative. The two applications for shops are work, not new outlets.
+const rollout={
+ orm:1,serm:1,landing:2,tg:2,vk:2,ok:2,zen:2,articles:2,video:3,
+ demand:2,web:2,sales:3,infl:3,doctors:3
+};
+function stateForSky(){
+ if(page===0)return focusBase?Object.fromEntries(toolList.filter(t=>t.offer).map(t=>[t.key,true])):null;
+ if(page!==6)return presence(page-1);
+ const result=presence(0);
+ for(const [id,n] of Object.entries(rollout))if(futureMonth>=n)result[id]=true;
+ return result
+}
+function visitStar(key,hub,tap){
+ if(!page)return jumpIn(sectors[hub],tap);
+ if(page===6)return explainArea(hub);
+ const topic=profileTopic(hub);
+ if(!tap&&topic)return compareAll(topic);
+ const example=brandHot[page-1]?.[hub];if(!example)return;
+ if(tap==='apteka')return compareAll('sales');
+ if(tap==='tg'&&page===3)return compareAll('social');
+ const source=tap?presence(page-1)[tap]:example[1];
+ if(!source||!refs[source])return;
+ brandPoint(tap?toolsByKey[tap].name:sectors[hub].title,source);
+ if(tap&&dialog.open)history.replaceState(null,'','#'+(page+1)+'/point/'+tap)
+}
+let displayMode='',starHeight=900;
+const mapHeight=()=>mobile()?Math.max(815,Math.min(995,Math.round(420*innerHeight/innerWidth))):Math.max(900,Math.min(1330,Math.round(1600*innerHeight/innerWidth)));
 function plotSky(){
  const small=mobile(),coords=small?pocketChart:skyChart;
+ atlasNodes.replaceChildren();atlasData=[];displayMode='';
  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
  svg.setAttribute('class','sky-lines');svg.setAttribute('aria-hidden','true');
- svg.setAttribute('viewBox',small?'0 0 420 815':'0 0 1600 900');
- const graphs=[],paths=[];
  atlasNodes.append(svg);
- const foreground=focusBase;
+ let order=0;
  for(const [hub,x,y,tips] of coords){
-  const area=branches[hub],enabled=branchHit(hub,0);
-  const wrap=document.createElement('div');wrap.className='sky-group'+(enabled?' included':'');
-  wrap.dataset.groupId=hub;
-  wrap.style.setProperty('--delay',(orbit.indexOf(hub)*31)+'ms');
-  const label=small?['Поиск и SEO','Реклама','SMM','PR','Сайты','Контент','Онлайн-продажи','Авторы','Приложения','Аналитика','Репутация','Лояльность'][hub]:area.title;
-  const place=(name,key,X,Y,side='s',main=false)=>{
-   const on=main?enabled:!!toolsByKey[key].offer;
-   const node=makeNode(wrap,{name,key:main?'hub-'+hub:key,hub,tap:main?'':key,lit:on,disabled:foreground&&!on,family:main?'hub':'twig'});
-   node.style.left=X+'px';node.style.top=Y+'px';node.dataset.side=side;
-   if(!main){
-    node.insertAdjacentHTML('beforeend','<i aria-hidden="true"></i>');
+  const area=branches[hub];
+  const wrap=document.createElement('div');wrap.className='sky-group';wrap.dataset.groupId=hub;
+  wrap.style.setProperty('--delay',(order++*32)+'ms');
+  const label=small?groupNames[hub]:({6:'Витрины',10:'Репутация'}[hub]||area.title);
+  function place(name,key,X,Y,side='s',minimal=false){
+   const main=!key;
+   const node=makeNode(wrap,{name,key:main?'hub-'+hub:key,hub,tap:key,lit:false,family:main?'hub':'twig'});
+   const info=atlasData.at(-1);info.x=X;info.y=Y;info.minimal=!!minimal;
+   node.style.left=X+'px';node.dataset.side=side;
+   if(main){
+    const topic=profileTopic(hub);if(topic)node.dataset.topic=topic;
+   }else{
+    node.insertAdjacentHTML('beforeend','<i aria-hidden="true"></i>'+mark);
     node.setAttribute('aria-label',area.title+', '+toolsByKey[key].name);
     const parent=(small?chainSmall:chainWide)[key];
     const near=parent&&tips.find(t=>t[0]===parent);
-    const start=near?[near[2],near[3]]:[x,y];
-    paths.push('<path class="ray'+(on?' included':'')+'" data-ray="'+hub+'" d="M'+start.join(' ')+' L'+X+' '+Y+'"/>')
+    info.origin=near?[near[2],near[3]]:[x,y];
+    const path=document.createElementNS(svg.namespaceURI,'path');path.classList.add('ray');path.dataset.ray=hub;path.dataset.key=key;
+    info.path=path;svg.append(path)
    }
-  };
-  place(label,'',x,y,'s',true);
-  for(const [key,name,X,Y,side] of tips){
-   if(areaByKey(key).k!==hub)throw Error('Проверьте связь '+key);
-   place(name,key,X,Y,side)
   }
-  atlasNodes.append(wrap);graphs.push(wrap)
+  place(label,'',x,y);
+  for(const [key,name,X,Y,side,minimal] of tips){
+   if(areaByKey(key).k!==hub)throw Error('Проверьте связь '+key);
+   place(name,key,X,Y,side,minimal)
+  }
+  atlasNodes.append(wrap)
  }
- svg.innerHTML=paths.join('');
- for(const g of graphs){
-   const lines=[...svg.querySelectorAll('[data-ray="'+g.dataset.groupId+'"]')];
-   function emphasize(on){
-    g.classList.toggle('emphasis',on);lines.forEach(s=>s.classList.toggle('emphasis',on))
-   }
-   g.onpointerover=g.onfocusin=()=>emphasize(true);
-   g.onpointerout=g.onfocusout=()=>emphasize(false)
- }
+ const layer=document.createElementNS(svg.namespaceURI,'g');layer.setAttribute('class','bridges');svg.append(layer);
+ for(const d of atlasData){d.btn.setAttribute('aria-pressed','false');bindBeam(d)}
  atlasNodes.dataset.format=small?'portrait':'wide';
+ atlasNodes.classList.remove('settled');
+}
+function positionSky(){
+ const small=mobile(),base=small?815:900,svg=$('.sky-lines');
+ starHeight=mapHeight();
+ $('#deck').style.setProperty('--map-height',starHeight+'px');
+ const ordinate=y=>Math.round(y+(starHeight-base)*(y-(small?90:60))/(small?626:735));
+ svg.setAttribute('viewBox','0 0 '+(small?420:1600)+' '+starHeight);
+ for(const node of atlasData){
+  const y=ordinate(node.y);node.btn.style.top=y+'px';
+  if(node.path){
+   const [sx,sy]=node.origin;
+   node.path.setAttribute('d','M'+sx+' '+ordinate(sy)+' L'+node.x+' '+y)
+  }
+ }
+}
+function paintSky(){
+ const points=stateForSky(),all=points===null,lit=new Set();
+ if(points)for(const id of Object.keys(points))lit.add(toolsByKey[id].k);
+ const brand=page>0&&page<4;
+ const next=[page,focusBase,page===6?futureMonth:0].join(':');
+ if(next===displayMode)return;
+ const previous=displayMode;displayMode=next;
+ hubMap.classList.toggle('dim',!all);
+ if(previous)atlasNodes.classList.add('settled');
+ for(const item of atlasData){
+  const {btn,tap,hub,name,path,minimal}=item,main=!tap;
+  const on=all||(main?lit.has(hub):!!points[tap]);
+  const hasExample=brand&&on;
+  const count=page===6&&main&&hub===6?platformCount('sales',1):page===6&&main&&hub===2?platformCount('social',1):
+   brand&&main&&profileTopic(hub)?byProfile(profileTopic(hub),page-1):
+   (brand&&tap==='apteka'?platformRows.sales.slice(5).filter(row=>!!row[[1,3,4][page-1]]).length:0);
+  item.target=hasExample?(tap?points[tap]:brandHot[page-1]?.[hub]?.[1]):'';
+  btn.classList.toggle('lit',on);
+  btn.classList.toggle('point-only',minimal&&(all||!on));
+  btn.disabled=!on;
+  if(main){
+   btn.parentElement.classList.toggle('included',on);
+   if(brand&&profileTopic(hub)&&on)btn.title=topicNames[profileTopic(hub)];else btn.removeAttribute('title');
+  }
+  const text=btn.querySelector('span');
+  if(count&&on)text.dataset.number=count;else delete text.dataset.number;
+  btn.setAttribute('aria-label',(main?name:branches[hub].title+', '+toolsByKey[tap].name)+(count?', '+count:''));
+  if(path)path.classList.toggle('included',on);
+  if(!reduced.matches&&previous&&on&&!all&&!item.lit){
+   const svg=btn.querySelector('svg');
+   svg.animate([{opacity:.3,transform:'scale(.55)'},{opacity:1,transform:'scale(1.3)',offset:.52},{opacity:1,transform:'scale(1)'}],
+    {duration:485,delay:hub*18,easing:'ease-out'})
+  }
+  item.lit=on;
+ }
 }
 function syncSky(){
- if(page===0&&!viewState&&atlasNodes.dataset.format!==(mobile()?'portrait':'wide'))seedSky()
+ if(viewState||!mapPage())return;
+ const build=atlasNodes.dataset.format!==(mobile()?'portrait':'wide');
+ const changed=build||starHeight!==mapHeight();
+ if(build)plotSky();
+ if(changed)positionSky();
+ paintSky();
+ if(changed)refreshNode()
 }
-const chartKeys=skyChart.flatMap(a=>a[3].map(t=>t[0]));
-if(new Set(chartKeys).size!==toolList.length||chartKeys.length!==toolList.length)throw Error('Проверьте схему');

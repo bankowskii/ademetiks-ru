@@ -34,19 +34,7 @@ const platformRows={
 const topicNames={social:'Соцсети',sales:'Витрины',overview:'Все направления'};
 const platformCount=(topic,col)=>platformRows[topic].filter(row=>!!row[col+1]).length;
 const byProfile=(topic,i)=>platformCount(topic,[0,2,3][i]);
-const profileLabels={
- 2:[0,2,3].map(col=>platformRows.social.filter(row=>row[col+1]).map(row=>row[0]).join(', ')),
- 6:['Ozon, WB, Яндекс Маркет','4 маркетплейса и 7 аптек','Магазин, 4 маркетплейса и 2 аптеки']
-};
 function profileTopic(i){return i===2?'social':i===6?'sales':''}
-function rowMetric(i,profile){
- const topic=profileTopic(i);
- if(!topic)return '';
- const count=byProfile(topic,profile);
- const forms=topic==='social'?['Соцсети','соцсеть','соцсети','соцсетей']:['Витрины','витрина','витрины','витрин'];
- const label=forms[!count?0:count===1?1:count<5?2:3];
- return '<b class="channel-count">'+(count||'–')+'</b>'+label+icon('arr')
-}
 const matrixText={
  0:['wy:Маркет','@mseo','ut:Ютека',null],
  1:[null,null,null,'choice:Telegram'],

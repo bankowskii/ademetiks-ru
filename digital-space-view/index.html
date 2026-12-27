@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#16181e">
+<meta name="theme-color" content="#101622">
 <meta name="robots" content="noindex,nofollow">
 <title>Адеметикс в России · Digital Space View 2027</title>
 <link rel="icon" href="assets/ab.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/montserrat.css">
-<link rel="stylesheet" href="style.css?v=7">
-<link rel="stylesheet" href="space.css?v=7">
-<link rel="stylesheet" href="constellation.css?v=7">
-<link rel="stylesheet" href="platforms.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="space.css?v=8">
+<link rel="stylesheet" href="constellation.css?v=8">
+<link rel="stylesheet" href="platforms.css?v=8">
+<link rel="stylesheet" href="connections.css?v=8">
 </head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
@@ -31,6 +32,7 @@
 <button id="full" title="Во весь экран (F)" aria-label="Во весь экран"><svg><use href="#expand"/></svg></button>
 </header>
 <div id="map"><div id="nodes"></div></div>
+<div id="connection" role="region" aria-label="Связи инструмента" aria-live="polite" hidden></div>
 <section class="cover">
 <div class="intro">
 <h1>Диджитал-<br>маркетинг <em>2027</em></h1>
@@ -58,9 +60,20 @@
 </section>
 <section class="journey" hidden>
 <div id="future">
-<div class="future-head"><h2>«Адеметикс» через полгода</h2><button id="open-route" class="link">Путь к заказу <svg><use href="#arr"/></svg></button></div>
+<div id="future-sky">
+<div class="sky-center">
+<div class="sky-period"><button data-go="1">Сейчас</button><i></i><span class="chosen" id="plan-month">Через полгода</span></div>
+<h2>Адеметикс</h2>
+<div id="progress-count" class="sky-total"></div>
+<p class="sky-line" id="future-note"></p>
+<div class="sky-actions"><button id="open-table" class="link">План работ <svg><use href="#plus"/></svg></button><button id="open-route" class="link">Путь к заказу <svg><use href="#arr"/></svg></button></div>
+</div>
+</div>
+<div id="plan-table" hidden>
+<div class="future-head"><h2>«Адеметикс» через полгода</h2><button id="show-stars" class="link"><svg><use href="#arr"/></svg> К созвездиям</button></div>
 <div class="future-summary"></div>
 <div id="changes"></div>
+</div>
 <div class="stepping"><button id="replay" aria-pressed="false"></button><div id="stages"></div><button class="link" data-go="8">К предложению <svg><use href="#arr"/></svg></button></div>
 </div>
 <div id="order-route" hidden>
@@ -98,5 +111,5 @@
 </main>
 <dialog id="modal"><button id="close" aria-label="Закрыть"><svg><use href="#x"/></svg></button><div id="inside"></div></dialog>
 <div id="notice" role="status" class="sr"></div>
-<script src="demand.js?v=7"></script><script src="cosmos.js?v=7"></script><script src="sources.js?v=7"></script><script src="motion.js?v=7"></script><script src="atlas.js?v=7"></script><script src="future.js?v=7.1"></script><script src="constellation.js?v=7"></script><script src="platforms.js?v=7"></script><script src="deck.js?v=7.1"></script>
+<script src="demand.js?v=8"></script><script src="cosmos.js?v=8"></script><script src="sources.js?v=8"></script><script src="motion.js?v=8"></script><script src="atlas.js?v=8"></script><script src="future.js?v=8"></script><script src="constellation.js?v=8"></script><script src="platforms.js?v=8"></script><script src="connections.js?v=8"></script><script src="deck.js?v=8"></script>
 </body></html>

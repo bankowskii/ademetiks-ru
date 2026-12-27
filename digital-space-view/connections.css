@@ -1,0 +1,53 @@
+/* Connections appear on demand, while the map itself stays in place. */
+#connection{position:absolute;top:calc(50% - 23px);left:50%;transform:translate(-50%,-50%);width:532px;text-align:center;z-index:3;display:flex;flex-direction:column;align-items:center;gap:25px;padding:8px 0}
+.examining .sky-center,.examining .cover .intro{visibility:hidden}
+.connection-title{display:flex;flex-direction:column;align-items:center;gap:12px}
+.connection-title small{font-size:15px;letter-spacing:.095em;color:#9ebcff}
+.connection-title h2{font-size:51px;line-height:1.04;text-wrap:balance}
+.long-title .connection-title h2{font-size:40px}
+.connection-neighbors,.connection-ops,.connection-ops button{display:flex;align-items:center;justify-content:center}
+.connection-neighbors{flex-wrap:wrap;column-gap:13px;row-gap:7px;line-height:1.35;color:#bad3ff;font-size:19px;letter-spacing:-.02em}
+.connection-neighbors i{color:#7793cb;font-style:normal}
+.connection-ops{gap:36px;font-size:18px;line-height:1.27}
+.connection-ops button{min-height:38px;gap:9px}
+.connection-ops svg{width:20px;height:20px}
+.connection-neighbors button:hover,.connection-ops button:hover{color:white;text-decoration:underline;text-underline-offset:.25em}
+#reset-map{color:#acb9ce;font-size:17px}
+#reset-map svg{width:16px}
+#map.tracing .node:not(.related-star,.chosen-star,.local-star){opacity:.36}
+#map.tracing .node:not(.lit){opacity:.52}
+#map.tracing:has(.chosen-star.twig) .node.local-star{opacity:.57}
+#map.tracing .node:enabled:focus-visible{opacity:1}
+#map.tracing .node.point-only:focus-visible{outline:2px solid #82a8ff;border-radius:50%}
+#map.tracing .ray{opacity:.22}
+#map.tracing .ray.traced-ray{opacity:.74;stroke:#80a3df}
+#map.tracing .related-star span{color:#dfebff}
+#map.tracing .chosen-star span{color:white;text-decoration:none}
+#map.tracing .twig:is(.related-star,.chosen-star) .mark{opacity:1;color:#c5ddff;filter:drop-shadow(0 0 7px #5a8cff)}
+#map.tracing .node:is(.related-star,.chosen-star) i{opacity:0}
+#map.tracing .related-star.hub .mark{color:#a7c7ff;filter:drop-shadow(0 0 8px #315bffb0)}
+#map.tracing .chosen-star .mark{color:#fff;transform:scale(1.3);filter:drop-shadow(0 0 8px #5689ff)}
+#map.tracing .chosen-star:before{content:'';position:absolute;inset:auto;width:33px;height:33px;box-shadow:0 0 0 1px #83aaff80,0 0 29px #315bffbd;background:#315bff;border-radius:50%}
+#map.tracing .chosen-star.twig:before{width:21px;height:21px}
+#map.tracing .chosen-star.hub:before{top:50%;left:50%}
+.bridge{stroke:#94b8ff;stroke-width:1.75;stroke-linecap:round;opacity:.95;pointer-events:none;fill:none}
+@media (prefers-reduced-motion:no-preference){
+ .bridge{animation:light-path .54s calc(45ms * var(--j)) cubic-bezier(.15,.55,.3,1) both}
+ #connection .connection-title,#connection .connection-ops,#connection .connection-neighbors{animation:center-in .28s ease-out both}
+ @keyframes light-path{from{stroke-dasharray:0 1;opacity:.24}to{stroke-dasharray:1 1;opacity:.95}}
+}
+.phone #connection{inset:44px var(--r) 61px;transform:none;width:auto;height:auto;display:block;padding:0;pointer-events:none}
+.phone #connection button{pointer-events:auto}
+.phone .connection-title{gap:2px;height:44px;justify-content:center}
+.phone .connection-title small{font-size:9.5px;line-height:1.1;letter-spacing:.06em}
+.phone .connection-title h2{font-size:24px;line-height:1.04}
+.phone .long-title .connection-title h2{font-size:20px}
+.phone.examining .brand-links,.phone.examining .stepping{visibility:hidden}
+.phone #connection .connection-ops,.phone #connection .connection-neighbors{position:absolute;inset:auto 0 0;justify-content:space-between;font-size:14px;min-height:34px}
+.phone #connection .connection-neighbors{bottom:42px;justify-content:center;gap:8px}
+.phone #connection .connection-ops button{min-height:34px;gap:5px;font-size:14px}
+.phone #connection .connection-ops svg{width:16px;height:16px}
+.phone #map.tracing .chosen-star:before{width:21px;height:21px}
+.phone #map.tracing .chosen-star.twig:before{width:13px;height:13px}
+.phone #map.tracing .chosen-star .mark{transform:scale(1.05)}
+.phone .bridge{stroke-width:1.24}

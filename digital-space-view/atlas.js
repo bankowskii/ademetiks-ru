@@ -23,57 +23,38 @@ function makeNode(el,{name,key,hub,tap='',target='',lit=false,family='hub',disab
  btn.setAttribute('aria-label',name);
  btn.innerHTML='<span>'+esc(name)+'</span>';
  if(family!=='twig')btn.insertAdjacentHTML('beforeend',mark);
- if(!disabled)btn.onclick=()=>{
-   if(viewState)return selectStar(key);
-   if(page){const topic=profileTopic(hub);return topic?compareAll(topic):brandPoint(name,target)}
-   jumpIn(areaByKey(tap)||sectors[hub],tap)
- };
+ btn.onclick=e=>viewState?selectStar(key):pinNode(key,e.detail===0);
  el.append(btn);
  atlasData.push({btn,key,hub,tap,target,lit,name});
  return btn
 }
+// The comparison and the timeline change the state of the same, persistent map.
+function mapPage(){
+ return page<4||(page===6&&$('#order-route').hidden&&$('#plan-table').hidden)
+}
 function seedSky(){
- atlasNodes.replaceChildren();atlasData=[];
- if(viewState){
-  atlasNodes.style.setProperty('--rows',viewState.items.length);
-  for(const t of viewState.items)makeNode(atlasNodes,{name:t.name,key:t.key,hub:viewState.s.k,lit:!!t.offer,family:'leaf'});
-  return
- }
- if(page===0){plotSky();return}
- const profile=page-1;
- for(const [heading,ids] of pillars){
-  let col=document.createElement('div');col.className='pillar';
-  col.innerHTML='<h3>'+heading+'</h3>';
-  for(const i of ids){
-    const lit=branchHit(i,page),topic=profileTopic(i),example=brandHot[page-1]?.[i];
-    let row=document.createElement('div');row.className='branch'+(lit?' present':'');
-    const btn=makeNode(row,{name:shortNames[i],key:'hub-'+i,hub:i,lit,target:example?.[1],disabled:!lit&&!topic});
-    if(topic){
-      btn.dataset.topic=topic;
-      btn.querySelector('span').innerHTML=rowMetric(i,profile);
-      btn.setAttribute('aria-label','Сравнить '+topicNames[topic].toLowerCase())
-    }
-    if(lit){
-      const count=topic?byProfile(topic,profile):0;
-      const description=profileLabels[i]?.[profile]||example[0];
-      btn.setAttribute('aria-label',shortNames[i]+', '+(count?count+', ':'')+description);
-      btn.insertAdjacentHTML('beforeend','<small>'+esc(description)+'</small>')
-    }
-    col.append(row)
-  }
-  atlasNodes.append(col)
- }
+ if(!viewState){syncSky();return}
+ atlasNodes.dataset.format='detail';atlasNodes.replaceChildren();atlasData=[];
+ atlasNodes.style.setProperty('--rows',viewState.items.length);
+ for(const t of viewState.items)makeNode(atlasNodes,{name:t.name,key:t.key,hub:viewState.s.k,lit:!!t.offer,family:'leaf'})
 }
 function toggleSky(){
- hubMap.classList.toggle('dim',focusBase&&!viewState);
  $('#focus').setAttribute('aria-pressed',String(focusBase));
  $('#focus').childNodes[1].nodeValue=focusBase?'Весь промомикс ':'С чего начнём ';
  document.body.classList.toggle('planned',focusBase&&page===0);
 }
+function surface(){
+ const visible=mapPage();
+ if(!visible)releaseNode(false);
+ document.body.classList.toggle('star-page',visible);
+ document.body.classList.toggle('paper',page>=5&&!visible);
+ hubMap.hidden=!visible;
+ if(visible&&!viewState)syncSky()
+}
 function reflectMap(){
  viewState=null;sectorBox.hidden=true;sectorBox.replaceChildren();
- document.body.classList.remove('zoomed');hubMap.hidden=page>3;atlasActive='';
- toggleSky();if(page<4)seedSky();else{atlasData=[];atlasNodes.replaceChildren()}
+ document.body.classList.remove('zoomed');atlasActive='';
+ toggleSky();surface()
 }
 
 function brandPoint(title,key){
@@ -88,6 +69,7 @@ function brandPoint(title,key){
 }
 function jumpIn(s,key){
  if(!s)return;
+ releaseNode(false);
  if(dialog.open)dialog.close();
  const items=s.items.filter(t=>!focusBase||t.offer);
  if(!items.length)return;
@@ -125,7 +107,7 @@ function closeSky(){
 const synonyms={
  yandex:'Яндекс яндекс поиск yandex',google:'гугл',ai:'нейросети Алиса',
  context:'контекст яндекс директ',target:'таргет VK реклама',display:'медиареклама баннеры',
- retail:'продвижение на маркетплейсах',pressmedia:'пиар пресса',
+ promo:'рекламный пост промопост',mega:'мегамаркет megamarket',retail:'продвижение на маркетплейсах',pressmedia:'пиар пресса',
  vk:'вк vkontakte',ok:'ок',tg:'телеграм телега',tt:'тикток тик ток',yt:'ютуб ютьюб',insta:'инстаграм инста',max:'макс',
  orm:'орм мониторинг интернета',serm:'серм',mseo:'сео карточки оптимизация',video:'видео VK Видео Rutube',
  ozon:'озон',wild:'вайлдберриз вб WB',yaMarket:'yandex market',demand:'вордстат wordstat',web:'метрика',partner:'партнеры'
@@ -156,7 +138,7 @@ function openBranch(group,key){
    else history.replaceState(null,'','#1/plan');
    return
  }
- const route=toolsByKey[key]?.key||legacyLinks[key]||legacySections[group];
+ const route=key==='promo'&&group!=='ads'?'partner':toolsByKey[key]?.key||legacyLinks[key]||legacySections[group];
  const s=areaByKey(route)||sectorsById[group];
  if(s)jumpIn(s,route)
 }
