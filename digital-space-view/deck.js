@@ -90,9 +90,22 @@ function proportions(){
 $('#share').onclick=proportions;
 
 $('#track').onclick=()=>pop('<h3>Что привело к покупке</h3><p>По меткам на ссылках увидим, из каких публикаций люди пришли на сайт и к какому продавцу перешли.</p><p>Заказы по промокодам сверим со статистикой площадок через 7 и 14 дней. Сравним стоимость заказа у разных авторов.</p><h4>Что изменилось на витрине</h4><p>Для каждого запроса сравним позицию товара, показы, переходы в карточку, добавления в корзину и заказы до и после обновления.</p>');
+function recordOverlay(){
+ if(viewState)return;
+ const path=inside.querySelector('.directory')?'links':
+  inside.querySelector('.triptych')?'compare':inside.querySelector('#find-star')?'all':
+  inside.querySelector('.ratios')?'share':inside.querySelector('#qtable')?'core':
+  inside.querySelector('.proof-detail')?'cards':inside.querySelector('.copy-plan')?'structure':
+  inside.querySelector('.table')?'bill':
+  inside.querySelector('.pager')&&page>0&&page<4?'photos/'+(pic+1):
+  inside.querySelector('.pager')&&page===5&&gal>=5?['reference','mishido','design'][gal-5]+'/'+(pic+1):
+  page===6&&inside.querySelector('h3')?.textContent==='Что привело к покупке'?'track':'';
+ const h='#'+(page+1)+(path?'/'+path:'');
+ if(h!==location.hash)history.replaceState(null,'',h)
+}
 function pop(html,cls=''){
  dialog.className=cls;inside.innerHTML=html;dialog.setAttribute('aria-label',inside.querySelector('h3,p,figcaption')?.textContent||'Подробности');
- if(!dialog.open)dialog.showModal();inside.scrollTop=0;$('#close').focus({preventScroll:true})
+ if(!dialog.open)dialog.showModal();recordOverlay();inside.scrollTop=0;$('#close').focus({preventScroll:true})
 }
 const external=key=>refs[key]?'<a class="link" href="'+refs[key]+'" target="_blank" rel="noopener noreferrer">Открыть источник '+icon('arr')+'</a>':'';
 function preview(src,title,url,controls=''){
@@ -118,7 +131,7 @@ const designs=[
 $('#design-grid').innerHTML=designs.map(([name,cap,img],i)=>'<article><h3>'+name+'</h3><button data-proof="'+i+'" class="design-picture"><img src="assets/'+img+'.webp" alt="'+name+'">'+(!i?'<div class="snippet"><small>Описание Wildberries</small><img alt="Удобная форма в виде капсул" src="assets/wb-fragment.webp"></div>':'')+'<i>'+icon('lens')+'</i></button><p>'+cap+'</p><div class="source-row">'+[brandLink('wb:WB')+brandLink('ya:Маркет'),brandLink('dwb:Wildberries'),brandLink('mishido:Wildberries'),'<button data-proof="3">Галерея '+icon('plus')+'</button>'][i]+'</div></article>').join('');
 function inspectProof(i){
  if(i===0){
-  pop('<h3>Один товар, две формы выпуска</h3><div class="proof-detail"><div><h4>Wildberries</h4><div class="proof-pair"><button data-img="wb1" data-title="На обложке указано 30 таблеток"><img src="assets/wb1.webp" alt="30 таблеток"></button><div><small>Описание</small><img src="assets/wb-fragment.webp" alt="Удобная форма в виде капсул"><small>Форма выпуска</small><img src="assets/wb-form.webp" alt="капсулы/таблетки"></div></div><p>На фото 30 таблеток, а в описании указаны капсулы.</p>'+brandLink('wb:Карточка товара')+'</div><div><h4>Яндекс Маркет</h4><button data-img="yamform" data-title="Карточка Адеметикса на Яндекс Маркете"><img src="assets/yamform.webp" alt="30 капсул в названии и таблетка в характеристиках"></button><p>В названии указаны «30 капсул», в характеристиках — «таблетка».</p>'+brandLink('ya:Карточка товара')+'</div></div>','wide proofs-dialog');return
+  pop('<h3>На фото таблетки, в тексте капсулы</h3><div class="proof-detail"><div><h4>Wildberries</h4><div class="proof-pair"><button data-img="wb1" data-title="На обложке указано 30 таблеток"><img src="assets/wb1.webp" alt="30 таблеток"></button><div><small>Описание</small><img src="assets/wb-fragment.webp" alt="Удобная форма в виде капсул"><small>Форма выпуска</small><img src="assets/wb-form.webp" alt="капсулы/таблетки"></div></div><p>На фото 30 таблеток, а в описании указаны капсулы.</p>'+brandLink('wb:Карточка товара')+'</div><div><h4>Яндекс Маркет</h4><button data-img="yamform" data-title="Карточка Адеметикса на Яндекс Маркете"><img src="assets/yamform.webp" alt="30 капсул в названии и таблетка в характеристиках"></button><p>В названии указаны «30 капсул», в характеристиках — «таблетка».</p>'+brandLink('ya:Карточка товара')+'</div></div>','wide proofs-dialog');return
  }
  gallery(i+4,0)
 }
@@ -128,7 +141,7 @@ const getIndex=()=>M.max(0,M.min(9,parseInt(location.hash.slice(1),10)-1||0));
 function show(i){
  if(i<0||i>9)return;
  const oldMap=$("#map").getBoundingClientRect();
- if(dialog.open)dialog.close();
+ if(dialog.open){gal=-1;dialog.close();}
  prevPage=page;page=i;focusBase=false;$('#focus').setAttribute('aria-pressed','false');$('#focus').childNodes[1].nodeValue='С чего начнём ';
  document.body.dataset.page=i;document.body.classList.toggle('paper',i>=5);document.body.classList.toggle('compare-view',i>0&&i<4);
  scenes.forEach((s,j)=>{s.hidden=j!==i;s.setAttribute('aria-label',titles[j])});
@@ -152,7 +165,11 @@ $('#contents').onclick=()=>pop('<h3>Адеметикс в России</h3><div 
 $('#home').onclick=()=>show(0);$('#prev').onclick=()=>show(page-1);$('#next').onclick=()=>show((page+1)%10);
 $('#full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('#full').hidden=true}};
 if(!document.fullscreenEnabled)$('#full').hidden=true;
-$('#close').onclick=()=>dialog.close();dialog.addEventListener('close',()=>{gal=-1;inside.innerHTML=''});
+$('#close').onclick=()=>dialog.close();dialog.addEventListener('close',()=>{
+ if(dialog.open)return;
+ gal=-1;inside.replaceChildren();
+ if(!viewState&&location.hash.includes('/'))history.replaceState(null,'','#'+(page+1));
+});
 dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
 document.addEventListener('click',e=>{
  let button=e.target.closest('button');if(!button)return;let d=button.dataset;
@@ -202,18 +219,20 @@ addEventListener('touchend',e=>{if(!start)return;let dx=start.clientX-e.changedT
  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3){if(!dialog.open)show(page+M.sign(dx));else if(gal>=0)gallery(gal,pic+M.sign(dx))}start=null},{passive:true});
 function loadPage(){
  const [,group,key]=location.hash.split('/');
+ const offset=M.max(0,parseInt(key,10)-1||0);
  show(getIndex());
  if(page===0&&sectorsById[group])jumpIn(sectorsById[group],key);
  if(page===0&&group==='all')searchSky();
  if(page>0&&page<4&&group==='links')directory(page-1);
  if(page>0&&page<4&&group==='compare')compareAll();
- if(page>0&&page<4&&group==='photos')gallery(page-1,0);
+ if(page>0&&page<4&&group==='photos')gallery(page-1,offset);
  if(page===4&&group==='core')core();
  if(page===4&&group==='share')$('#share').click();
  if(page===5&&group==='cards')inspectProof(0);
  if(page===5&&group==='structure')$('#checklist').click();
- if(page===5&&group==='reference')inspectProof(1);
- if(page===5&&group==='design')inspectProof(3);
+ if(page===5&&group==='reference')gallery(5,offset);
+ if(page===5&&group==='mishido')gallery(6,offset);
+ if(page===5&&group==='design')gallery(7,offset);
  if(page===6&&group==='track')$('#track').click();
  if(page===8&&group==='bill')$('#bill').click();
 }

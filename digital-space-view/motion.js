@@ -66,7 +66,7 @@ function drawDemand(){
  const box=$('#clouds'),width=box.clientWidth,height=box.clientHeight;
  canvasFit(points,width,height,1.65);
  let small=mobile();const xs=small?[.22,.72,.22,.72]:[.15,.443,.682,.897];
- let nums=examplesQ.map(q=>allQueries.find(a=>a[0]===q)[1]),R=M.min(width*(small?.19:.134),height*(small?.15:.345));
+ let nums=examplesQ.map(q=>allQueries.find(a=>a[0]===q)[1]),R=M.min(width*(small?.19:.134),height*(small?.147:.322));
  nums.forEach((value,i)=>{
  let x=width*xs[i],y=height*(small?(i<2?.18:.68):.391),rad=M.sqrt(value/nums[0])*R;
  let hue=i===3?gold:light;
