@@ -165,7 +165,7 @@ if(!document.fullscreenEnabled)$('#full').hidden=true;
 $('#close').onclick=()=>dialog.close();dialog.addEventListener('close',()=>{
  if(dialog.open)return;
  gal=-1;inside.replaceChildren();
- if(!viewState&&location.hash.includes('/'))history.replaceState(null,'',page===6?futureHash():'#'+(page+1));
+ if(!viewState&&location.hash.includes('/'))history.replaceState(null,'',page===6?futureHash():page===0&&focusBase?'#1/plan':'#'+(page+1));
 });
 dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
 document.addEventListener('click',e=>{
@@ -220,9 +220,8 @@ function loadPage(){
  const [,group,key]=location.hash.split('/');
  const offset=M.max(0,parseInt(key,10)-1||0);
  show(getIndex());
- if(page===0&&sectorsById[group])jumpIn(sectorsById[group],key);
+ if(page===0&&group&&group!=='all')openBranch(group,key);
  if(page===0&&group==='all')searchSky();
- if(page===0&&group==='plan')$('#focus').click();
  if(page>0&&page<4&&group==='links')directory(page-1);
  if(page>0&&page<4&&group==='compare')compareAll();
  if(page>0&&page<4&&group==='photos')gallery(page-1,offset);

@@ -1,51 +1,47 @@
 'use strict';
-// A single order is shared by the overview, three profiles and comparison.
-const branches=[
- ['Поиск и SEO','seo ai','Яндекс:yandex,Google:google,семантика:core,поиск с ИИ:ai','Семантика:core,группы запросов:cluster,позиции:positions'],
- ['Реклама','context target display retail','Контекстная:context,таргетированная:target,медийная:display'],
- ['SMM','social messages video content','ВКонтакте:vk,Telegram:tg,Instagram:insta,YouTube:yt,Дзен:zen','ВКонтакте:vk,Telegram:tg,Одноклассники:ok'],
- ['PR и СМИ','press','Публикации:pressmedia,эксперты:expert,спецпроекты:special'],
- ['Сайты','sites','Сайт бренда:landing,интернет-магазин:webstore','Состав:landing,документы:proofdocs,где купить:buywhere'],
- ['Контент-маркетинг','content video','Статьи:articles,видео:video,подкасты:podcasts','Дзен:zen,40 статей:articles,видео:answersvideo'],
- ['Онлайн-продажи','market commerce','Маркетплейсы:market,магазины:commerce,аптеки:apteka','Ozon:ozon,Wildberries:wild,Маркет:yaMarket,2 заявки:apply'],
- ['Авторы и партнёры','authors','Блогеры:infl,эксперты:doctors,амбассадоры:amb','Врачи:doctors,блогеры:infl,промокоды:promo'],
- ['Приложения','apps','App Store:appstore,Google Play:gplay,RuStore:rustore'],
- ['Аналитика','data','Метрика:metrika,воронка продаж:funnel,атрибуция:attrib','Переходы:utm,корзины:funnel,заказы:attrib'],
- ['Управление репутацией','orm serm','Мониторинг:mentions,отзывы:reviews,ORM:orm,SERM:serm','Упоминания:mentions,ответы:replies,SERM:serm'],
- ['CRM и лояльность','crm','Рассылки:mail,бонусы:rewards,скидки:discount']
-].map(([title,ids,twigs,plan],i)=>({title,ids:ids.split(' '),twigs,plan,i}));
 const pillars=[['Привлечение',[0,1,3,7]],['Собственные каналы',[2,5,4,8]],['Продажи и удержание',[6,10,11,9]]];
 const layoutOrder=pillars.flatMap(p=>p[1]);
 const shortNames=['Поиск и SEO','Реклама','SMM','PR и СМИ','Сайты','Контент','Онлайн-продажи','Авторы','Приложения','Аналитика','Репутация','Лояльность'];
-const branchOf=s=>[0,1,1,1,2,2,5,5,3,7,4,8,6,1,6,10,10,11,9,0][s.k];
-const directSets=branches.map(b=>b.ids.flatMap(id=>sectorsById[id].items).filter(t=>branchOf(sectors[t.k])===b.i));
+const subtitles=[
+ 'Яндекс:yandex,Google:google,маркетплейсы:mseo,ИИ:ai',
+ 'Контекстная:context,таргетированная:target,медийная:display',
+ 'ВКонтакте:vk,Telegram:tg,Instagram:insta,TikTok:tt,YouTube:yt,Дзен:zen',
+ 'СМИ:pressmedia,эксперты:expert,спецпроекты:special',
+ 'Сайт бренда:landing,интернет-магазин:webstore',
+ 'Статьи:articles,видео:video,блоги:blog,подкасты:podcasts',
+ 'Маркетплейсы:ozon,магазины:commerce,аптеки:apteka',
+ 'Блогеры:infl,врачи:doctors,партнёрские программы:partner',
+ 'Мобильные приложения:nativeapp,мини-приложения:miniapp',
+ 'Спрос:demand,трафик:web,продажи:sales',
+ 'ORM:orm,SERM:serm,отзывы:reviews',
+ 'Рассылки:mail,программа лояльности:loyalty'
+];
+const planTitles=['SEO карточек:mseo','','ВКонтакте:vk,Telegram:tg,Одноклассники:ok','','Сайт бренда:landing','Статьи в Дзене:articles,видео:video','Ozon:ozon,Wildberries:wild,Маркет:yaMarket,магазины:commerce','Блогеры:infl,врачи:doctors','','Спрос:demand,переходы:web,заказы:sales','ORM:orm,SERM:serm,отзывы:reviews',''];
+const branches=sectors.map((s,i)=>({...s,i,twigs:subtitles[i],plan:planTitles[i]}));
 const hubMap=$('#map'),atlasNodes=$('#nodes'),sectorBox=$('#sector-view');
 let viewState=null,atlasData=[],atlasActive='';
-const branchHit=(index,p)=>p===0?directSets[index].some(t=>t.offer):!!brandHot[p-1]?.[index];
-const areaByKey=key=>sectorsById[key]||sectors[toolsByKey[key]?.k];
+const branchHit=(index,p)=>p===0?sectors[index].items.some(t=>t.offer):!!brandHot[p-1]?.[index];
+const areaByKey=key=>sectors[toolsByKey[key]?.k]||sectorsById[key];
 const branchCount=p=>layoutOrder.filter(i=>branchHit(i,p)).length;
 const mark='<svg class="mark" aria-hidden="true"><use href="#spark"/></svg>';
-
 // Keys point to a specific example. A grey dash means the direction has no linked example.
 const brandHot=[
  {0:['Маркет','wy'],6:['Маркетплейсы','oz'],10:['Отзывы и вопросы','wh']},
  {0:['Ютека','ut'],2:['Telegram','gtg'],4:['Сайт продукта','gep'],6:['Магазины и аптеки','geb'],10:['Отзывы','ut'],11:['Купоны','gloy']},
- {1:['Нативный пост','choice'],2:['ВКонтакте','vk'],4:['Интернет-магазин','dr'],5:['Блог','blog'],6:['Маркетплейсы','doz'],7:['Партнёры','partner'],9:['Промокоды','partner'],10:['Отзывы','ratings'],11:['Скидки','discount']}
+ {1:['Промопост','choice'],2:['ВКонтакте','vk'],4:['Интернет-магазин','dr'],5:['Блог','blog'],6:['Маркетплейсы','doz'],7:['Партнёры','partner'],9:['Промокоды','partner'],10:['Отзывы','ratings'],11:['Скидки','discount']}
 ];
-const wrapWords={Структурированные:'Структури­рованные',Пользовательский:'Пользова­тельский',Прототипирование:'Прототипи­рование',Специализированные:'Специализи­рованные',Дополнительные:'Дополни­тельные',Рекомендательные:'Рекоменда­тельные'};
 function makeNode(el,{name,key,hub,tap='',target='',lit=false,family='hub',disabled=false}){
  const btn=document.createElement('button');
  btn.className='node '+family+(lit?' lit':'');
  btn.dataset.key=key;btn.disabled=disabled;
  if(family==='hub')btn.dataset.hub=hub;
- const visible=family==='leaf'?name.split(' ').map(word=>wrapWords[word]||word).join(' '):name;
  btn.setAttribute('aria-label',name);
- btn.innerHTML='<span>'+esc(visible)+'</span>';
+ btn.innerHTML='<span>'+esc(name)+'</span>';
  if(family!=='twig')btn.insertAdjacentHTML('beforeend',mark);
  if(!disabled)btn.onclick=()=>{
    if(viewState)return selectStar(key);
    if(page)return brandPoint(name,target);
-   jumpIn(areaByKey(tap)||sectorsById[branches[hub].ids[0]],tap,hub)
+   jumpIn(areaByKey(tap)||sectors[hub],tap)
  };
  el.append(btn);
  atlasData.push({btn,key,hub,tap,target,lit,name});
@@ -54,7 +50,8 @@ function makeNode(el,{name,key,hub,tap='',target='',lit=false,family='hub',disab
 function seedSky(){
  atlasNodes.replaceChildren();atlasData=[];
  if(viewState){
-  for(const t of viewState.s.items)makeNode(atlasNodes,{name:t.name,key:t.key,hub:viewState.g.i,lit:!!t.offer,family:'leaf'});
+  atlasNodes.style.setProperty('--rows',viewState.items.length);
+  for(const t of viewState.items)makeNode(atlasNodes,{name:t.name,key:t.key,hub:viewState.s.k,lit:!!t.offer,family:'leaf'});
   return
  }
  const mini=page>0;
@@ -64,7 +61,7 @@ function seedSky(){
   for(const i of ids){
     const b=branches[i],lit=branchHit(i,page),example=brandHot[page-1]?.[i];
     let row=document.createElement('div');row.className='branch'+(lit?' present':'');
-    const btn=makeNode(row,{name:mini?shortNames[i]:b.title,key:'hub-'+i,hub:i,lit,target:example?.[1],disabled:mini&&!lit});
+    const btn=makeNode(row,{name:mini?shortNames[i]:b.title,key:'hub-'+i,hub:i,lit,target:example?.[1],disabled:(mini||focusBase)&&!lit});
     if(!mini&&shortNames[i]!==b.title){
       btn.querySelector('span').className='desktop-name';
       btn.insertAdjacentHTML('beforeend','<span class="compact-name">'+shortNames[i]+'</span>')
@@ -79,7 +76,7 @@ function seedSky(){
       const ex=document.createElement('div');ex.className='twigs';
       if(data)for(const e of data.split(',')){
         let [name,tap]=e.split(':');
-        if(!areaByKey(tap))throw Error('Missing link '+tap);
+        if(!areaByKey(tap)||areaByKey(tap).k!==i||focusBase&&!toolsByKey[tap].offer)throw Error('Missing link '+tap);
         makeNode(ex,{name,key:tap,tap,hub:i,lit:!!toolsByKey[tap]?.offer,family:'twig'})
       }
       row.append(ex)
@@ -129,29 +126,35 @@ function brandPoint(title,key){
  if(img)preview(img,comparisons[i][0]+' · '+text,key);
  else pop('<small>'+esc(comparisons[i][0])+'</small><h3>'+esc(text)+'</h3><div class="detail-links">'+href(refs[key],'Открыть '+(text===title?text:'источник'))+'<button class="link" data-dir="'+i+'">Все ссылки '+icon('plus')+'</button></div>')
 }
-function jumpIn(s,key,groupIndex){
+function jumpIn(s,key){
  if(!s)return;
  if(dialog.open)dialog.close();
- let g=branches[groupIndex]||branches[branchOf(s)];
- if(!g.ids.includes(s.id))g=branches[branchOf(s)];
- viewState={s,g};
+ const items=s.items.filter(t=>!focusBase||t.offer);
+ if(!items.length)return;
+ viewState={s,items};
  document.body.classList.add('zoomed');sectorBox.hidden=false;
- let choices=g.ids.map(id=>sectorsById[id]);
- let short={social:'Соцсети',messages:'Мессенджеры',content:'Контент',video:'Видео',context:'Контекстная',target:'Таргетированная',display:'Медийная',retail:'На маркетплейсах',seo:'SEO',ai:'Поиск с ИИ',market:'Маркетплейсы',commerce:'Магазины и аптеки',orm:'ORM',serm:'SERM'};
- sectorBox.innerHTML='<button data-space="back" class="backsky">'+icon('arr')+' Весь промомикс</button><div class="sector-about"><small>'+esc(g.title)+'</small><h2>'+esc(s.title)+'</h2><p>'+esc(s.goal)+'</p><div class="branch-tabs">'+(choices.length>1?choices.map(c=>'<button data-branch="'+c.id+'" aria-pressed="'+(s===c)+'">'+esc(short[c.id]||c.title)+'</button>').join(''):'')+'</div></div><div id="star-info" aria-live="polite"></div><button class="lookup" data-space="index">'+icon('lens')+' Все инструменты</button>';
- if(g.title===s.title)sectorBox.querySelector('small').hidden=true;
- toggleSky();seedSky();selectStar(toolsByKey[key]&&toolsByKey[key].k===s.k?key:s.items[0].key);
- if(!reduced.matches)sectorBox.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:570,easing:'ease-out'});
- history.replaceState(null,'','#1/'+s.id+'/'+atlasActive)
+ sectorBox.innerHTML='<button data-space="back" class="backsky">'+icon('arr')+(focusBase?' План работ':' Весь промомикс')+'</button><button class="lookup" data-space="index">'+icon('lens')+' Поиск по схеме</button><div class="sector-about"><h2>'+esc(s.title)+'</h2></div><div id="star-info" aria-live="polite"></div>';
+ toggleSky();seedSky();selectStar(items.find(t=>t.key===key)?.key||items[0].key);
+ if(!reduced.matches)sectorBox.animate([{opacity:0},{opacity:1}],{duration:280,easing:'ease-out'})
 }
 function selectStar(key){
  let t=toolsByKey[key];if(!t||!viewState)return;
  atlasActive=key;
- atlasData.forEach(pt=>{if(pt.btn)pt.btn.setAttribute('aria-pressed',pt.key===key?'true':'false')});
+ atlasData.forEach(pt=>pt.btn.setAttribute('aria-pressed',String(pt.key===key)));
  let tip=$('#star-info');
- tip.innerHTML='<h3>'+esc(t.name)+'</h3><p>'+esc(t.detail)+'</p><div class="detail-links">'+toolLinks(t)+(t.offer?'<button data-offer="'+(t.offer-1)+'">В плане работ '+icon('plus')+'</button>':'')+'</div>';
- if(!reduced.matches)tip.animate([{opacity:.12},{opacity:1}],{duration:260});
- history.replaceState(null,'','#1/'+viewState.s.id+'/'+key)
+ tip.innerHTML='<h3>'+esc(t.name)+'</h3><p>'+esc(t.detail)+'</p><div class="detail-links">'+toolLinks(t)+'</div><div class="deep">'+(t.offer?'<button data-offer="'+(t.offer-1)+'">В плане работ '+icon('plus')+'</button>':'')+moreOf(t.key)+'</div>';
+ if(!reduced.matches)tip.animate([{opacity:.2,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:230});
+ history.replaceState(null,'','#1/'+(focusBase?'plan':viewState.s.id)+'/'+key)
+}
+function moreOf(k){
+ const destinations={
+  mseo:[5,'Карточки товаров'],demand:[4,'Спрос на бренд'],
+  web:[6,'План на полгода'],sales:[6,'План на полгода'],landing:[6,'Путь к заказу'],articles:[6,'Путь к заказу'],
+  ozon:[1,'Адеметикс'],wild:[5,'Примеры карточек'],yaMarket:[5,'Примеры карточек'],reviews:[1,'Отзывы и вопросы'],
+  loyalty:[2,'Гепарамакс Форте'],apteka:[2,'Где купить'],partner:[3,'Dr. Zubareva'],webstore:[3,'Dr. Zubareva']
+ };
+ const d=destinations[k];if(!d)return '';
+ return '<button '+(d[1]==='Путь к заказу'?'data-route':'data-go="'+d[0]+'"')+'>'+d[1]+icon('arr')+'</button>'
 }
 function closeSky(){
  if(!viewState)return;
@@ -159,29 +162,49 @@ function closeSky(){
  history.replaceState(null,'',focusBase?'#1/plan':'#1');
  toggleSky();seedSky()
 }
+const synonyms={
+ yandex:'Яндекс яндекс поиск yandex',google:'гугл',ai:'нейросети Алиса',
+ context:'контекст яндекс директ',target:'таргет VK реклама',display:'медиареклама баннеры',
+ retail:'продвижение на маркетплейсах',pressmedia:'пиар пресса',
+ vk:'вк vkontakte',ok:'ок',tg:'телеграм телега',tt:'тикток тик ток',yt:'ютуб ютьюб',insta:'инстаграм инста',max:'макс',
+ orm:'орм мониторинг интернета',serm:'серм',mseo:'сео карточки оптимизация',video:'видео VK Видео Rutube',
+ ozon:'озон',wild:'вайлдберриз вб WB',yaMarket:'yandex market',demand:'вордстат wordstat',web:'метрика',partner:'партнеры'
+};
 function searchSky(){
- pop('<h3>Промомикс</h3><div class="searchbar"><input id="find-star" type="search" placeholder="Например, SERM, Telegram, реклама" aria-label="Найти инструмент"><button id="planned-only" aria-pressed="false">В плане работ</button></div><div id="star-results"></div>','wide sky-index');
- let field=$('#find-star'),button=$('#planned-only'),planned=false;
+ pop('<h3>Промомикс</h3><div class="searchbar"><input id="find-star" type="search" placeholder="Например, реклама или TikTok" aria-label="Поиск по схеме"><button id="planned-only" aria-pressed="'+focusBase+'">В плане работ</button></div><div id="star-results"></div>','wide sky-index');
+ let field=$('#find-star'),button=$('#planned-only'),planned=focusBase;
  const norm=t=>t.toLowerCase().replaceAll('ё','е').replace(/[^a-zа-я0-9]/g,'');
- const aliases={social:'смм smm социальные сети',press:'пиар pr',context:'контекст контекстная реклама',target:'таргет таргетированная реклама',display:'медиареклама медийная реклама',orm:'орм управление репутацией',serm:'серм управление репутацией',seo:'сео оптимизация',market:'маркетплейсы маркетплейс'};
- const names={yt:'ютуб ютьюб',tg:'телеграм телега',vk:'вк vkontakte',insta:'инстаграм инста',wild:'вайлдберриз вб wb',ozon:'озон',zen:'дзен'};
  function fill(){
-  let q=norm(field.value),count=0;
-  let blocks=sectors.map(s=>{
-   let g=branches[branchOf(s)],matches=s.items.filter(t=>(!planned||t.offer)&&[s.title,t.name,g.title,names[t.key]||'',aliases[s.id]||'',s.id].some(m=>norm(m).includes(q)));
+  const q=norm(field.value);
+  const blocks=layoutOrder.map(k=>{
+   const s=sectors[k],matches=s.items.filter(t=>(!planned||t.offer)&&[s.title,t.name,synonyms[t.key]||''].some(m=>norm(m).includes(q)));
    if(!matches.length)return '';
-   count+=matches.length;
-   return '<div><h4>'+esc(s.title)+'</h4>'+matches.map(t=>'<button class="'+(t.offer?'is-planned':'')+'" data-star="'+t.key+'">'+esc(t.name)+'</button>').join('')+'</div>'
-  });
-  $('#star-results').innerHTML='<div class="found-count">'+(count?'Найдено '+count:'Попробуйте другое название')+'</div><div class="index-list">'+blocks.join('')+'</div>';
+   return '<div><h4>'+esc(s.title)+'</h4>'+matches.map(t=>'<button data-star="'+t.key+'">'+esc(t.name)+'</button>').join('')+'</div>'
+  }).join('');
+  $('#star-results').innerHTML=blocks?'<div class="index-list">'+blocks+'</div>':'<div class="found-count">Попробуйте другое название</div>'
  }
- button.onclick=()=>{planned=!planned;button.setAttribute('aria-pressed',String(planned));fill()};field.oninput=fill;fill();if(!mobile())field.focus();
+ button.onclick=()=>{planned=!planned;button.setAttribute('aria-pressed',String(planned));fill()};
+ field.oninput=fill;fill();if(!mobile())field.focus();
+}
+// Keep links in previously distributed PDFs usable after consolidating the hierarchy.
+const legacySections={context:'context',target:'target',display:'display',retail:'retail',messages:'tg',video:'video',commerce:'commerce',serm:'serm',ai:'ai'};
+const legacyLinks={core:'mseo',organic:'yandex',direct:'context',vkads:'target',banners:'display',sponsored:'retail',interview:'expert',amb:'partner',promo:'partner',mobileweb:'landing',buywhere:'landing',appstore:'nativeapp',gplay:'nativeapp',rustore:'nativeapp',aso:'nativeapp',metrika:'web',utm:'web',funnel:'sales',attrib:'sales',mentions:'orm',questions:'reviews',repquery:'serm',rewards:'loyalty',nextorder:'mail',discount:'loyalty',answers:'ai'};
+function openBranch(group,key){
+ if(group==='plan'){
+   focusBase=true;toggleSky();seedSky();
+   if(key&&toolsByKey[key]?.offer)jumpIn(areaByKey(key),key);
+   else history.replaceState(null,'','#1/plan');
+   return
+ }
+ const route=toolsByKey[key]?.key||legacyLinks[key]||legacySections[group];
+ const s=areaByKey(route)||sectorsById[group];
+ if(s)jumpIn(s,route)
 }
 document.addEventListener('click',ev=>{
  let b=ev.target.closest('button');if(!b)return;let d=b.dataset;
  if(d.dir!=null)directory(+d.dir);
  if(d.space==='back')closeSky();
  if(d.space==='index')searchSky();
- if(d.branch&&viewState)jumpIn(sectorsById[d.branch],null,viewState.g.i);
- if(d.star){let t=toolsByKey[d.star];jumpIn(sectors[t.k],d.star)}
+ if(d.route!=null){show(6);toggleRoute(true)}
+ if(d.star){focusBase=$('#planned-only').getAttribute('aria-pressed')==='true';jumpIn(areaByKey(d.star),d.star)}
 });

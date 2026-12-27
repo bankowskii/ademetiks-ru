@@ -39,11 +39,11 @@ function toggleRoute(open){
 function frame(n){
  futureMonth=n;
  let count=0;
- const rows=horizon.map(([id,offer,now,phases],i)=>{
+ const rows=horizon.map(([id,,now,phases])=>{
   let state=phases.filter(s=>s[0]<=n).at(-1);
   if(state)count++;
 
-  let today=now?mark+'<span>'+now+'</span>':'<i>–</i>';
+  const today=now?mark+'<span>'+now+'</span>':'<i>–</i>';
   const content=state?mark+'<span class="long">'+state[1]+'</span><span class="brief">'+state[2]+'</span>':'<i>–</i>';
   const actual=id===4?'Сайт бренда':shortNames[id];
   return '<button class="impact-row" data-area="'+id+'"><b>'+actual+'</b><span class="present-day">'+today+'</span><span class="planned-day'+(state?' active':'')+'">'+content+'</span>'+icon('plus')+'</button>'
@@ -59,7 +59,7 @@ function frame(n){
   }
 
  });
- const stat=(caption,num)=>'<span>'+caption+' <b>'+num+' <small>из 12</small></b></span>';
+ const stat=(caption,num)=>'<span>'+caption+' <b>'+num+' <small>из '+branches.length+'</small></b></span>';
  $('.future-summary').innerHTML='<span>Направления</span>'+stat('Сейчас',branchCount(1))+stat('<span>'+monthNames[n-1]+' <i>2027</i></span> <em>план</em>',count);
  $$('[data-stage]').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===n-1)));
  history.replaceState(null,'',futureHash())
@@ -97,6 +97,7 @@ const deliverables={
  9:['Аналитика продаж','С февраля','Сопоставим переходы из публикаций на сайт и в карточки. Сравним заказы по промокодам через 7 и 14 дней после размещения у автора.','Рассчитаем стоимость оплаченного заказа, чтобы выбрать форматы для следующей волны.',[2,4]],
  7:['Работа с авторами','Март — май','Подберём врачей и блогеров. Согласуем материалы и проведём три волны публикаций со ссылками и промокодами.','Для каждого автора сравним расходы, переходы и оплаченные заказы.',[4]]
 };
+if(horizon.some(([id,offer])=>!deliverables[id][4].includes(offer))||new Set(horizon.map(t=>t[0])).size!==horizon.length)throw Error('Сверьте направления со сметой');
 function explainArea(id){
  stopReplay();
  const [title,when,work,test,ids]=deliverables[id];

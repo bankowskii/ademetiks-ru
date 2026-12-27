@@ -56,29 +56,45 @@ function directory(i){
  const groups=directories[i];
  pop('<h3>'+comparisons[i][0]+'</h3><div class="directory">'+groups.map(([group,...items])=>'<div><h4>'+group+'</h4>'+items.map(brandLink).join('')+'</div>').join('')+'</div>','wide')
 }
-// A lit point needs a specific, observable example.
-const evidence=[
- {yandex:'wy',organic:'wy',ozon:'oz',wild:'wb',yaMarket:'ya',mphoto:'wb',mchar:'ya',mtext:'wb',mgallery:'wb',mtitle:'ya',reviews:'wh',questions:'wbq',ratings:'yf'},
- {organic:'ut',landing:'gep',pdp:'gep',buywhere:'geb',proofdocs:'gpdf',pro:'doctor',contact:'gep',tg:'gtg',ozon:'gozon',wild:'gwb',mega:'geb',apteka:'gap',uteka:'ut',zdrav:'gz',bud:'gb',megapt:'gm',aggreg:'ut',reviews:'ut',ratings:'ut',loyalty:'gloy',discount:'gloy'},
- {vk:'vk',tg:'dtg',yt:'video',podcasts:'podcast',post:'vk',articles:'blog',blog:'blog',doctors:'partner',amb:'partner',promo:'partner',cpa:'partner',attrib:'partner',insertion:'choice',infl:'partner',landing:'dr',webstore:'dr',catalog:'dc',pdp:'dmp',matcher:'dchoose',sitesearch:'dr',contact:'dcontact',pay:'dr',ozon:'doz',wild:'dwb',yaMarket:'dya',mphoto:'dwb',mchar:'dym',mtext:'dwb',mgallery:'dwb',mtitle:'dym',storefront:'dya',reviews:'ratings',ratings:'ratings',mail:'dmail',discount:'discount',loyalty:'discount',shopout:'choice',native:'choice',utm:'discount'}
-];
-const platform={
- yandex:'https://ya.ru/',google:'https://www.google.com/',core:wordURL('адеметионин'),cluster:wordURL('БАД для печени'),webmaster:'https://webmaster.yandex.ru/',
- direct:'https://direct.yandex.ru/',ads:'https://ads.google.com/',rsya:'https://partner.yandex.ru/',gdn:'https://ads.google.com/',
- vkads:'https://ads.vk.com/',tgads:'https://ads.telegram.org/',prog:'https://yandex.ru/adv/products/display',
- vk:'https://vk.com/',insta:'https://www.instagram.com/',ok:'https://ok.ru/',tt:'https://www.tiktok.com/',pinterest:'https://www.pinterest.com/',fb:'https://www.facebook.com/',li:'https://www.linkedin.com/',xnet:'https://x.com/',threads:'https://www.threads.com/',reddit:'https://www.reddit.com/',weibo:'https://weibo.com/',xiaohongshu:'https://www.xiaohongshu.com/',
- tg:'https://telegram.org/',max:'https://max.ru/',whats:'https://www.whatsapp.com/',wechat:'https://www.wechat.com/',viber:'https://www.viber.com/',chatbot:'https://core.telegram.org/bots',miniapp:'https://core.telegram.org/bots/webapps',
- yt:'https://www.youtube.com/',vkvideo:'https://vkvideo.ru/',rutube:'https://rutube.ru/',shorts:'https://www.youtube.com/shorts/',vkclips:'https://vk.com/clips',reels:'https://www.instagram.com/reels/',podcasts:'https://podcasts.apple.com/',zen:'https://dzen.ru/',
- appstore:'https://apps.apple.com/',gplay:'https://play.google.com/store/apps',rustore:'https://www.rustore.ru/',appgallery:'https://appgallery.huawei.com/',
- ozon:'https://www.ozon.ru/',wild:'https://www.wildberries.ru/',yaMarket:'https://market.yandex.ru/',mega:'https://megamarket.ru/',apteka:'https://apteka.ru/',uteka:'https://uteka.ru/',zdrav:'https://zdravcity.ru/',bud:'https://www.budzdorov.ru/',eapteka:'https://www.eapteka.ru/',megapt:'https://megapteka.ru/',
- metrika:'https://metrika.yandex.ru/',ga:'https://analytics.google.com/',appanalytics:'https://appmetrica.yandex.ru/',micro:'https://schema.org/Product',speed:'https://pagespeed.web.dev/',techseo:'https://developers.google.com/search/docs?hl=ru'
+// Link only to a platform or a specific example. No generated search fallback.
+const platforms={
+ yaSearch:'https://ya.ru/',google:'https://www.google.com/',alice:'https://alice.yandex.ru/',
+ direct:'https://b2b.yandex.ru/adv/products/campaign-master/prodvizhenie-v-poiske',vkads:'https://ads.vk.com/',
+ media:'https://b2b.yandex.ru/adv/products/medijnaya-reklama',
+ ozads:'https://seller.ozon.ru/media/news/reklama-na-ozon-dlya-biznesa/',marketAds:'https://yandex.ru/support/marketplace/ru/marketing/campaigns',
+ vkHome:'https://vk.com/',instagram:'https://www.instagram.com/',ok:'https://ok.ru/',tiktok:'https://www.tiktok.com/',
+ max:'https://max.ru/',yt:'https://www.youtube.com/',
+ vkvideo:'https://vkvideo.ru/',rutube:'https://rutube.ru/',zen:'https://dzen.ru/',
+ app:'https://www.rustore.ru/catalog/app/ru.apteka',mini:'https://dev.vk.ru/mini-apps/overview',
+ pharm:'https://pharmvestnik.ru/',health:'https://health.mail.ru/',pressfeed:'https://pressfeed.ru/',
+ mediaexample:'https://health.mail.ru/news/3937485-mediaproekty-vk-zapustili-specproekt-ko-dnyu-rossii/',
+ authors:'https://perfluence.net/',metrika:'https://metrika.yandex.ru/',mpstats:'https://mpstats.io/',
+ monitoring:'https://brandanalytics.ru/',
+ word:wordURL('адеметионин'),liver:wordURL('БАД для печени')
 };
-const methodExamples={buywhere:'geb',pro:'doctor',webstore:'dr',loyalty:'gloy',discount:'discount',mail:'dmail',promo:'partner',amb:'partner',doctors:'partner',cpa:'partner',blog:'blog',articles:'blog',shopout:'choice',insertion:'choice',reviews:'wh',questions:'wbq',ratings:'ratings',mphoto:'dwb',mgallery:'dwb',profile:'dr',matcher:'dchoose',catalog:'dc',proofdocs:'gpdf',mchar:'ya',mtitle:'ya',landing:'gep',pdp:'dmp'};
+const channels={
+ yandex:'yaSearch:Яндекс|word:Вордстат',google:'google:Google',mseo:'component:Адеметионин 400 мг|wy:Выдача Маркета|wb:Wildberries',ai:'alice:Алиса',
+ context:'direct:Яндекс Директ|component:Спрос в Вордстате',target:'vkads:VK Реклама',display:'media:Яндекс Директ',retail:'marketAds:Яндекс Маркет|ozads:Ozon',
+ vk:'vk:Dr. Zubareva|vkHome:ВКонтакте',tg:'dtglab:Dr. Zubareva|gtg:Гепарамакс Форте|choice:Пример поста',
+ insta:'instagram:Instagram',tt:'tiktok:TikTok',yt:'video:Наталья Зубарева|yt:YouTube',zen:'zen:Дзен',ok:'ok:Одноклассники',max:'max:MAX',
+ pressmedia:'pharm:Фармвестник|health:Здоровье Mail',expert:'pressfeed:Запросы журналистов',special:'mediaexample:Спецпроект Здоровья Mail',
+ landing:'gep:Гепарамакс Форте|geb:Где купить',webstore:'dr:Dr. Zubareva|dc:Каталог',
+ articles:'zen:Дзен|blog:Статьи Dr. Zubareva',video:'video:YouTube Зубаревой|vkvideo:VK Видео|rutube:RUTUBE',
+ blog:'blog:Блог Dr. Zubareva',podcasts:'podcast:Подкаст Зубаревой',
+ ozon:'oz:Адеметикс|gozon:Гепарамакс Форте|doz:Dr. Zubareva',wild:'wb:Адеметикс|gwb:Гепарамакс Форте|dwb:Dr. Zubareva',
+ yaMarket:'ya:Адеметикс|dya:Dr. Zubareva',commerce:'geb:Где купить Гепарамакс|dc:Каталог Dr. Zubareva',
+ apteka:'ut:Ютека|gap:Аптека.ру|gz:Здравсити',
+ infl:'authors:Perfluence|choice:Пост со ссылками',doctors:'dtg:Наталья Зубарева|video:Видеоканал',partner:'partner:Программа Dr. Zubareva',
+ nativeapp:'app:Приложение Аптека.ру',miniapp:'mini:VK Mini Apps',
+ demand:'word:Адеметионин|component:400 мг|liver:БАД для печени|adhoc:Адеметикс',web:'metrika:Яндекс Метрика',sales:'mpstats:MPSTATS|partner:Промокоды Dr. Zubareva',
+ orm:'monitoring:Brand Analytics|ratings:Отзывы о магазине',serm:'yf:Яндекс Маркет|wh:Wildberries',reviews:'wbq:Вопросы на Wildberries|wh:Отзывы|yq:Вопрос о цене',
+ mail:'dmail:Рассылка Dr. Zubareva',loyalty:'gloy:Гепарамакс Форте|discount:Повторный заказ'
+};
 function toolLinks(t){
- let links=[];
- if(platform[t.key])links.push(href(platform[t.key],t.key==='cluster'||t.key==='core'?'Вордстат':'Открыть сервис'));
- for(let i=0;i<3;i++){let tag=evidence[i][t.key];if(tag)links.push(href(refs[tag],['Адеметикс','Гепарамакс Форте','Dr. Zubareva'][i]))}
- if(!links.length&&methodExamples[t.key])links.push(href(refs[methodExamples[t.key]],'Пример'));
- if(!links.length)links.push(href('https://yandex.ru/search/?text='+encodeURIComponent(sectors[t.k].title+' '+t.name+' примеры'),'Примеры в поиске'));
- return links.join('')
+ return channels[t.key].split('|').map(v=>{
+  const [id,label]=v.split(':'),url=refs[id]||platforms[id];
+  if(!url)throw Error('Missing link '+id);
+  return href(url,label)
+ }).join('')
 }
+for(const t of toolList)if(!channels[t.key])throw Error('Missing example '+t.key);
