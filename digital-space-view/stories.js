@@ -13,8 +13,10 @@ const curated=[
  ['Партнёрская программа','Запуск продукта в Telegram','Две ссылки в одном посте','Заказы по промокоду','Повторная покупка','Интернет-магазин','Карточка на Wildberries']
 ];
 const thumbState=[0,0,0];
+const originalSize={"cardthree":[810,1080],"cardtwo":[810,1080],"dzena":[1152,648],"firsta":[810,1080],"firstb":[810,1080],"firstc":[810,1080],"ge-buy":[1550,972],"ge-loyal":[1320,819],"ge-main":[1440,685],"label":[654,184],"layout":[1628,987],"mishwb1":[900,1200],"mishwb2":[900,1200],"ruprice":[697,118],"wb-form":[221,26],"wb-fragment":[380,26],"wb1":[900,1200],"wb2":[900,1200],"yamform":[739,464],"zub-brand":[1310,796],"zub-choice":[800,279],"zub-ozon":[700,1213],"zub-partner":[1270,930],"zub-repeat":[630,1625],"zub-shop":[1130,747],"zubwb1":[900,1200],"zubwb2":[900,1200],"zubwb3":[900,1200],"zubwb7":[900,1200],"zubwb8":[900,1200]};
 function mediaPhoto(file,title,attr='',cls=''){
- return '<button class="media-photo '+cls+'" '+attr+' aria-label="'+esc(title)+'. Увеличить"><img loading="lazy" src="assets/'+file+'.webp" alt="'+esc(title)+'"><i>'+icon('open')+'</i></button>'
+ const [width,height]=originalSize[file];
+ return '<button class="media-photo '+cls+'" '+attr+' aria-label="'+esc(title)+'. Увеличить"><img width="'+width+'" height="'+height+'" loading="lazy" src="assets/'+file+'.webp" alt="'+esc(title)+'"><i>'+icon('open')+'</i></button>'
 }
 function carousel(index,n=0){
  const photos=comparisons[index][2],i=(n+photos.length)%photos.length;

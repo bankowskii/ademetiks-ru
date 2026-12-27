@@ -21,7 +21,7 @@ h4{font-weight:585;font-size:1.19em;line-height:1.22;letter-spacing:-.03em}
 small{display:block;color:var(--link);font-size:clamp(11px,min(1vw,1.77dvh),17px);font-weight:610;line-height:1.2;text-transform:uppercase;letter-spacing:.13em}
 p{color:var(--body);text-wrap:pretty}
 #deck{position:relative;height:100dvh;overflow:hidden}
-#reader{position:relative;overflow:auto;overflow-x:hidden;height:var(--page);scrollbar-width:none;overscroll-behavior:contain;outline:0;touch-action:pan-y pinch-zoom}
+#reader{position:relative;overflow-anchor:none;overflow:auto;overflow-x:hidden;height:var(--page);scrollbar-width:none;overscroll-behavior:contain;outline:0;touch-action:pan-y pinch-zoom}
 #reader::-webkit-scrollbar{display:none}
 #stage{position:relative;isolation:isolate;height:100%;min-height:490px}
 header,footer,.brand{display:flex;align-items:center}
