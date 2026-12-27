@@ -2,22 +2,7 @@
 const pillars=[['Привлечение',[0,1,3,7]],['Собственные каналы',[2,5,4,8]],['Продажи и удержание',[6,10,11,9]]];
 const layoutOrder=pillars.flatMap(p=>p[1]);
 const shortNames=['Поиск и SEO','Реклама','SMM','PR и СМИ','Сайты','Контент','Онлайн-продажи','Авторы','Приложения','Аналитика','Репутация','Лояльность'];
-const subtitles=[
- 'Яндекс:yandex,Google:google,маркетплейсы:mseo,ИИ:ai',
- 'Контекстная:context,таргетированная:target,медийная:display',
- 'ВКонтакте:vk,Telegram:tg,Instagram:insta,TikTok:tt,YouTube:yt,Дзен:zen',
- 'СМИ:pressmedia,эксперты:expert,спецпроекты:special',
- 'Сайт бренда:landing,интернет-магазин:webstore',
- 'Статьи:articles,видео:video,блоги:blog,подкасты:podcasts',
- 'Маркетплейсы:ozon,магазины:commerce,аптеки:apteka',
- 'Блогеры:infl,врачи:doctors,партнёрские программы:partner',
- 'Мобильные приложения:nativeapp,мини-приложения:miniapp',
- 'Спрос:demand,трафик:web,продажи:sales',
- 'ORM:orm,SERM:serm,отзывы:reviews',
- 'Рассылки:mail,программа лояльности:loyalty'
-];
-const planTitles=['SEO карточек:mseo','','ВКонтакте:vk,Telegram:tg,Одноклассники:ok','','Сайт бренда:landing','Статьи в Дзене:articles,видео:video','Ozon:ozon,Wildberries:wild,Маркет:yaMarket,магазины:commerce','Блогеры:infl,врачи:doctors','','Спрос:demand,переходы:web,заказы:sales','ORM:orm,SERM:serm,отзывы:reviews',''];
-const branches=sectors.map((s,i)=>({...s,i,twigs:subtitles[i],plan:planTitles[i]}));
+const branches=sectors;
 const hubMap=$('#map'),atlasNodes=$('#nodes'),sectorBox=$('#sector-view');
 let viewState=null,atlasData=[],atlasActive='';
 const branchHit=(index,p)=>p===0?sectors[index].items.some(t=>t.offer):!!brandHot[p-1]?.[index];
@@ -40,7 +25,7 @@ function makeNode(el,{name,key,hub,tap='',target='',lit=false,family='hub',disab
  if(family!=='twig')btn.insertAdjacentHTML('beforeend',mark);
  if(!disabled)btn.onclick=()=>{
    if(viewState)return selectStar(key);
-   if(page)return brandPoint(name,target);
+   if(page){const topic=profileTopic(hub);return topic?compareAll(topic):brandPoint(name,target)}
    jumpIn(areaByKey(tap)||sectors[hub],tap)
  };
  el.append(btn);
@@ -54,32 +39,25 @@ function seedSky(){
   for(const t of viewState.items)makeNode(atlasNodes,{name:t.name,key:t.key,hub:viewState.s.k,lit:!!t.offer,family:'leaf'});
   return
  }
- const mini=page>0;
+ if(page===0){plotSky();return}
+ const profile=page-1;
  for(const [heading,ids] of pillars){
   let col=document.createElement('div');col.className='pillar';
   col.innerHTML='<h3>'+heading+'</h3>';
   for(const i of ids){
-    const b=branches[i],lit=branchHit(i,page),example=brandHot[page-1]?.[i];
+    const lit=branchHit(i,page),topic=profileTopic(i),example=brandHot[page-1]?.[i];
     let row=document.createElement('div');row.className='branch'+(lit?' present':'');
-    const btn=makeNode(row,{name:mini?shortNames[i]:b.title,key:'hub-'+i,hub:i,lit,target:example?.[1],disabled:(mini||focusBase)&&!lit});
-    if(!mini&&shortNames[i]!==b.title){
-      btn.querySelector('span').className='desktop-name';
-      btn.insertAdjacentHTML('beforeend','<span class="compact-name">'+shortNames[i]+'</span>')
+    const btn=makeNode(row,{name:shortNames[i],key:'hub-'+i,hub:i,lit,target:example?.[1],disabled:!lit&&!topic});
+    if(topic){
+      btn.dataset.topic=topic;
+      btn.querySelector('span').innerHTML=rowMetric(i,profile);
+      btn.setAttribute('aria-label','Сравнить '+topicNames[topic].toLowerCase())
     }
-    if(mini){
-      if(lit){
-        btn.setAttribute('aria-label',shortNames[i]+', '+example[0]);
-        btn.insertAdjacentHTML('beforeend','<small>'+example[0]+'</small>')
-      }
-    }else{
-      const data=focusBase?(b.plan||''):b.twigs;
-      const ex=document.createElement('div');ex.className='twigs';
-      if(data)for(const e of data.split(',')){
-        let [name,tap]=e.split(':');
-        if(!areaByKey(tap)||areaByKey(tap).k!==i||focusBase&&!toolsByKey[tap].offer)throw Error('Missing link '+tap);
-        makeNode(ex,{name,key:tap,tap,hub:i,lit:!!toolsByKey[tap]?.offer,family:'twig'})
-      }
-      row.append(ex)
+    if(lit){
+      const count=topic?byProfile(topic,profile):0;
+      const description=profileLabels[i]?.[profile]||example[0];
+      btn.setAttribute('aria-label',shortNames[i]+', '+(count?count+', ':'')+description);
+      btn.insertAdjacentHTML('beforeend','<small>'+esc(description)+'</small>')
     }
     col.append(row)
   }
@@ -97,24 +75,6 @@ function reflectMap(){
  document.body.classList.remove('zoomed');hubMap.hidden=page>3;atlasActive='';
  toggleSky();if(page<4)seedSky();else{atlasData=[];atlasNodes.replaceChildren()}
 }
-
-function compareAll(){
- const names=['Адеметикс','Гепарамакс Форте','Dr. Zubareva','План на июнь'];
- const views=[1,0,2,3];
- const caps=['План на июнь','Сейчас','Гепара&shy;макс Форте','Зубарева'];
- let html='<h3>«Адеметикс» и другие бренды</h3><div class="triptych"><div class="match-key"><b>Направления</b>'+layoutOrder.map(k=>'<span>'+shortNames[k]+'</span>').join('')+'</div>';
- for(const p of views){
-   const dest=p||6,cap=names[p?p-1:3];
-   html+='<button data-go="'+dest+'" aria-label="'+esc(cap)+', '+branchCount(p)+' из 12"><b><span class="desktop-name">'+cap+'</span><span class="compact-name">'+caps[p]+'</span><strong>'+branchCount(p)+'</strong></b>';
-   for(const k of layoutOrder){
-     const on=branchHit(k,p);
-     html+='<span aria-label="'+esc(shortNames[k])+', '+(on?'есть':'без примера')+'">'+(on?mark:'–')+'</span>'
-   }
-   html+='</button>'
- }
- pop(html+'</div>','wide compare-sheet')
-}
-
 
 function brandPoint(title,key){
  let i=page-1,photos=comparisons[i][2],r=photos.findIndex(p=>p[2]===key);

@@ -1,0 +1,66 @@
+/* A sparse, fixed star chart. All clickable text is HTML, including in the print export. */
+body[data-page="0"]{background:#101622}
+body[data-page="0"]:not(.zoomed){--chart-bg:#101622}
+body[data-page="0"]:not(.zoomed) #map{inset:0;width:1600px;height:900px}
+body[data-page="0"]:not(.zoomed) #nodes{position:absolute;inset:0;display:block}
+.sky-lines{position:absolute;width:100%;height:100%;inset:0;overflow:visible;pointer-events:none;stroke:none}
+.sky-lines .ray{stroke:#718bb7;stroke-width:1.55;transition:opacity .4s,stroke .3s}
+.sky-lines .emphasis{stroke:#b8d5ff;stroke-width:2}
+.sky-group{position:absolute;inset:0;pointer-events:none}
+.sky-group .node{position:absolute;display:flex;align-items:center;justify-content:center;flex-direction:column;transform:translate(-50%,-50%);flex-wrap:nowrap;white-space:nowrap;line-height:1;height:44px;width:42px}
+.sky-group .node:enabled{pointer-events:auto}
+.sky-group .node:focus-visible{outline:none}
+.sky-group .hub .mark,.sky-group .twig i{position:relative;display:block;width:28px;height:28px;color:#90b3ff;fill:currentColor;top:auto;left:auto;transition:transform .28s,color .3s;flex:none}
+.sky-group .hub:before{content:'';position:absolute;left:50%;top:50%;width:32px;height:32px;border-radius:50%;transform:translate(-50%,-50%);background:var(--chart-bg);box-shadow:0 0 0 1px #8aa8ff59}
+.sky-group .twig i{width:9px;height:9px;border-radius:50%;background:#c9dcff;box-shadow:0 0 0 3px var(--chart-bg)}
+.sky-group .node span{position:absolute;top:calc(50% + 17px);left:50%;width:max-content;transform:translateX(-50%);font:625 23px/1.12 Montserrat,Arial,sans-serif;letter-spacing:-.02em;color:#fbfbff;background:var(--chart-bg);padding:3px 6px;transition:color .25s}
+.sky-group .twig span{font-size:17.5px;font-weight:500;line-height:1.14;letter-spacing:-.018em;color:#d4def0;top:calc(50% + 8px);padding:3px 5px}
+.sky-group .twig[data-side="n"] span{top:auto;bottom:calc(50% + 8px)}
+.sky-group .twig:after{content:none}
+.sky-group .node:enabled:hover span,.sky-group .node:focus-visible span{color:white;text-decoration:underline;text-underline-offset:.2em;text-decoration-color:#82a8ff}
+.sky-group .node:focus-visible span{outline:2px solid #82a8ff;outline-offset:3px}
+.sky-group.emphasis .hub .mark{color:#dbe9ff;transform:scale(1.13)}
+.sky-group.emphasis .twig i{background:#fff;transform:scale(1.2)}
+.dim .sky-group:not(.included) .hub,.dim .sky-group .twig:not(.lit){opacity:.26}
+.dim .sky-lines .ray:not(.included){opacity:.2}
+.dim .sky-group .lit .mark{color:#d4e5ff}
+.dim .sky-group .hub.lit:before{background:#315bff;box-shadow:0 0 0 3px #315bff45}
+.dim .sky-group .twig.lit i{background:#90b1ff}
+.dim .sky-group .twig.lit span{color:#d6e5ff;font-weight:580}
+.dim .sky-lines .ray.included{stroke:#97b9ff;stroke-width:2}
+.cover{z-index:2}
+.cover .intro{inset:289px auto auto 50%;transform:translateX(-50%);flex-direction:column;align-items:center;justify-content:center;text-align:center;width:514px}
+.cover h1{font:400 77px/.96 Georgia,serif;letter-spacing:-.05em;position:relative}
+.cover h1 em{display:block;color:#9ebcff;font-size:66px;line-height:1.14;letter-spacing:-.065em;margin:2px 0 0}
+.cover .opening{margin-top:20px;flex-direction:column;align-items:center;gap:12px}
+.cover #focus,.cover #catalog,.cover #shortcut{position:relative;z-index:2}
+.cover #focus{font-size:20px;color:#fff;gap:10px}
+.cover #catalog,.cover #shortcut{font-size:17px;font-weight:500}
+.phone[data-page="0"]:not(.zoomed) #map{width:420px;height:815px}
+.phone .cover .intro{inset:61px 0 auto;transform:none;width:100%;display:block}
+.phone .cover h1{font-size:33px;line-height:1.05;letter-spacing:-.05em}
+.phone .cover h1 em{display:inline;font-size:1em;line-height:1;margin-left:4px}
+.phone .cover h1 br{display:none}
+.phone .cover .opening{flex-direction:row;position:absolute;top:665px;left:var(--r);right:var(--r);margin:0;align-items:center;justify-content:space-between}
+.phone .cover #focus,.phone .cover #catalog,.phone .cover #shortcut{font-size:14px;gap:6px;min-height:31px}
+.phone .sky-group .hub .mark{width:19px;height:19px}
+.phone .sky-group .hub:before{width:21px;height:21px}
+.phone .sky-group .node span{font-size:15px;top:calc(50% + 10px);padding:3px}
+.phone .sky-group .twig span{font-size:12.4px;top:calc(50% + 4px);padding:3px 2px}
+.phone .sky-group .twig[data-side="n"] span{top:auto;bottom:calc(50% + 4px)}
+.phone .sky-group .twig i{width:6px;height:6px;box-shadow:0 0 0 2px var(--chart-bg)}
+.phone .sky-group .node{width:32px;height:30px}
+.phone .sky-group .twig{width:24px;height:24px}
+.phone .sky-lines .ray{stroke-width:1.2}
+@media (prefers-reduced-motion:no-preference){
+ .sky-group{animation:appear-chart .44s var(--delay,0ms) ease-out both}
+ .sky-lines .ray{animation:unfold .62s cubic-bezier(.15,.55,.3,1) both}
+ @keyframes appear-chart{from{opacity:0}to{opacity:1}}
+ @keyframes unfold{from{stroke-dasharray:0 260}to{stroke-dasharray:260 260}}
+}
+
+.sky-group .twig[data-side="e"] span{left:calc(50% + 9px);top:50%;transform:translateY(-50%)}
+.sky-group .twig[data-side="w"] span{left:auto;right:calc(50% + 9px);top:50%;transform:translateY(-50%)}
+.sky-group .node span{background:none}
+.sky-group .hub:before{box-shadow:0 0 0 1px #8aa8ff55,0 0 21px 2px #315bff21}
+.sky-group .hub .mark{color:#90b3ff;filter:drop-shadow(0 0 6px #4773ff66)}

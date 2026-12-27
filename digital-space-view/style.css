@@ -362,7 +362,7 @@ output{font-size:26px;color:#accaff}
  .table table{font-size:12px;line-height:1.35;table-layout:fixed;margin:0}
  th,td{padding:10px 4px;white-space:normal}
  th:first-child{width:63%}
- th:not(:first-child):not(:last-child),td:not(:last-child){display:none}
+ .table th:not(:first-child):not(:last-child),.table td:not(:last-child){display:none}
 table[data-month-view="0"] tr>:nth-child(2):not(:last-child){display:table-cell}
 table[data-month-view="1"] tr>:nth-child(3):not(:last-child){display:table-cell}
 table[data-month-view="2"] tr>:nth-child(4):not(:last-child){display:table-cell}

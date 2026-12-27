@@ -255,22 +255,6 @@ body.zoomed .cover{visibility:hidden}
 [data-page="3"] .stack .sideshot{bottom:0;right:0;width:34%}
 
 /* Comparison and search demand */
-dialog.compare-sheet{width:min(1190px,96vw)}
-.compare-sheet #inside{padding:34px 46px 32px}
-.triptych{display:grid;grid-template-columns:1.28fr repeat(4,1fr);margin-top:20px;align-items:stretch}
-.triptych>button,.match-key{display:grid;width:100%;grid-template-rows:80px repeat(12,clamp(28px,4.3vh,44px));grid-template-columns:1fr;text-align:center;align-content:stretch;justify-content:stretch}
-.triptych>button{color:#f3f5ff}
-.triptych>button:hover{background:#ffffff09}
-.triptych>*>span,.triptych>*>b{display:flex;align-items:center;justify-content:center;border-top:1px solid var(--rule);font-size:17px}
-.triptych>*>b{font-weight:550;line-height:1.15;flex-direction:column;border:none;gap:7px;letter-spacing:-.02em}
-.triptych strong{color:#a7beff;font-size:26px;font-weight:580}
-.triptych .match-key>*{font-size:16px;justify-content:start;text-align:left}
-.triptych .match-key b{align-items:flex-start;justify-content:center;color:#c3d6ff}
-.triptych button>span{color:#7b8293}
-.triptych .mark{width:21px;height:21px}
-.triptych button[data-go="6"]{background:#8aa7ff0c}
-.triptych button[data-go="6"] .mark{color:#f6f3eb}
-.triptych button[data-go="6"]:hover{background:#8aa7ff22}
 .volumes{position:absolute;inset:0;pointer-events:none}
 .volumes>div{position:absolute;left:15%;top:39%;transform:translate(-50%,-50%);width:280px;height:280px;display:grid;place-items:center}
 .volumes>div:nth-child(2){left:44.3%}
@@ -391,18 +375,6 @@ dialog.compare-sheet{width:min(1190px,96vw)}
 .phone #replay svg{width:16px}
 .phone #budget-plan{font-size:12px;gap:4px;margin-left:12px}
 .phone #budget-plan svg{width:14px}
-@media (max-width:720px){
- .compare-sheet #inside{padding:42px 13px 22px}
- .compare-sheet h3{font-size:25px;padding-right:15px}
- .triptych{margin-top:7px;grid-template-columns:29% repeat(4,17.75%)}
- .triptych>button,.match-key{grid-template-rows:74px repeat(12,clamp(31px,4.4vh,44px));min-width:0}
- .triptych>*>span,.triptych .match-key>*{font-size:clamp(11px,3vw,15px);line-height:1.12}
- .triptych .mark{width:17px;height:17px}
- .triptych>*>b{font-size:clamp(10px,2.77vw,15px);align-items:center;justify-content:flex-end;padding:0 1px 5px;line-height:1.14;letter-spacing:-.028em;hyphens:auto}
- .triptych strong{font-size:19px}
-}
-
-.triptych>button,.match-key{align-items:stretch}
 .compact-name,.phone .node .desktop-name{display:none}
 .phone .node .compact-name{display:block}
 .mapkey b span{margin-left:-6px}
@@ -411,12 +383,6 @@ dialog.compare-sheet{width:min(1190px,96vw)}
 .phone.compare-view .branch{grid-template-columns:1fr}
 .phone .branch .hub[data-hub="6"]{font-size:14px}
 .phone.compare-view .branch .hub[data-hub="6"]{font-size:13px}
-@media (max-width:720px){
- .triptych .compact-name{display:block;hyphens:manual}
- .triptych .desktop-name{display:none}
- .triptych>button b{font-size:clamp(10px,2.88vw,14px)}
- .triptych>*>span,.triptych .match-key>*{font-size:clamp(10px,3vw,15px)}
-}
 /* One level of detail. Buttons expose a platform or channel, never a setting. */
 #sector-view{position:absolute;inset:113px var(--r) 106px;z-index:2;pointer-events:none}
 #sector-view button,#sector-view a{pointer-events:auto}

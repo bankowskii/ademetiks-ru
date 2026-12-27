@@ -8,6 +8,7 @@ function fit(){
  const scale=portrait?M.min(W/420,H/815):M.min(W/1600,H/900);
  $('#deck').style.setProperty('--s',scale);
  document.body.classList.toggle('phone',portrait);
+ syncSky();
 }
 // Circle areas, not diameters, follow the four Wordstat frequencies.
 function sizeVolumes(){

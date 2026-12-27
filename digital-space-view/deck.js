@@ -95,7 +95,7 @@ function recordOverlay(){
  if(viewState)return;
  const path=inside.querySelector('[data-details]')?'area/'+inside.querySelector('[data-details]').dataset.details:
   inside.querySelector('.directory')?'links':
-  inside.querySelector('.triptych')?'compare':inside.querySelector('#find-star')?'all':
+  inside.querySelector('.platform-grid')?'compare'+(inside.querySelector('.platform-grid').dataset.view==='social'?'':'/'+inside.querySelector('.platform-grid').dataset.view):inside.querySelector('#find-star')?'all':
   inside.querySelector('.ratios')?'share':inside.querySelector('#qtable')?'core':
   inside.querySelector('.proof-detail')?'cards':inside.querySelector('.copy-plan')?'structure':
   inside.querySelector('.table')?'bill':
@@ -223,7 +223,7 @@ function loadPage(){
  if(page===0&&group&&group!=='all')openBranch(group,key);
  if(page===0&&group==='all')searchSky();
  if(page>0&&page<4&&group==='links')directory(page-1);
- if(page>0&&page<4&&group==='compare')compareAll();
+ if(page>0&&page<4&&group==='compare')compareAll(key);
  if(page>0&&page<4&&group==='photos')gallery(page-1,offset);
  if(page===4&&group==='core')core();
  if(page===4&&group==='share')$('#share').click();
